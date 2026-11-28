@@ -347,8 +347,9 @@ Price: $0.0015 per permit returned.
 URL: https://apify.com/pandadad0214/florida-new-business-leads
 MCP tool (this repo): `florida_new_business_leads`
 Use when: you need new Florida LLCs, corporations and nonprofits from the official Sunbiz daily files, with officers, registered agent and an industry guess.
-Input: `daysBack` (default 7, work days), `dateFrom`/`dateTo` (max 62 days), `filingTypes`, `cities`, `zipPrefixes`, `industries`, `nameKeywords`, `excludeKeywords`, `newFormationsOnly` (default true), `requireOfficer`, `personAgentOnly`, `maxResults`.
-Minimal input: `{"daysBack": 3, "cities": ["Miami"], "maxResults": 5}`
+Input: `daysBack` (default 7 calendar days; state files exist for work days only), `dateFrom`/`dateTo` (max 62 days), `filingTypes`, `cities`, `zipPrefixes`, `industries`, `nameKeywords`, `excludeKeywords`, `newFormationsOnly` (default true), `requireOfficer`, `personAgentOnly`, `maxResults`.
+Minimal input: `{"daysBack": 7, "cities": ["Miami"], "maxResults": 5}`
+Agent tip: each work day's file appears the next day, so a 1-3 day window on a Monday or after a holiday can be empty. Use `daysBack` 7 or more for a weekly list; an empty run costs nothing.
 Output per item: `agentSummary`, `documentNumber`, `name`, `filingType`, `filingTypeLabel`, `status`, `formedDate`, `filedOn`, `principalAddress`, `principalCity`, `principalZip`, `mailingAddress`, `mailingCity`, `mailingState`, `mailingZip`, `feiNumber`, `registeredAgent`, `registeredAgentType`, `officers`, `officerNames`, `industryGuess`, `sunbizUrl`.
 SUMMARY / files: `BUSINESSES_XLSX` (with Officers sheet), `BUSINESSES_CSV`.
 Price: $0.0015 per business returned.
@@ -425,7 +426,8 @@ URL: https://apify.com/pandadad0214/colorado-new-business-leads
 MCP tool (this repo): `colorado_new_business_leads`
 Use when: you need newly formed Colorado LLCs, corporations and nonprofits from the official Secretary of State open data (data.colorado.gov 4ykn-tg5h), with a likely-owner (self-agent) flag.
 Input: `daysBack` (default 7), `formedFrom`/`formedTo`, `cities`, `zipPrefixes`, `entityTypes`, `nameContains`, `onlySelfAgent`, `excludeAgentServices`, `onlyColoradoAddress`, `onlyGoodStanding` (default true), `maxResults` (default 500).
-Minimal input: `{"daysBack": 3, "cities": ["Denver"], "maxResults": 5}`
+Minimal input: `{"daysBack": 14, "cities": ["Denver"], "maxResults": 5}`
+Agent tip: the state's open dataset can trail today by several days (on 2026-11-28 the newest formation date in it was 2026-11-21), so short windows can come back empty. Use `daysBack` 14 or more for weekly lists; an empty run costs nothing.
 Output per item: `agentSummary`, `entityId`, `name`, `entityType`, `formationDate`, `status`, principal and mailing address fields, `agentName`, `agentType`, `selfAgent`, `principalIsAgentAddress`, `sosUrl`.
 SUMMARY / files: `COBIZ_XLSX` (with Self-agent owners sheet), `COBIZ_CSV`.
 Price: $0.0015 per business returned.
@@ -473,6 +475,17 @@ Minimal input: `{"urls": ["example.com"], "maxResultsPerUrl": 5, "maxResults": 5
 Output per item: `agentSummary`, `url`, `timestamp`, `timestampReadable`, `originalUrl`, `archiveUrl`, `statusCode`, `mimeType`, `digest`, `length`, `isFirst`, `isLast`, `firstSeen`, `lastSeen`.
 SUMMARY / files: `SNAPSHOTS_XLSX`, `SNAPSHOTS_CSV`.
 Price: $0.001 per snapshot returned.
+
+## Manual Remake (Apify Actor, not an MCP tool in this repo)
+
+URL: https://apify.com/pandadad0214/manual-remake
+Use when: you need a confusing PDF or photo manual rewritten into a clear, printable English PDF with numbered steps, a parts list and an optional checklist.
+Editions on one Actor: free sample (`{"sampleMode": true}`: bundled fictional demo manual, no upload, no key, no charge), Text-only (`includeImages: false`) and Standard (`includeImages: true`, pictures straightened, cropped and numbered).
+Input: `sampleMode`, `files` or `fileUrls` (PDF or page photos), `includeImages` (default true), `checklistMode` (default true), `title`, `paperSize` (letter or a4), `llmApiKey` (your own OpenAI-compatible key, stored encrypted; required for your own manual), `llmModel` (default gpt-4o-mini), `llmBaseUrl`, `pdfPassword`.
+Minimal input: `{"sampleMode": true}`
+Output: dataset rows per section/step, plus `OUTPUT.pdf`, `REMAKE.md`, `REWRITE.json` and figure PNGs in the key-value store.
+Failure mode: a run with your own files but no `llmApiKey` stops in about 2 seconds with a clear message and charges nothing.
+Price: per successful remake (Text-only or Standard; see the Actor page). The free sample costs nothing.
 
 ## Quiet File Team MCP (offline guidance, not an Apify wrapper)
 
