@@ -2505,11 +2505,7 @@
           },
           "contactEmail": {
             "type": "string",
-            "default": "superdad@mail.grokbot.com",
-            "description": "Your contact email (required by SEC). SEC requires every automated request to declare a contact in its User-Agent header. It is sent to SEC only and is never stored in the output.",
-            "examples": [
-              "superdad@mail.grokbot.com"
-            ]
+            "description": "Your contact email (optional). SEC requires every automated request to declare a contact in its User-Agent header. It is sent to SEC only and is never stored in the output. Leave blank to use the Actor's built-in contact."
           },
           "years": {
             "type": "integer",
@@ -2523,8 +2519,7 @@
           }
         },
         "required": [
-          "companies",
-          "contactEmail"
+          "companies"
         ],
         "additionalProperties": false
       }
@@ -4618,6 +4613,135 @@
             "minimum": 1,
             "maximum": 10000,
             "description": "Maximum results. You pay per notice returned, so this also caps the cost. Default 500; hard max 10000."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "hacker_news_mention_monitor",
+      "actor": "pandadad0214/hacker-news-mention-monitor",
+      "title": "Hacker News Mention Monitor: Brand & Keyword Alerts",
+      "description": "Watch Hacker News stories and comments for brand, product, competitor or person names (keywords) and for links to website domains, and return one row per verified mention with type (story or comment), matched term and where it matched (title, link, text), a snippet around the match, author, created time and age, points and comment count for stories, the HN link, the story URL, and whether the thread is on the HN front page right now (rank from the live top stories). Every row is checked against the item's own text, so loose search hits are dropped and never billed. With onlyNew (default true) the Actor remembers returned mentions per stateKey in a named key-value store in your account, so scheduled runs return and bill only new mentions; frontPageAlerts re-sends a known story once when it reaches the front page. Unlike rss_feed_monitor (any site's feed items) and website_change_monitor (page diffs), this searches all of Hacker News through the official public HN Search (Algolia) and Firebase APIs. Use when you need brand monitoring, launch tracking, competitor mentions or a 'what did HN say about X since last time' step. Do not use for Reddit, X or other networks, for whole comment threads, or for private data. Parameters: keywords and/or domains (up to 50 total, at least one required); lookbackHours (default 72, max 720); onlyNew; stateKey; frontPageAlerts; itemTypes (story, comment); minPoints (stories only); skipHiringThreads (default true, skips the monthly Who is hiring threads); excludeKeywords; ignoreAuthors; caseSensitive; maxResults (default 200). Returns agentSummary per mention and a SUMMARY takeaway with counts per term and front-page threads; Excel HN_MENTIONS_XLSX and CSV. Billed per verified mention returned; runs with nothing new are free.",
+      "storeDescription": "Use this to get only the new Hacker News stories and comments that mention your brand, product, competitors or website domain, each match verified in the item's own text, with front-page flags and an optional Slack/Discord/webhook digest. Excel and CSV.",
+      "url": "https://apify.com/pandadad0214/hacker-news-mention-monitor",
+      "pricing": [
+        {
+          "event": "mention-returned",
+          "title": "Mention returned",
+          "usd": 0.0015
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "description": "Keywords to watch. Brand, product, competitor, founder or topic names. Each one is matched as a whole word or exact phrase (case-insensitive) in the story title, link or text, or in the comment text. Add spelling variants as separate lines. Up to 50 keywords and domains in total.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Apify"
+              ]
+            ]
+          },
+          "domains": {
+            "type": "array",
+            "description": "Website domains to watch. Find stories that link to these domains (including subdomains) and comments that contain a link to them, e.g. yourcompany.com or docs.yourcompany.com.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "apify.com"
+              ]
+            ]
+          },
+          "lookbackHours": {
+            "type": "integer",
+            "default": 72,
+            "minimum": 1,
+            "maximum": 720,
+            "description": "Look back (hours). How far back to search. With only-new on, a daily schedule can keep 48–72 hours: mentions already returned are skipped and not charged. Maximum 720 (30 days)."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": true,
+            "description": "Only new mentions since last run. Default on. Remembers returned mentions (per state key) in a named key-value store in your account, so scheduled runs return and charge only new ones."
+          },
+          "stateKey": {
+            "type": "string",
+            "description": "State key. Separate memory per watch list or client, e.g. brand, competitors or client-acme. Default: default."
+          },
+          "frontPageAlerts": {
+            "type": "boolean",
+            "default": true,
+            "description": "Re-alert when a story reaches the front page. Default on. If a story you were already told about later reaches the Hacker News front page (top 30), it is returned once more with alertReason reached-front-page."
+          },
+          "itemTypes": {
+            "type": "array",
+            "default": [
+              "story",
+              "comment"
+            ],
+            "description": "Watch stories, comments or both. Default both.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "story",
+                "comment"
+              ]
+            }
+          },
+          "minPoints": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Minimum story points. Skip stories below this score. Comments are not affected. 0 = keep all."
+          },
+          "skipHiringThreads": {
+            "type": "boolean",
+            "default": true,
+            "description": "Skip monthly hiring threads. Default on. Skips comments in the monthly 'Ask HN: Who is hiring?', 'Who wants to be hired?' and 'Freelancer? Seeking freelancer?' threads, where tech names appear in hundreds of job posts and résumés. Turn off to use them as hiring leads."
+          },
+          "excludeKeywords": {
+            "type": "array",
+            "description": "Exclude keywords. Drop mentions whose title, link or text contains any of these words or phrases (e.g. a common word your brand shares).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ignoreAuthors": {
+            "type": "array",
+            "description": "Ignore HN usernames. Skip mentions written by these Hacker News accounts, e.g. your own team.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Case-sensitive keywords. Turn on for names that are also common words (e.g. Linear, Notion, Bun)."
+          },
+          "webhookFormat": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "discord",
+              "json"
+            ],
+            "default": "slack",
+            "description": "Webhook format. slack = {text}, discord = {content}, json = {count, text, mentions[]}. Choices: slack = Slack (text); discord = Discord (content); json = JSON (full mention list)."
+          },
+          "maxResults": {
+            "type": "integer",
+            "default": 200,
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Maximum results. Stop after this many mentions (each is one charged result). Default 200."
           }
         },
         "required": [],

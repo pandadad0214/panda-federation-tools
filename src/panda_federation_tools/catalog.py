@@ -75,6 +75,7 @@ RESULT_CAP_FIELDS: dict[str, str] = {
     "france_company_leads": "maxResults",
     "rss_feed_monitor": "maxResults",
     "sam_gov_opportunities": "maxResults",
+    "hacker_news_mention_monitor": "maxResults",
 }
 
 # Tools published without pay-per-event pricing (no per-result charge).

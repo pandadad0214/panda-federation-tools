@@ -63,6 +63,7 @@ DOMAINS: dict[str, frozenset[str]] = {
             "bulk_domain_whois_expiry",
             "broken_link_checker",
             "rss_feed_monitor",
+            "hacker_news_mention_monitor",
         }
     ),
 }
@@ -111,10 +112,10 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "title": "Panda Web Security Tools",
         "scope": (
             "Site, email and agent safety: SPF/DKIM/DMARC, AI/SEO audit, page-change monitor, hidden AI instructions, "
-            "domain WHOIS/expiry, broken links, RSS feed monitor."
+            "domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor."
         ),
         "registry_description": (
-            "Site/email/agent safety and monitors: SPF/DKIM, SEO, change + RSS monitors, hidden-AI, WHOIS (7)."
+            "Site/email/agent safety, monitors: SPF/DKIM, SEO, change/RSS/HN mentions, hidden-AI, WHOIS (8)."
         ),
     },
 }

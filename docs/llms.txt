@@ -1,6 +1,6 @@
 # Panda Federation Tools
 
-> 40 public-data tools in four focused MCP servers: research (8), public funding (10), leads (15) and web security (7). Official or public sources. Pay per result. MIT.
+> 41 public-data tools in four focused MCP servers: research (8), public funding (10), leads (15) and web security (8). Official or public sources. Pay per result. MIT.
 
 Catalog (source of tool counts): https://pandadad0214.github.io/panda-federation-tools/webmcp-catalog.json
 
@@ -14,7 +14,7 @@ Needs `APIFY_TOKEN`. Prefer one focused server:
 - `uvx --from panda-federation-tools panda-public-funding-tools`
 - `uvx --from panda-federation-tools panda-leads-tools`
 - `uvx --from panda-federation-tools panda-web-security-tools`
-- Umbrella (all 40, or set `PFT_DOMAIN`): `uvx panda-federation-tools`
+- Umbrella (all 41, or set `PFT_DOMAIN`): `uvx panda-federation-tools`
 
 MCP client config example:
 

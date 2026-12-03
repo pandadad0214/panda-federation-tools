@@ -454,6 +454,17 @@ Output per item: `agentSummary`, `feedTitle`, `feedUrl`, `title`, `link`, `publi
 SUMMARY / files: `RSS_XLSX`, `RSS_CSV`, `FEED_STATUS`.
 Price: $0.0005 per item returned (already-seen items, failed feeds and empty runs are free).
 
+## Hacker News Mention Monitor
+
+URL: https://apify.com/pandadad0214/hacker-news-mention-monitor
+MCP tool (this repo): `hacker_news_mention_monitor`
+Use when: you need only the new Hacker News stories and comments that really mention a brand, product, competitor or person (keywords) or link to a website domain, since the last run, from the official public HN Search (Algolia) and Firebase APIs. Every row is verified in the item's own title, link or text.
+Input: `keywords`, `domains` (at least one; up to 50 total), `lookbackHours` (default 72, max 720), `onlyNew` (default true), `stateKey`, `frontPageAlerts` (default true), `itemTypes` (story, comment), `minPoints`, `skipHiringThreads` (default true), `excludeKeywords`, `ignoreAuthors`, `caseSensitive`, `webhookUrl` (secret; Console/API only), `webhookFormat` (slack, discord, json), `maxResults` (default 200).
+Minimal input: `{"keywords": ["Supabase"], "lookbackHours": 48, "onlyNew": false, "maxResults": 5}`
+Output per item: `agentSummary`, `mentionType`, `storyKind`, `alertReason` (new-mention or reached-front-page), `matchedTerms`, `matchedIn`, `title`, `snippet`, `hnUrl`, `linkUrl`, `author`, `createdAt`, `ageHours`, `points`, `numComments`, `storyOnFrontPage`, `storyRank`, `storyHnUrl`, `parentHnUrl`, `mentionKey`.
+SUMMARY / files: `HN_MENTIONS_XLSX` (with By term sheet), `HN_MENTIONS_CSV`, `WEBHOOK_STATUS`.
+Price: $0.0015 per verified mention returned (already-seen mentions, dropped loose search hits and empty runs are free).
+
 ## SAM.gov Contract Opportunities
 
 URL: https://apify.com/pandadad0214/sam-gov-opportunities

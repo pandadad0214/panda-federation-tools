@@ -1,12 +1,12 @@
 # Panda Federation Tools
 
-> Give Claude, Cursor or any MCP client 40 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers (research / public-funding / leads / web-security); load only the one the task needs. Official or open free sources only (Crossref, OpenAlex, PubMed, Unpaywall, Grants.gov, NIH, NSF, USAspending, FMCSA, public ATS job boards, Wikipedia pageviews, public DNS, Apple Podcasts, OpenStreetMap). Pay per result; JSON with `summary` or `agentSummary` and OK / CHECK / FIX where it applies.
+> Give Claude, Cursor or any MCP client 41 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers (research / public-funding / leads / web-security); load only the one the task needs. Official or open free sources only (Crossref, OpenAlex, PubMed, Unpaywall, Grants.gov, NIH, NSF, USAspending, FMCSA, public ATS job boards, Wikipedia pageviews, public DNS, Apple Podcasts, OpenStreetMap). Pay per result; JSON with `summary` or `agentSummary` and OK / CHECK / FIX where it applies.
 
 Recommended MCP entry points (stdio, Python; needs `APIFY_TOKEN`):
 - `uvx --from panda-federation-tools panda-research-tools` (8 tools: citations, literature, PubMed, experts, PDF tables, Wayback snapshots, topic trends)
 - `uvx --from panda-federation-tools panda-public-funding-tools` (10: grants, contracts, SAM.gov bids, SBIR/STTR, SEC, clinical trials, Federal Register, recalls, VIN, EU tenders)
 - `uvx --from panda-federation-tools panda-leads-tools` (15: NPI, podcasts, local businesses, hiring, enrichment, teams, trucking, IRS nonprofits, building permits, new Florida, Texas, New York and Colorado businesses, H-1B sponsors, French companies)
-- `uvx --from panda-federation-tools panda-web-security-tools` (7: email security, AI/SEO audit, change monitor, hidden AI scanner, domain WHOIS/expiry, broken links, RSS feed monitor)
+- `uvx --from panda-federation-tools panda-web-security-tools` (8: email security, AI/SEO audit, change monitor, hidden AI scanner, domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor)
 - Related, not an Apify wrapper: `uvx --from git+https://github.com/pandadad0214/quiet-file-team-mcp.git@v0.1.0 quiet-file-team-mcp` (6 offline Quiet File Team setup tools). Free core: https://github.com/pandadad0214/quiet-file-team. Paid configured kit editions ($29): Apify https://apify.com/pandadad0214/quiet-file-team-setup (per generated kit) or Agensi https://agensi.io/skills/quiet-file-team-setup-kit (one-time); switch steps are in each README
 
 Compatibility: `uvx panda-federation-tools` still lists all tools when `PFT_DOMAIN` is unset. Or set `PFT_DOMAIN` to one of research | public-funding | leads | web-security. You can also use Apify's MCP server (https://mcp.apify.com, Actor `pandadad0214/<slug>`), the Apify API, or the Apify Console. Full input and output details: [llms-full.txt](llms-full.txt).
@@ -72,6 +72,7 @@ Compatibility: `uvx panda-federation-tools` still lists all tools when `PFT_DOMA
 
 ## AI agent safety
 
+- [Hacker News Mention Monitor](https://apify.com/pandadad0214/hacker-news-mention-monitor) [MCP tool `hacker_news_mention_monitor`]: Use when you need only the new Hacker News stories and comments that really mention a brand, product, competitor or website domain since the last run, with points, front-page flag and an optional Slack/Discord/JSON webhook digest.
 - [RSS & Atom Feed Monitor](https://apify.com/pandadad0214/rss-feed-monitor) [MCP tool `rss_feed_monitor`]: Use when you need only the new items from many RSS, Atom or JSON feeds (or plain website URLs, feed autodiscovered) since the last run, with keyword and age filters.
 - [Broken Link Checker](https://apify.com/pandadad0214/broken-link-checker) [MCP tool `broken_link_checker`]: Use when you need to find 404s, redirects and dead links on a website: crawl start pages, check each unique link, and get status, final URL and broken/redirected flags with an Excel report.
 - [Hidden AI Instructions Scanner](https://apify.com/pandadad0214/hidden-ai-instructions-scanner) (free) [MCP tool `hidden_ai_instructions_scanner`]: Use before an agent reads a site it doesn't trust, to find text hidden from people but aimed at AI agents (prompt injection) with technique, location, excerpt and category (policy notice, manipulation, harmful).
@@ -101,6 +102,7 @@ Compatibility: `uvx panda-federation-tools` still lists all tools when `PFT_DOMA
 - Federal bids: `sam_gov_opportunities` (NAICS + set-aside), then `federal_contract_finder` for the incumbents.
 - French B2B: `france_company_leads`, then `company_website_enricher`.
 - Daily digest: `rss_feed_monitor` on blogs and regulator feeds.
+- Brand watch: `hacker_news_mention_monitor` on your brand, competitors and domain.
 - Site health: `broken_link_checker`, then `wayback_snapshot_finder` for dead pages.
 - Contractor and supplier sales: `building_permit_leads` (sortBy value), then `local_business_leads` for the contractors.
 - Domain portfolio: `bulk_domain_whois_expiry` (only expiringSoon), then `email_domain_security_checker` on the names you keep.

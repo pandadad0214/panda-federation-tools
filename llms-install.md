@@ -9,7 +9,7 @@ Follow these steps to add a **focused domain** MCP server for the user (preferre
    - research → `panda-research-tools` (8 tools)
    - public-funding → `panda-public-funding-tools` (10)
    - leads → `panda-leads-tools` (15)
-   - web-security → `panda-web-security-tools` (7)
+   - web-security → `panda-web-security-tools` (8)
 3. **Check that the server starts:**
    `uvx --from panda-federation-tools panda-research-tools --version`
    It should print the version number. The first start downloads the package from PyPI and can take 10 to 30 seconds.
