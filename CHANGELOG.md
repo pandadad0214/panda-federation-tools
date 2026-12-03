@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-03
+
 ### Added
 - New MCP tool now public on the Apify Store (41 tools total): `hacker_news_mention_monitor` (web-security): only-new, verified Hacker News story and comment mentions of brands, competitors or domains, with front-page flag and an optional webhook digest. TDQS description and `RESULT_CAP_FIELDS` (`maxResults`). Domain map: research 8, public-funding 10, leads 15, web-security 8 (all inside the 3–15 band).
 
@@ -123,7 +125,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Earlier
 - Tool index (`README.md`, `llms.txt`, `llms-full.txt`), MIT license and `server.json` for the hosted Academic Research MCP Server (`io.github.pandadad0214/panda-research-mcp`, version 1.0.0) in the official MCP Registry.
 
-[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.6.0...v1.7.0
