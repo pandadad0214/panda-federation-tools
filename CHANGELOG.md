@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Changed
+- README and llms.txt: no-install job bundle URLs for Apify's hosted MCP server (`https://mcp.apify.com?tools=...`): brand watch, citation safety, new-business outreach, federal bids and funding, healthcare.
 - llms-full.txt: cost-control note for agents from the 2026-12-05 audit (no-match runs, invalid input, spend caps, the two tools that charge per item checked or page processed, Overpass busy retries).
 
 ## [1.9.0] - 2026-12-03

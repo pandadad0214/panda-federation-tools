@@ -11,6 +11,13 @@ Recommended MCP entry points (stdio, Python; needs `APIFY_TOKEN`):
 
 Compatibility: `uvx panda-federation-tools` still lists all tools when `PFT_DOMAIN` is unset. Or set `PFT_DOMAIN` to one of research | public-funding | leads | web-security. You can also use Apify's MCP server (https://mcp.apify.com, Actor `pandadad0214/<slug>`), the Apify API, or the Apify Console. Full input and output details: [llms-full.txt](llms-full.txt).
 
+No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify account or token required):
+- Brand and competitor watch: https://mcp.apify.com?tools=pandadad0214/hacker-news-mention-monitor,pandadad0214/rss-feed-monitor,pandadad0214/website-change-monitor
+- Citation safety for AI drafts: https://mcp.apify.com?tools=pandadad0214/reference-checker,pandadad0214/citation-formatter,pandadad0214/literature-search
+- New-business outreach: https://mcp.apify.com?tools=pandadad0214/florida-new-business-leads,pandadad0214/texas-new-business-leads,pandadad0214/new-york-new-business-leads,pandadad0214/colorado-new-business-leads,pandadad0214/company-website-enricher
+- Federal bids and funding: https://mcp.apify.com?tools=pandadad0214/sam-gov-opportunities,pandadad0214/federal-contract-finder,pandadad0214/grants-finder,pandadad0214/sbir-sttr-topic-radar
+- Healthcare research and outreach: https://mcp.apify.com?tools=pandadad0214/npi-provider-lists,pandadad0214/clinical-trial-leads,pandadad0214/pubmed-evidence-table
+
 ## Citations and references
 
 - [Fake Citation Checker (Reference Checker)](https://apify.com/pandadad0214/reference-checker) [MCP tool `reference_checker`]: Use when you need to know whether references, DOIs or paper titles are real, correctly cited and not retracted (catches AI-hallucinated citations), then get the verified ones formatted in APA, MLA and BibTeX in the same run.

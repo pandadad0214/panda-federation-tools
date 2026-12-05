@@ -271,7 +271,12 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 ## Hosted options (no install)
 
 - **Academic Research MCP Server (Streamable HTTP):** `https://pandadad0214--panda-research-mcp.apify.actor/mcp` with header `Authorization: Bearer <your Apify token>`. Four research tools (`check_references`, `format_citations`, `search_literature`, `pubmed_evidence_table`). This is the server listed in the official MCP Registry as `io.github.pandadad0214/panda-research-mcp` ([server.json](server.json)) — a hosted research subset, not the full index. The full stdio umbrella is `io.github.pandadad0214/panda-federation-tools` ([server-federation-tools.json](server-federation-tools.json)).
-- **Apify's MCP server:** `https://mcp.apify.com` can call any of these Actors as `pandadad0214/<slug>`.
+- **Apify's MCP server:** `https://mcp.apify.com` can call any of these Actors as `pandadad0214/<slug>`. To load only the Actors one job needs (no install; sign in with your Apify account or token), use a job bundle URL:
+  - Brand and competitor watch: `https://mcp.apify.com?tools=pandadad0214/hacker-news-mention-monitor,pandadad0214/rss-feed-monitor,pandadad0214/website-change-monitor`
+  - Citation safety for AI drafts: `https://mcp.apify.com?tools=pandadad0214/reference-checker,pandadad0214/citation-formatter,pandadad0214/literature-search`
+  - New-business outreach: `https://mcp.apify.com?tools=pandadad0214/florida-new-business-leads,pandadad0214/texas-new-business-leads,pandadad0214/new-york-new-business-leads,pandadad0214/colorado-new-business-leads,pandadad0214/company-website-enricher`
+  - Federal bids and funding: `https://mcp.apify.com?tools=pandadad0214/sam-gov-opportunities,pandadad0214/federal-contract-finder,pandadad0214/grants-finder,pandadad0214/sbir-sttr-topic-radar`
+  - Healthcare research and outreach: `https://mcp.apify.com?tools=pandadad0214/npi-provider-lists,pandadad0214/clinical-trial-leads,pandadad0214/pubmed-evidence-table`
 - **Plain HTTP API:**
 
 ```bash
