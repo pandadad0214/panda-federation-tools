@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.pandadad0214/panda-federation-tools -->
 
-Give Claude, Cursor or any MCP client 41 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers. Each tool runs an Apify Actor on your own Apify account over official open data, priced per result (most $0.001–$0.004), and the free plan's $5 monthly credit covers trying them.
+Give Claude, Cursor or any MCP client 42 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers. Each tool runs an Apify Actor on your own Apify account over official open data, priced per result (most $0.001–$0.004), and the free plan's $5 monthly credit covers trying them.
 
 [![PyPI](https://img.shields.io/pypi/v/panda-federation-tools)](https://pypi.org/project/panda-federation-tools/)
 [![Latest Release](https://img.shields.io/github/v/release/pandadad0214/panda-federation-tools?label=latest%20release)](https://github.com/pandadad0214/panda-federation-tools/releases/latest)
@@ -48,7 +48,7 @@ No install? Use the hosted research subset (see [Hosted options](#hosted-options
 | --- | --- |
 | Purpose | MCP index + four focused public-data servers that run Panda Federation Apify Actors and return structured rows. |
 | Use when | A task needs scholarly checks, federal grants/contracts/filings, public B2B or local leads, or email/site/agent-safety audits from official sources. |
-| Do not use when | You need logged-in, paywalled or LinkedIn data, or a general web search; load only the one domain server the task needs, not the 41-tool umbrella. |
+| Do not use when | You need logged-in, paywalled or LinkedIn data, or a general web search; load only the one domain server the task needs, not the 42-tool umbrella. |
 | Install | `uvx --from panda-federation-tools <panda-research-tools\|panda-public-funding-tools\|panda-leads-tools\|panda-web-security-tools>` |
 | Auth | `APIFY_TOKEN` env var (your own Apify account; runs bill there). |
 | Outputs | JSON rows per result plus a one-line `summary` / `agentSummary` and a `SUMMARY` record with a takeaway and suggested next tool. |
@@ -66,7 +66,7 @@ Replace `apify_api_YOUR_TOKEN` below with your token, and never commit a file th
 | [`panda-research-tools`](https://github.com/pandadad0214/panda-research-tools) | 8 | Scholarly integrity, papers & trends | `uvx --from panda-federation-tools panda-research-tools` |
 | [`panda-public-funding-tools`](https://github.com/pandadad0214/panda-public-funding-tools) | 10 | Public money (grants, contracts, SAM.gov bids, EU tenders), filings & safety monitors | `uvx --from panda-federation-tools panda-public-funding-tools` |
 | [`panda-leads-tools`](https://github.com/pandadad0214/panda-leads-tools) | 15 | Public leads & enrichment | `uvx --from panda-federation-tools panda-leads-tools` |
-| [`panda-web-security-tools`](https://github.com/pandadad0214/panda-web-security-tools) | 8 | Site / email / agent safety & monitors | `uvx --from panda-federation-tools panda-web-security-tools` |
+| [`panda-web-security-tools`](https://github.com/pandadad0214/panda-web-security-tools) | 9 | Site / email / agent safety & monitors | `uvx --from panda-federation-tools panda-web-security-tools` |
 
 Or set `PFT_DOMAIN` to `research` | `public-funding` | `leads` | `web-security` while running `uvx panda-federation-tools`.
 
@@ -123,7 +123,7 @@ claude mcp add panda-research-tools --env APIFY_TOKEN=apify_api_YOUR_TOKEN -- \
 uvx panda-federation-tools
 ```
 
-Lists all 41 tools. Kept for older configs. Prefer a focused domain server above.
+Lists all 42 tools. Kept for older configs. Prefer a focused domain server above.
 
 ### Other ways to install
 - **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.0 panda-research-tools`
@@ -191,7 +191,7 @@ Lists all 41 tools. Kept for older configs. Prefer a focused domain server above
 | `colorado_new_business_leads` | [colorado-new-business-leads](https://apify.com/pandadad0214/colorado-new-business-leads) | New Colorado LLCs and corporations from official SOS open data, with a likely-owner flag | $0.0015 / business |
 | `france_company_leads` | [france-company-leads](https://apify.com/pandadad0214/france-company-leads) | French companies from the official SIRENE + RNE directory: SIREN, VAT, activity, size, revenue, directors | $0.002 / company |
 
-#### Web security (`panda-web-security-tools`) — 8 tools
+#### Web security (`panda-web-security-tools`) — 9 tools
 
 | MCP tool | Apify Actor | What it does | Price (Apify free plan) |
 |---|---|---|---|
@@ -203,6 +203,7 @@ Lists all 41 tools. Kept for older configs. Prefer a focused domain server above
 | `broken_link_checker` | [broken-link-checker](https://apify.com/pandadad0214/broken-link-checker) | Find 404s, redirects and dead links on a website | $0.001 / link |
 | `rss_feed_monitor` | [rss-feed-monitor](https://apify.com/pandadad0214/rss-feed-monitor) | Only-new items from RSS, Atom and JSON feeds (or websites), keyword and age filters | $0.0005 / item |
 | `hacker_news_mention_monitor` | [hacker-news-mention-monitor](https://apify.com/pandadad0214/hacker-news-mention-monitor) | Only-new, verified Hacker News stories and comments that mention your brand, competitors or domain, with front-page flag and webhook digest | $0.0015 / mention |
+| `google_news_monitor` | [google-news-monitor](https://apify.com/pandadad0214/google-news-monitor) | Only-new Google News articles about your brand, competitors or topics: syndicated copies folded, real publisher URLs, mention checked in headline or article, webhook digest | $0.002 / article |
 
 Every tool also accepts three optional run controls: `run_max_items` (results to return, default 50), `run_max_charge_usd` (spending cap for the call, default $0.50) and `run_timeout_secs` (default 120, max 300). While a run is in progress the server sends MCP progress notifications every few seconds, so clients that support them do not time out. Most tools answer in 5–15 seconds for a few inputs; `local_business_leads` and big crawls can take a minute or more, so give them `run_timeout_secs: 300`.
 
@@ -231,6 +232,7 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 - **EU tenders:** `eu_ted_tenders` (CPV + country) for European buyers; `sam_gov_opportunities` is the US counterpart.
 - **French B2B lists:** `france_company_leads` (NAF + department + size) → `company_website_enricher`.
 - **Brand and launch watch:** `hacker_news_mention_monitor` (keywords + your domain, hourly) → `rss_feed_monitor` for blogs and press.
+- **Press coverage and competitor news:** `google_news_monitor` (keywords, hourly or daily, only new) → `hacker_news_mention_monitor` for the developer crowd's reaction.
 - **Daily digest:** `rss_feed_monitor` (only new items, keywords) on competitor blogs and regulator feeds → `website_change_monitor` for pages without a feed.
 - **Site health:** `broken_link_checker` → `wayback_snapshot_finder` to recover dead pages.
 - **Contractor and supplier sales:** `building_permit_leads` (sortBy value) → `local_business_leads`.
@@ -242,7 +244,7 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 
 - You pay Apify per result, at the prices above, from your own Apify account. Apify Bronze, Silver and Gold plans get 10–30% off.
 - **Empty runs cost nothing per result.** Apify adds a tiny platform start fee (about $0.00005 per run).
-- `run_max_items` (default 50) also sets the Actor's own result limit on 37 of the 41 tools, so you only pay for the results you asked for. On `grants_finder`, `pdf_table_extractor`, `company_team_finder` and `sec_financials_excel` (whose limits count sources, pages, companies or years), set those fields directly; the charge cap still applies.
+- `run_max_items` (default 50) also sets the Actor's own result limit on 38 of the 42 tools, so you only pay for the results you asked for. On `grants_finder`, `pdf_table_extractor`, `company_team_finder` and `sec_financials_excel` (whose limits count sources, pages, companies or years), set those fields directly; the charge cap still applies.
 - Every MCP call is capped by `run_max_charge_usd` (default $0.50, set your own default with `PANDA_MAX_CHARGE_USD`). Apify stops the run when the cap is reached.
 - The MCP server itself is free and open source (MIT).
 

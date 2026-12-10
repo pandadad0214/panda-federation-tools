@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-03",
-  "generated_at": "2026-12-03T09:00:00-07:00",
+  "version": "2026-12-10",
+  "generated_at": "2026-12-10T09:00:00-07:00",
   "source": "Panda Federation public catalog. Tool counts come from this file, not from page copy.",
   "site": {
     "name": "Panda Federation Tools",
-    "description": "41 public-data tools in four focused MCP servers: research, public funding, leads and web security.",
+    "description": "42 public-data tools in four focused MCP servers: research, public funding, leads and web security.",
     "url": "https://pandadad0214.github.io/panda-federation-tools/",
     "links": {
       "github": "https://github.com/pandadad0214",
@@ -348,8 +348,8 @@
     {
       "id": "panda-web-security-tools",
       "name": "Panda Web Security Tools",
-      "tool_count": 8,
-      "description": "8 site and email safety tools and monitors: SPF/DKIM/DMARC, AI/SEO audit, hidden-AI scanner, domain WHOIS/expiry, broken links, website change monitor, RSS feed monitor and Hacker News mention monitor.",
+      "tool_count": 9,
+      "description": "9 site and email safety tools and monitors: SPF/DKIM/DMARC, AI/SEO audit, hidden-AI scanner, domain WHOIS/expiry, broken links, website change monitor, RSS feed monitor, Hacker News mention monitor and Google News monitor.",
       "repo": "https://github.com/pandadad0214/panda-web-security-tools",
       "homepage": "https://pandadad0214.github.io/panda-federation-tools/",
       "pypi": "https://pypi.org/project/panda-web-security-tools/",
@@ -400,6 +400,13 @@
           "url": "https://apify.com/pandadad0214/email-domain-security-checker"
         },
         {
+          "name": "google_news_monitor",
+          "title": "Google News Monitor",
+          "description": "Return only the new Google News articles about a brand, competitor or topic, with syndicated copies folded and real publisher URLs.",
+          "apify": "https://apify.com/pandadad0214/google-news-monitor",
+          "url": "https://apify.com/pandadad0214/google-news-monitor"
+        },
+        {
           "name": "hacker_news_mention_monitor",
           "title": "Hacker News Mention Monitor",
           "description": "Return only the new, verified Hacker News stories and comments that mention a brand, competitor or domain.",
@@ -432,8 +439,8 @@
     {
       "id": "panda-federation-tools",
       "name": "Panda Federation Tools (umbrella)",
-      "tool_count": 41,
-      "description": "Index package for all 41 public-data tools across the four focused servers. Prefer a focused server unless an older config still loads the umbrella.",
+      "tool_count": 42,
+      "description": "Index package for all 42 public-data tools across the four focused servers. Prefer a focused server unless an older config still loads the umbrella.",
       "repo": "https://github.com/pandadad0214/panda-federation-tools",
       "homepage": "https://pandadad0214.github.io/panda-federation-tools/",
       "pypi": "https://pypi.org/project/panda-federation-tools/",

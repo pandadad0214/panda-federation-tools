@@ -456,6 +456,17 @@ Output per item: `agentSummary`, `feedTitle`, `feedUrl`, `title`, `link`, `publi
 SUMMARY / files: `RSS_XLSX`, `RSS_CSV`, `FEED_STATUS`.
 Price: $0.0005 per item returned (already-seen items, failed feeds and empty runs are free).
 
+## Google News Monitor
+
+URL: https://apify.com/pandadad0214/google-news-monitor
+MCP tool (this repo): `google_news_monitor`
+Use when: you need only the new Google News articles about a brand, product, competitor, company, person or topic since the last run, from Google News public RSS search feeds. Syndicated copies of the same headline are folded into one row (`alsoCoveredBy`, `outletCount`), publisher URLs are resolved from news.google.com links, and each mention is checked in the headline or the publisher page's article body (`mentionFoundIn`: headline, article, or google match (not checked) when a paywall blocks reading). Not for full article text, social networks or archives older than 30 days.
+Input: `keywords` (1-30, required), `lookbackHours` (default 48, max 720), `onlyNew` (default true), `stateKey`, `verifyMode` (smart default, strict, off), `collapseSyndicated` (default true), `resolvePublisherUrls` (default true), `exactPhrase` (default true), `caseSensitive`, `edition` (24 editions, default US:en), `excludeKeywords`, `onlySites`, `excludeSites`, `maxArticlesPerKeyword` (default 100, up to 1000 with day-window splitting), `maxResults` (default 100), `webhookUrl` (secret), `webhookFormat` (slack, discord, json).
+Minimal input: `{"keywords": ["Hugging Face"], "lookbackHours": 24, "onlyNew": false, "maxResults": 5}`
+Output per item: `agentSummary`, `publishedAt`, `ageHours`, `title`, `source`, `sourceDomain`, `publisherUrl`, `googleNewsUrl`, `matchedTerms`, `mentionFoundIn`, `snippet`, `alsoCoveredBy`, `outletCount`, `edition`, `articleKey`, `storyKey`.
+SUMMARY / files: `GOOGLE_NEWS_XLSX` (with By term and By outlet sheets), `GOOGLE_NEWS_CSV`, `WEBHOOK_STATUS`.
+Price: $0.002 per new article returned (already-seen articles, folded copies, articles dropped by the mention check and empty runs are free).
+
 ## Hacker News Mention Monitor
 
 URL: https://apify.com/pandadad0214/hacker-news-mention-monitor

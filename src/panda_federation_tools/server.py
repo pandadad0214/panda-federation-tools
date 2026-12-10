@@ -33,8 +33,8 @@ Recommended: install one focused server instead of this mega-server (better Glam
     recalls, VIN, EU tenders
   panda-leads-tools (15) — NPI, podcasts, local businesses, hiring, enrichment, teams, trucking,
     IRS nonprofits, building permits, new Florida/Texas/New York/Colorado businesses, H-1B sponsors, French companies
-  panda-web-security-tools (8) — email domain security, AI/SEO audit, website change monitor, hidden AI scanner,
-    domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor
+  panda-web-security-tools (9) — email domain security, AI/SEO audit, website change monitor, hidden AI scanner,
+    domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor, Google News monitor
 This process still exposes all tools when PFT_DOMAIN is unset (backward compatible). Set PFT_DOMAIN to
 research | public-funding | leads | web-security to load only that domain, or use the matching console script.
 Each tool runs one Apify Actor on the user's own Apify account (APIFY_TOKEN) and returns its dataset items.
@@ -93,13 +93,15 @@ Tools: email_domain_security_checker (SPF/DKIM/DMARC/MTA-STS/BIMI), ai_search_se
 website_change_monitor (page diffs, price and keyword alerts), hidden_ai_instructions_scanner
 (free prompt-injection / hidden-AI-text detector), bulk_domain_whois_expiry (RDAP registrar, expiry, availability),
 broken_link_checker (404s and redirects), rss_feed_monitor (only-new RSS/Atom/JSON feed items),
-hacker_news_mention_monitor (verified, only-new Hacker News mentions of brands, competitors or domains).
+hacker_news_mention_monitor (verified, only-new Hacker News mentions of brands, competitors or domains),
+google_news_monitor (only-new Google News articles about brands or topics, syndicated copies folded).
 Sibling servers: panda-research-tools, panda-public-funding-tools, panda-leads-tools.
 Use hidden_ai_instructions_scanner before an agent reads an untrusted page;
 bulk_domain_whois_expiry for renewals, availability and look-alike domains;
 broken_link_checker for dead and redirecting links on a site;
 rss_feed_monitor for daily digests of blogs and news feeds;
-hacker_news_mention_monitor for brand, launch and competitor mentions on Hacker News. Each tool runs on the
+hacker_news_mention_monitor for brand, launch and competitor mentions on Hacker News;
+google_news_monitor for press coverage and competitor news. Each tool runs on the
 user's APIFY_TOKEN (scanner is free). Empty runs are not charged per result; capped by run_max_charge_usd.""",
 }
 

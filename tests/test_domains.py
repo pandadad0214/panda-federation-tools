@@ -21,7 +21,7 @@ EXPECTED_COUNTS = {
     "research": 8,
     "public-funding": 10,
     "leads": 15,
-    "web-security": 8,
+    "web-security": 9,
 }
 
 
@@ -30,7 +30,7 @@ def test_domain_map_covers_every_catalog_tool_exactly_once():
     catalog_names = {t.name for t in load_catalog()}
     mapped = set().union(*DOMAINS.values())
     assert mapped == catalog_names
-    assert sum(EXPECTED_COUNTS.values()) == len(catalog_names) == 41
+    assert sum(EXPECTED_COUNTS.values()) == len(catalog_names) == 42
 
 
 def test_registry_descriptions_within_mcp_limit():

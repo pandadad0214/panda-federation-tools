@@ -64,6 +64,7 @@ DOMAINS: dict[str, frozenset[str]] = {
             "broken_link_checker",
             "rss_feed_monitor",
             "hacker_news_mention_monitor",
+            "google_news_monitor",
         }
     ),
 }
@@ -115,7 +116,7 @@ DOMAIN_META: dict[str, dict[str, str]] = {
             "domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor."
         ),
         "registry_description": (
-            "Site/email/agent safety, monitors: SPF/DKIM, SEO, change/RSS/HN mentions, hidden-AI, WHOIS (8)."
+            "Site/email/agent safety, monitors: SPF/DKIM, SEO, change/RSS/HN/news mentions, hidden-AI, WHOIS (9)."
         ),
     },
 }

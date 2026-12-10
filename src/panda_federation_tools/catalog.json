@@ -4747,6 +4747,169 @@
         "required": [],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "google_news_monitor",
+      "actor": "pandadad0214/google-news-monitor",
+      "title": "Google News Monitor: Only-New Brand & Keyword Alerts",
+      "description": "Watch Google News for brand, product, competitor, company, person or topic names (keywords) and return one row per new story with headline, outlet and its domain, the real publisher URL (resolved from the news.google.com link), published time and age, matched terms, where each term was found (headline, article = found in the publisher page's article body, or 'google match (not checked)' when the page could not be read), a snippet, and syndicated copies of the same headline from other outlets folded into one row (alsoCoveredBy, outletCount). With onlyNew (default true) the Actor remembers returned article ids and story headlines per stateKey in a named key-value store in your account, so scheduled runs return and bill only new stories. Unlike rss_feed_monitor (feeds you list) and hacker_news_mention_monitor (Hacker News only), this searches all of Google News through its public RSS search feeds. Use when you need press and news monitoring, PR coverage, competitor announcements or a 'what's new in the news about X since last time' step. Do not use for full article text, paywalled content, social networks or historical archives older than 30 days. Parameters: keywords (1-30, required); lookbackHours (default 48, max 720); onlyNew; stateKey; verifyMode (smart default, strict, off); collapseSyndicated (default true); resolvePublisherUrls (default true); exactPhrase (default true); caseSensitive; edition (24 Google News editions, default US:en); excludeKeywords; onlySites; excludeSites (domains or outlet names); maxArticlesPerKeyword (default 100, day-window splitting up to 1000); maxResults (default 100); optional webhookUrl + webhookFormat (slack, discord, json). Returns agentSummary per article and a SUMMARY takeaway with counts per term and outlet; Excel GOOGLE_NEWS_XLSX and CSV. Billed per new article returned; already-seen articles, folded copies, articles dropped by the mention check and runs with nothing new are free.",
+      "storeDescription": "Use this to get only the new Google News articles about your brand, competitors or topics, with syndicated copies folded into one row, real publisher URLs, each mention checked in the headline or article, and an optional Slack/Discord/webhook digest.",
+      "url": "https://apify.com/pandadad0214/google-news-monitor",
+      "pricing": [
+        {
+          "event": "article-returned",
+          "title": "New article returned",
+          "usd": 0.002
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "description": "Keywords to watch. Brand, product, competitor, company, person or topic names. Each is searched as an exact phrase on Google News and then checked in the headline or the article itself. Add spelling variants as separate lines. Up to 30 per run.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Apify"
+              ]
+            ]
+          },
+          "lookbackHours": {
+            "type": "integer",
+            "default": 48,
+            "minimum": 1,
+            "maximum": 720,
+            "description": "Look back (hours). How far back to search. With only-new on, an hourly or daily schedule can keep 24–48 hours: articles already returned are skipped and not charged. Maximum 720 (30 days)."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": true,
+            "description": "Only new articles since last run. Default on. Remembers returned articles and stories (per state key) in a named key-value store in your account, so scheduled runs return and charge only new ones."
+          },
+          "stateKey": {
+            "type": "string",
+            "description": "State key. Separate memory per watch list or client, e.g. brand, competitors or client-acme. Default: default."
+          },
+          "verifyMode": {
+            "type": "string",
+            "enum": [
+              "smart",
+              "strict",
+              "off"
+            ],
+            "default": "smart",
+            "description": "Mention check. Google News also matches pages where your term only appears in a sidebar or a related link. Smart (default) opens the publisher page and drops articles that do not mention the term. Choices: smart = Smart: keep if the term is in the headline or the article text; keep Google's match when the page can't be read; strict = Strict: keep only when the term is confirmed in the headline or article text; off = Off: keep every Google match."
+          },
+          "collapseSyndicated": {
+            "type": "boolean",
+            "default": true,
+            "description": "Fold syndicated copies into one row. Default on. The same headline from many outlets (wire stories, press releases) becomes one row with an Also covered by list and an outlet count. Folded copies are not charged."
+          },
+          "resolvePublisherUrls": {
+            "type": "boolean",
+            "default": true,
+            "description": "Resolve real publisher URLs. Default on. Turns news.google.com redirect links into the publisher's article URL (needed for the article check). No extra charge."
+          },
+          "exactPhrase": {
+            "type": "boolean",
+            "default": true,
+            "description": "Exact phrase search. Default on: each keyword is searched in quotes. Turn off for broad topic searches."
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Case-sensitive check. Useful for short brand names that are also common words (e.g. Notion, Linear)."
+          },
+          "edition": {
+            "type": "string",
+            "enum": [
+              "US:en",
+              "GB:en",
+              "CA:en",
+              "AU:en",
+              "IN:en",
+              "IE:en",
+              "NZ:en",
+              "SG:en",
+              "ZA:en",
+              "DE:de",
+              "AT:de",
+              "CH:de",
+              "FR:fr",
+              "BE:fr",
+              "ES:es",
+              "MX:es-419",
+              "AR:es-419",
+              "IT:it",
+              "NL:nl",
+              "BR:pt-419",
+              "PT:pt-150",
+              "PL:pl",
+              "SE:sv",
+              "JP:ja"
+            ],
+            "default": "US:en",
+            "description": "Google News edition. Country and language edition of Google News to search. Choices: US:en = United States (English); GB:en = United Kingdom (English); CA:en = Canada (English); AU:en = Australia (English); IN:en = India (English); IE:en = Ireland (English); NZ:en = New Zealand (English); SG:en = Singapore (English); ZA:en = South Africa (English); DE:de = Germany (German); AT:de = Austria (German); CH:de = Switzerland (German); FR:fr = France (French); BE:fr = Belgium (French); ES:es = Spain (Spanish); MX:es-419 = Mexico (Spanish); AR:es-419 = Argentina (Spanish); IT:it = Italy (Italian); NL:nl = Netherlands (Dutch); BR:pt-419 = Brazil (Portuguese); PT:pt-150 = Portugal (Portuguese); PL:pl = Poland (Polish); SE:sv = Sweden (Swedish); JP:ja = Japan (Japanese)."
+          },
+          "excludeKeywords": {
+            "type": "array",
+            "description": "Exclude keywords. Skip articles with these words in the headline (also removed in the Google search). E.g. jobs, stock price, obituary.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onlySites": {
+            "type": "array",
+            "description": "Only these sites. Restrict to these publisher domains, e.g. techcrunch.com, reuters.com (up to 10).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excludeSites": {
+            "type": "array",
+            "description": "Exclude sites or outlets. Skip these publisher domains or outlet names, e.g. yourcompany.com, prnewswire.com, Yahoo Finance.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxArticlesPerKeyword": {
+            "type": "integer",
+            "default": 100,
+            "minimum": 50,
+            "maximum": 1000,
+            "description": "Max Google results per keyword. Google News returns about 100 articles per search. For windows longer than a day with a full first page, the run splits the search into day windows up to this number."
+          },
+          "maxResults": {
+            "type": "integer",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 3000,
+            "description": "Max articles per run. Upper limit of new articles returned (and charged) per run. Your maximum charge per run also caps it."
+          },
+          "webhookFormat": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "discord",
+              "json"
+            ],
+            "default": "slack",
+            "description": "Webhook format. Body format for the webhook. Choices: slack = Slack incoming webhook; discord = Discord webhook; json = Plain JSON (Zapier, Make, n8n, your API)."
+          },
+          "proxyConfiguration": {
+            "type": "object",
+            "default": {
+              "useApifyProxy": false
+            },
+            "description": "Proxy. Optional. Leave off for normal use. If Google News starts rate-limiting large runs, turn on Apify Proxy."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ]
 }

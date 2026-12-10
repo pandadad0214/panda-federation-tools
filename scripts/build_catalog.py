@@ -63,6 +63,7 @@ SLUGS = [
     "rss-feed-monitor",
     "sam-gov-opportunities",
     "hacker-news-mention-monitor",
+    "google-news-monitor",
 ]
 # Inputs an agent should not pass through a chat transcript, or that only work in the Console.
 SKIP_EDITORS = {"fileupload"}
