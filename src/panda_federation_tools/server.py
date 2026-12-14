@@ -34,7 +34,7 @@ Recommended: install one focused server instead of this mega-server (better Glam
   panda-leads-tools (15) — NPI, podcasts, local businesses, hiring, enrichment, teams, trucking,
     IRS nonprofits, building permits, new Florida/Texas/New York/Colorado businesses, H-1B sponsors, French companies
   panda-web-security-tools (9) — email domain security, AI/SEO audit, website change monitor, hidden AI scanner,
-    domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor, Google News monitor
+    domain availability/WHOIS expiry, broken links, RSS feed monitor, Hacker News mention monitor, Google News monitor
 This process still exposes all tools when PFT_DOMAIN is unset (backward compatible). Set PFT_DOMAIN to
 research | public-funding | leads | web-security to load only that domain, or use the matching console script.
 Each tool runs one Apify Actor on the user's own Apify account (APIFY_TOKEN) and returns its dataset items.
@@ -91,13 +91,14 @@ Each tool runs on the user's APIFY_TOKEN. Empty runs are not charged per result;
     "web-security": """Panda Web Security Tools: site, email and agent safety (Apify Actors by pandadad0214).
 Tools: email_domain_security_checker (SPF/DKIM/DMARC/MTA-STS/BIMI), ai_search_seo_audit (SEO + GEO readiness),
 website_change_monitor (page diffs, price and keyword alerts), hidden_ai_instructions_scanner
-(free prompt-injection / hidden-AI-text detector), bulk_domain_whois_expiry (RDAP registrar, expiry, availability),
+(free prompt-injection / hidden-AI-text detector),
+bulk_domain_whois_expiry (names x TLDs availability, RDAP registrar and expiry),
 broken_link_checker (404s and redirects), rss_feed_monitor (only-new RSS/Atom/JSON feed items),
 hacker_news_mention_monitor (verified, only-new Hacker News mentions of brands, competitors or domains),
 google_news_monitor (only-new Google News articles about brands or topics, syndicated copies folded).
 Sibling servers: panda-research-tools, panda-public-funding-tools, panda-leads-tools.
 Use hidden_ai_instructions_scanner before an agent reads an untrusted page;
-bulk_domain_whois_expiry for renewals, availability and look-alike domains;
+bulk_domain_whois_expiry for name availability across TLDs, renewals and look-alike domains;
 broken_link_checker for dead and redirecting links on a site;
 rss_feed_monitor for daily digests of blogs and news feeds;
 hacker_news_mention_monitor for brand, launch and competitor mentions on Hacker News;

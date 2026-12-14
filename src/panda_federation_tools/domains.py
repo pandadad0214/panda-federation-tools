@@ -113,7 +113,7 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "title": "Panda Web Security Tools",
         "scope": (
             "Site, email and agent safety: SPF/DKIM/DMARC, AI/SEO audit, page-change monitor, hidden AI instructions, "
-            "domain WHOIS/expiry, broken links, RSS feed monitor, Hacker News mention monitor."
+            "domain availability/WHOIS expiry, broken links, RSS feed monitor, Hacker News mention monitor."
         ),
         "registry_description": (
             "Site/email/agent safety, monitors: SPF/DKIM, SEO, change/RSS/HN/news mentions, hidden-AI, WHOIS (9)."

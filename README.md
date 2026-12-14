@@ -199,7 +199,7 @@ Lists all 42 tools. Kept for older configs. Prefer a focused domain server above
 | `ai_search_seo_audit` | [ai-search-seo-audit](https://apify.com/pandadad0214/ai-search-seo-audit) | SEO and AI-search (GEO) readiness per page, AI crawler access, llms.txt draft | $0.004 / page |
 | `website_change_monitor` | [website-change-monitor](https://apify.com/pandadad0214/website-change-monitor) | Page diffs, price changes and keyword alerts on any public page | $0.0015 / page |
 | `hidden_ai_instructions_scanner` | [hidden-ai-instructions-scanner](https://apify.com/pandadad0214/hidden-ai-instructions-scanner) | Finds text hidden from people but aimed at AI agents (prompt injection) | Free |
-| `bulk_domain_whois_expiry` | [bulk-domain-whois-expiry](https://apify.com/pandadad0214/bulk-domain-whois-expiry) | Bulk RDAP/WHOIS: registrar, expiry and days left, availability, DNS host | $0.001 / domain |
+| `bulk_domain_whois_expiry` | [bulk-domain-whois-expiry](https://apify.com/pandadad0214/bulk-domain-whois-expiry) | Domain availability for names x TLDs (official RDAP), plus bulk WHOIS: registrar, expiry and days left, DNS host | $0.001 / definite answer, no start fee |
 | `broken_link_checker` | [broken-link-checker](https://apify.com/pandadad0214/broken-link-checker) | Find 404s, redirects and dead links on a website | $0.001 / link |
 | `rss_feed_monitor` | [rss-feed-monitor](https://apify.com/pandadad0214/rss-feed-monitor) | Only-new items from RSS, Atom and JSON feeds (or websites), keyword and age filters | $0.0005 / item |
 | `hacker_news_mention_monitor` | [hacker-news-mention-monitor](https://apify.com/pandadad0214/hacker-news-mention-monitor) | Only-new, verified Hacker News stories and comments that mention your brand, competitors or domain, with front-page flag and webhook digest | $0.0015 / mention |
@@ -237,6 +237,7 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 - **Site health:** `broken_link_checker` → `wayback_snapshot_finder` to recover dead pages.
 - **Contractor and supplier sales:** `building_permit_leads` (sortBy value) → `local_business_leads`.
 - **Domain portfolio:** `bulk_domain_whois_expiry` (only expiringSoon) → `email_domain_security_checker`.
+- **Name a product:** `bulk_domain_whois_expiry` with `names` x `tlds` (only available) → pick the free endings.
 - **Dead links and dated evidence:** `wayback_snapshot_finder` → `reference_checker`.
 - **Market research:** `topic_trends_tracker` → `literature_search` or `podcast_leads_finder` on rising topics.
 

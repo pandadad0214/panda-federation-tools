@@ -367,16 +367,16 @@ Output per item: `agentSummary`, `taxpayerNumber`, `name`, `address`, `city`, `s
 SUMMARY / files: `TXBIZ_XLSX`, `TXBIZ_CSV`.
 Price: $0.0015 per business returned.
 
-## Bulk Domain WHOIS & Expiry Checker
+## Domain Availability Checker & WHOIS Expiry (RDAP): Names x TLDs
 
 URL: https://apify.com/pandadad0214/bulk-domain-whois-expiry
 MCP tool (this repo): `bulk_domain_whois_expiry`
-Use when: you need registrar, created and expiry dates, days to expiry, availability, locks, nameservers and DNS host for many domains via official RDAP (WHOIS fallback).
-Input: `domains` (up to 10,000; URLs ok), `expiringWithinDays` (default 60), `only` (all, expiringSoon, available, registered), `rootDomainOnly` (default true), `followRegistrar`, `sortBy` (input, expiry), `maxResults`.
-Minimal input: `{"domains": ["apify.com", "wikipedia.org", "example.com"], "maxResults": 3}`
-Output per item: `agentSummary`, `domain`, `registered`, `available`, `registrar`, `createdDate`, `updatedDate`, `expiresDate`, `daysToExpiry`, `ageYears`, `expiringSoon`, `statuses`, `transferLocked`, `pendingDelete`, `nameservers`, `dnsHost`, `dnssec`, `registrantOrg`, `registrantCountry`, `abuseEmail`, `source`.
-SUMMARY / files: `DOMAINS_XLSX`, `DOMAINS_CSV`.
-Price: $0.001 per domain returned.
+Use when: you need to know which brand or product names are available across many TLDs (names x TLDs, optional prefixes / suffixes / hyphen variants), or registrar, created and expiry dates, days to expiry, locks, nameservers and DNS host for many existing domains. Sources: official registry RDAP (IANA bootstrap), registry WHOIS where RDAP is missing, DNS-over-HTTPS as a last resort (marked "likely").
+Input: `names` + `tlds` (default com, net, org, io, ai, co, app, dev, xyz, me), `prefixes`, `suffixes`, `hyphenVariants`, or `domains` (up to 10,000; URLs ok; can be combined), `only` (all, available, availableConfirmed, registered, expiringSoon, definite), `sortBy` (auto, availableFirst, input, expiry), `expiringWithinDays` (default 60), `rootDomainOnly` (default true), `followRegistrar`, `maxResults`.
+Minimal input: `{"names": ["pandaleads"], "tlds": ["com", "io", "ai"]}` or `{"domains": ["apify.com", "wikipedia.org"], "maxResults": 2}`
+Output per item: `agentSummary`, `domain`, `status` (available, registered, reserved, likely available, likely registered, unknown), `confidence`, `name`, `tld`, `variant`, `possiblyPremium`, `registered`, `available`, `registrar`, `createdDate`, `updatedDate`, `expiresDate`, `daysToExpiry`, `ageYears`, `expiringSoon`, `statuses`, `transferLocked`, `pendingDelete`, `nameservers`, `dnsHost`, `dnssec`, `registrantOrg`, `registrantCountry`, `abuseEmail`, `source`, `billable`.
+SUMMARY / files: `statusCounts`, `availableDomains`, `byName`; `DOMAINS_XLSX`, `DOMAINS_CSV`.
+Price: $0.001 per domain with a definite answer (available or registered); likely, reserved and unknown results are free; no start fee beyond Apify's $0.00005 actor start.
 
 ## New York New Business Leads
 

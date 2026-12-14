@@ -3388,9 +3388,9 @@
     {
       "name": "bulk_domain_whois_expiry",
       "actor": "pandadad0214/bulk-domain-whois-expiry",
-      "title": "Bulk Domain WHOIS & Expiry Checker (RDAP): Registrar & Dates",
-      "description": "Check many domains at once with official RDAP (WHOIS fallback): registered or available, registrar, created/updated/expiry dates, days to expiry, transfer lock and pending-delete status, nameservers, DNS host and DNSSEC. Unlike email_domain_security_checker (SPF/DKIM/DMARC mail security) and company_website_enricher (site content and contacts), this is registration and expiry data for a domain portfolio. Use when you audit a domain portfolio for renewals, check which names are available, or verify registrar and DNS host for vendors or phishing look-alikes. Do not use for website content, uptime or email-auth checks (use email_domain_security_checker). Parameters: domains accepts URLs (scheme, www and paths stripped; duplicates dropped; up to 10,000); rootDomainOnly (default true) reduces subdomains to the registrable domain; expiringWithinDays sets the expiringSoon flag and only=expiringSoon|available|registered returns (and bills) just that subset; sortBy=expiry puts the soonest renewals first; followRegistrar adds registrant org/country when published but is slower; maxResults caps billed domains. Failed lookups are free. Returns per item: agentSummary, domain, registered, available, registrar, registrarIanaId, createdDate, updatedDate, expiresDate, daysToExpiry, ageYears, expiringSoon, statuses, transferLocked, pendingDelete, nameservers, dnsHost, dnssec, registrantOrg, registrantCountry, abuseEmail, source; plus DOMAINS_XLSX/CSV.",
-      "storeDescription": "Check many domains at once with official RDAP (WHOIS fallback) for availability and expiry. Registrar, created and expiry dates, days left, locks, nameservers, DNS host and DNSSEC per domain. Excel and CSV.",
+      "title": "Domain Availability Checker & WHOIS Expiry (RDAP): Names x TLDs",
+      "description": "Check domain name availability across many TLDs (names x TLDs) or bulk-check existing domains, from official registry RDAP (IANA bootstrap), registry WHOIS where RDAP is missing, and DNS-over-HTTPS only as a last resort marked 'likely'. Unlike email_domain_security_checker (SPF/DKIM/DMARC mail security) and company_website_enricher (site content and contacts), this is registration data: available or taken, plus registrar and expiry for taken names. Use when you shortlist product or company names (which of these names is free on .com, .io, .ai, .app?), sweep a brand across TLDs for look-alikes, or audit a domain portfolio for renewals. Do not use for website content, uptime or email-auth checks (use email_domain_security_checker). Parameters: names (brand names without an ending; spaces, hyphens and CamelCase are joined; IDN ok) x tlds (default com, net, org, io, ai, co, app, dev, xyz, me); optional prefixes, suffixes and hyphenVariants add brandable variations (checked after the plain names); domains accepts full domains or URLs (up to 10,000) and can be combined with names; only=all|available|availableConfirmed|registered|expiringSoon|definite; sortBy=auto (available first for names, input order for domains)|availableFirst|input|expiry; expiringWithinDays sets the expiringSoon flag; rootDomainOnly (default true); followRegistrar adds registrant org/country when published but is slower; maxResults caps how many domains are checked. Only definite answers (available or registered) are billed; likely, reserved and unknown results are free; no per-run start fee. Returns per item: agentSummary, domain, status (available, registered, reserved, likely available, likely registered, unknown), confidence, name, tld, variant, possiblyPremium, registered, available, registrar, registrarIanaId, createdDate, updatedDate, expiresDate, daysToExpiry, ageYears, expiringSoon, statuses, transferLocked, pendingDelete, nameservers, dnsHost, dnssec, registrantOrg, registrantCountry, abuseEmail, source, billable; SUMMARY has statusCounts, availableDomains and byName; plus DOMAINS_XLSX/CSV.",
+      "storeDescription": "Use this to check if domain names are available across many TLDs (names x TLDs, brandable variations) or bulk-check domains: registrar, expiry date, days left. Official RDAP. Excel/CSV.",
       "url": "https://apify.com/pandadad0214/bulk-domain-whois-expiry",
       "pricing": [
         {
@@ -3402,63 +3402,111 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "domains": {
+          "names": {
             "type": "array",
-            "description": "Domains. Up to 10,000 domains or URLs (https://, www. and paths are removed; duplicates dropped).",
+            "description": "Names to check (names x TLDs). Brand or product names without an ending, e.g. pandaleads or \"Panda Leads\". Each name is checked across every TLD below. Spaces, hyphens and CamelCase are joined (Panda Leads -> pandaleads); international names (bücher) work too. Leave empty to check full domains instead.",
             "items": {
               "type": "string"
             },
             "examples": [
               [
-                "apify.com",
-                "wikipedia.org",
-                "github.io"
+                "pandaleads",
+                "quillbyte"
               ]
             ]
           },
-          "expiringWithinDays": {
-            "type": "integer",
-            "default": 60,
-            "minimum": 1,
-            "maximum": 3650,
-            "description": "Expiring soon = within N days. Flags domains whose expiry is this close. Default 60."
-          },
-          "only": {
-            "type": "string",
-            "enum": [
-              "all",
-              "expiringSoon",
-              "available",
-              "registered"
+          "tlds": {
+            "type": "array",
+            "default": [
+              "com",
+              "net",
+              "org",
+              "io",
+              "ai",
+              "co",
+              "app",
+              "dev",
+              "xyz",
+              "me"
             ],
-            "default": "all",
-            "description": "Only return. Filter the results (you pay only for returned domains). Choices: all = All domains; expiringSoon = Expiring soon only; available = Not registered (likely available) only; registered = Registered only."
+            "description": "TLDs (endings) to try. Endings to check each name against, with or without the dot. Default: com, net, org, io, ai, co, app, dev, xyz, me. Two-part endings like co.uk work.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prefixes": {
+            "type": "array",
+            "description": "Brandable prefixes (optional). Also try each name with these in front, e.g. get, try, use -> getpandaleads.com. Variations are checked after the plain names, so Maximum results trims them first.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suffixes": {
+            "type": "array",
+            "description": "Brandable suffixes (optional). Also try each name with these at the end, e.g. hq, app, labs -> pandaleadshq.com.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hyphenVariants": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add hyphen variants. Also try panda-leads (multi-word names) and get-pandaleads / pandaleads-hq (with prefixes or suffixes)."
+          },
+          "domains": {
+            "type": "array",
+            "description": "Domains (bulk WHOIS / expiry check). Or paste full domains or URLs, up to 10,000 (https://, www. and paths are removed; duplicates dropped), e.g. apify.com or https://www.github.io/. Can be combined with names.",
+            "items": {
+              "type": "string"
+            }
           },
           "rootDomainOnly": {
             "type": "boolean",
             "default": true,
             "description": "Look up the root domain. blog.example.co.uk -> example.co.uk. Off = look up exactly what you typed."
           },
-          "followRegistrar": {
-            "type": "boolean",
-            "default": false,
-            "description": "Ask the registrar's RDAP too. Adds registrant org/country when the registrar publishes them (slower)."
+          "expiringWithinDays": {
+            "type": "integer",
+            "default": 60,
+            "minimum": 1,
+            "maximum": 3650,
+            "description": "Expiring soon = within N days. Flags registered domains whose expiry is this close. Default 60."
+          },
+          "only": {
+            "type": "string",
+            "enum": [
+              "all",
+              "available",
+              "availableConfirmed",
+              "registered",
+              "expiringSoon",
+              "definite"
+            ],
+            "default": "all",
+            "description": "Only return. Filter the results. You pay only for returned domains with a definite registry answer (available or registered). Choices: all = All domains; available = Available only (incl. likely available); availableConfirmed = Available only, confirmed by the registry; registered = Registered only; expiringSoon = Expiring soon only; definite = Definite answers only (available or registered)."
           },
           "sortBy": {
             "type": "string",
             "enum": [
+              "auto",
+              "availableFirst",
               "input",
               "expiry"
             ],
-            "default": "input",
-            "description": "Sort by. Order of results. Choices: input = Input order; expiry = Soonest expiry first."
+            "default": "auto",
+            "description": "Sort by. Auto = available first for name checks, input order for domain lists. Choices: auto = Auto; availableFirst = Available first; input = Input order; expiry = Soonest expiry first."
+          },
+          "followRegistrar": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ask the registrar's RDAP too. Adds registrant org/country for registered domains when the registrar publishes them (slower)."
           },
           "maxResults": {
             "type": "integer",
             "default": 1000,
             "minimum": 1,
             "maximum": 50000,
-            "description": "Maximum results. You pay per domain returned, so this also caps the cost. Default 1000."
+            "description": "Maximum results. Most domains to check and return (names x TLDs x variations are trimmed to this; one run checks up to 10,000). You pay only per definite answer, so this also caps the cost. Default 1000."
           }
         },
         "required": [],
