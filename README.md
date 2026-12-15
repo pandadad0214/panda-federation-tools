@@ -17,6 +17,7 @@ Give Claude, Cursor or any MCP client 42 public-data tools for research, US fede
 [![Listed on Submit AI Tools](https://submitaitools.org/static_submitaitools/images/submitaitools.png)](https://submitaitools.org/pandadad0214-github-io-panda-federation-tools/)
 [![Featured on TrustedMCP](https://trustedmcp.io/badge/s/5i9jxtssjsksrhl6bhv6.svg)](https://trustedmcp.io/l/5i9jxtssjsksrhl6bhv6)
 [![pandadad0214/panda-federation-tools MCP server](https://glama.ai/mcp/servers/pandadad0214/panda-federation-tools/badges/score.svg)](https://glama.ai/mcp/servers/pandadad0214/panda-federation-tools)
+[![#1 on MCP Hunter, Week 48, 2026](https://mcp-hunter.com/week/2026/48/badge/1.svg?style=pill)](https://mcp-hunter.com/week/2026/48)
 
 **[⬇ Download the latest Release](https://github.com/pandadad0214/panda-federation-tools/releases/latest)** · [Changelog](CHANGELOG.md)
 
