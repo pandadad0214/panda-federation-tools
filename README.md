@@ -200,7 +200,7 @@ Lists all 42 tools. Kept for older configs. Prefer a focused domain server above
 | `ai_search_seo_audit` | [ai-search-seo-audit](https://apify.com/pandadad0214/ai-search-seo-audit) | SEO and AI-search (GEO) readiness per page, AI crawler access, llms.txt draft | $0.004 / page |
 | `website_change_monitor` | [website-change-monitor](https://apify.com/pandadad0214/website-change-monitor) | Page diffs, price changes and keyword alerts on any public page | $0.0015 / page |
 | `hidden_ai_instructions_scanner` | [hidden-ai-instructions-scanner](https://apify.com/pandadad0214/hidden-ai-instructions-scanner) | Finds text hidden from people but aimed at AI agents (prompt injection) | Free |
-| `bulk_domain_whois_expiry` | [bulk-domain-whois-expiry](https://apify.com/pandadad0214/bulk-domain-whois-expiry) | Domain availability for names x TLDs (official RDAP), plus bulk WHOIS: registrar, expiry and days left, DNS host | $0.001 / definite answer, no start fee |
+| `bulk_domain_whois_expiry` | [bulk-domain-whois-expiry](https://apify.com/pandadad0214/bulk-domain-whois-expiry) | Domain availability for names x TLDs (official RDAP), plus bulk WHOIS: registrar, expiry and days left, DNS host | $0.001 / definite answer + tiny Actor-start fee |
 | `broken_link_checker` | [broken-link-checker](https://apify.com/pandadad0214/broken-link-checker) | Find 404s, redirects and dead links on a website | $0.001 / link |
 | `rss_feed_monitor` | [rss-feed-monitor](https://apify.com/pandadad0214/rss-feed-monitor) | Only-new items from RSS, Atom and JSON feeds (or websites), keyword and age filters | $0.0005 / item |
 | `hacker_news_mention_monitor` | [hacker-news-mention-monitor](https://apify.com/pandadad0214/hacker-news-mention-monitor) | Only-new, verified Hacker News stories and comments that mention your brand, competitors or domain, with front-page flag and webhook digest | $0.0015 / mention |
@@ -281,6 +281,7 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
   - New-business outreach: `https://mcp.apify.com?tools=pandadad0214/florida-new-business-leads,pandadad0214/texas-new-business-leads,pandadad0214/new-york-new-business-leads,pandadad0214/colorado-new-business-leads,pandadad0214/company-website-enricher`
   - Federal bids and funding: `https://mcp.apify.com?tools=pandadad0214/sam-gov-opportunities,pandadad0214/federal-contract-finder,pandadad0214/grants-finder,pandadad0214/sbir-sttr-topic-radar`
   - Healthcare research and outreach: `https://mcp.apify.com?tools=pandadad0214/npi-provider-lists,pandadad0214/clinical-trial-leads,pandadad0214/pubmed-evidence-table`
+  - Name and launch a site (domain availability, email DNS security, AI search/SEO audit, broken links): `https://mcp.apify.com?tools=pandadad0214/bulk-domain-whois-expiry,pandadad0214/email-domain-security-checker,pandadad0214/ai-search-seo-audit,pandadad0214/broken-link-checker`
 - **Plain HTTP API:**
 
 ```bash
