@@ -34,7 +34,7 @@ classifiers = [
 ]
 dependencies = [
   "mcp==2.3.0",
-  "httpx2==2.16.2",
+  "httpx2==2.18.1",
   "jsonschema==4.26.0",
   "anyio==4.16.0",
 ]
@@ -59,7 +59,7 @@ panda-web-security-tools = "panda_federation_tools.server:main_web_security"
 dev = [
   "pytest==9.2.0",
   "pytest-asyncio==1.5.0",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   "mypy==2.4.1",
   "types-jsonschema",
   "pip-audit==2.10.1",
