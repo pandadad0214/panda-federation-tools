@@ -380,8 +380,8 @@
         },
         {
           "name": "broken_link_checker",
-          "title": "Broken Link Checker",
-          "description": "Crawl start pages and report 404s, redirects and dead links with an Excel report.",
+          "title": "Broken Link Checker & Redirect Map Validator",
+          "description": "Verify a migration redirect map (old URL to expected URL, verdict per row), bulk-check URL status and redirect chains, check a sitemap, or crawl a site for 404s.",
           "apify": "https://apify.com/pandadad0214/broken-link-checker",
           "url": "https://apify.com/pandadad0214/broken-link-checker"
         },

@@ -93,13 +93,13 @@ Tools: email_domain_security_checker (SPF/DKIM/DMARC/MTA-STS/BIMI), ai_search_se
 website_change_monitor (page diffs, price and keyword alerts), hidden_ai_instructions_scanner
 (free prompt-injection / hidden-AI-text detector),
 bulk_domain_whois_expiry (names x TLDs availability, RDAP registrar and expiry),
-broken_link_checker (404s and redirects), rss_feed_monitor (only-new RSS/Atom/JSON feed items),
+broken_link_checker (redirect map verdicts, URL status, 404s), rss_feed_monitor (only-new RSS/Atom/JSON feed items),
 hacker_news_mention_monitor (verified, only-new Hacker News mentions of brands, competitors or domains),
 google_news_monitor (only-new Google News articles about brands or topics, syndicated copies folded).
 Sibling servers: panda-research-tools, panda-public-funding-tools, panda-leads-tools.
 Use hidden_ai_instructions_scanner before an agent reads an untrusted page;
 bulk_domain_whois_expiry for name availability across TLDs, renewals and look-alike domains;
-broken_link_checker for dead and redirecting links on a site;
+broken_link_checker to verify a migration redirect map, bulk URL status or dead links on a site;
 rss_feed_monitor for daily digests of blogs and news feeds;
 hacker_news_mention_monitor for brand, launch and competitor mentions on Hacker News;
 google_news_monitor for press coverage and competitor news. Each tool runs on the

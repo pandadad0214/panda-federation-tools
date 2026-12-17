@@ -4037,9 +4037,9 @@
     {
       "name": "broken_link_checker",
       "actor": "pandadad0214/broken-link-checker",
-      "title": "Broken Link Checker: 404s, Redirects and Dead Links",
-      "description": "Crawl one or more start pages and check every unique http(s) link for HTTP status, final URL after redirects, a broken flag (status 400+) and a redirected flag, with external links checked by default. Unlike ai_search_seo_audit (page SEO/GEO scoring) and website_change_monitor (content diffs over time), this finds dead and redirecting links. Use when SEO, content or agency teams need a 404 report for a site or page. Do not use to search the web, to crawl a whole large site in one call or to check private or internal addresses (blocked and never billed). Parameters: startUrls (required in practice) are the pages crawled; maxPages is pages followed per host (1 = only the start pages); maxLinks caps checked links and therefore billing; checkExternal=false stays on-site; timeoutSecs is the per-request timeout (default 15). Billed per link that returns an HTTP status; timeouts, DNS failures and robots-skipped targets are free. Returns per item: agentSummary, originalUrl, finalUrl, statusCode, broken, redirected, external, contentType, sourcePage, error; plus LINKS_XLSX (all links plus a Broken sheet)/CSV.",
-      "storeDescription": "Find broken links on a website: crawl your start pages (optional same-host follow) and check every unique http(s) link. Status, final URL, redirect and broken flags per link, in an Excel report with a broken-only sheet.",
+      "title": "Broken Link Checker & Redirect Map Validator: Bulk URL Status",
+      "description": "Two modes. URL list / redirect map mode (urls, redirectMap or sitemapUrl): follow each URL hop by hop and return final status, every redirect hop, and a verdict; with 'old-url expected-url' rows (or redirectMap [{from,to}]) each old URL is judged correct, works with issues or broken with reasons such as wrong destination, no redirect, redirect chain, temporary 302, redirect to homepage, loop, soft 404, noindex or canonical elsewhere. Crawl mode (startUrls): crawl start pages and check every unique http(s) link for status, final URL and broken/redirected flags. Unlike ai_search_seo_audit (page SEO/GEO scoring) and website_change_monitor (content diffs), this verifies links and redirects. Use when SEO, dev or agency teams need to verify a site migration redirect map, bulk-check URL status, check a sitemap or find 404s. Do not use to search the web or to check private or internal addresses (blocked and never billed). Parameters: urls (one URL or 'old new' pair per line; paths need baseUrl), redirectMap, sitemapUrl, baseUrl, checkIndexability (default true), ignoreQueryInMatch, stateKey (monitor name; rows show changed/unchanged) and onlyChanged (bill only changed rows); crawl: startUrls, maxPages, checkExternal; maxLinks caps URLs and billing (URL mode up to 10,000); timeoutSecs. Billed per URL that returns an HTTP status; timeouts, DNS/TLS failures and unchanged rows with onlyChanged are free. Returns per item: agentSummary, verdict, problems, originalUrl, expectedUrl, finalUrl, statusCode, hops, chain, indexable, changed (URL mode) or originalUrl, finalUrl, statusCode, broken, redirected, sourcePage (crawl mode); SUMMARY takeaway + needsFixing; LINKS_XLSX (Results + Needs fixing sheets)/CSV.",
+      "storeDescription": "Use this to check a site migration redirect map or any URL list in bulk: every redirect hop, final status and a verdict per old URL (correct, works with issues, broken) with the reason. Sitemap check, only-changed monitoring, and crawl mode for broken links.",
       "url": "https://apify.com/pandadad0214/broken-link-checker",
       "pricing": [
         {
@@ -4051,9 +4051,71 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "urls": {
+            "type": "array",
+            "description": "URL list or redirect map (old URL, expected new URL). One per line. Just a URL = bulk status check (final status, every redirect hop, problems). 'old-url expected-url' (space, comma, tab or ' -> ' between them) = redirect map check with a verdict per row: correct, works with issues or broken. Paths like /old-page work when you set Base URL. Paste straight from a spreadsheet; a header row and # lines are skipped. When this is filled, the crawl settings below are ignored.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "https://old-site.com/pricing https://new-site.com/plans",
+                "https://old-site.com/blog/launch https://new-site.com/news/launch",
+                "https://example.com/some-page"
+              ]
+            ]
+          },
+          "redirectMap": {
+            "type": "array",
+            "description": "Redirect map as JSON (API / agents). Optional alternative to the list above for API users: [{\"from\": \"old URL or /path\", \"to\": \"expected URL or /path\"}]. 'old'/'new', 'source'/'target' also work.",
+            "examples": [
+              [
+                {
+                  "from": "https://old-site.com/pricing",
+                  "to": "https://new-site.com/plans"
+                }
+              ]
+            ]
+          },
+          "sitemapUrl": {
+            "type": "string",
+            "description": "Sitemap URL (check every URL in it). Optional. Checks every in the sitemap (sitemap indexes and .gz followed), up to Maximum URLs. Good for a post-launch check that every listed page answers 200 with no redirect.",
+            "examples": [
+              "https://example.com/sitemap.xml"
+            ]
+          },
+          "baseUrl": {
+            "type": "string",
+            "description": "Base URL for path-only lines. Used when a line starts with /path. Expected paths without a host use the old URL's host when this is empty.",
+            "examples": [
+              "https://old-site.com"
+            ]
+          },
+          "checkIndexability": {
+            "type": "boolean",
+            "default": true,
+            "description": "Read final page (title, noindex, canonical, soft 404). Reads up to 300 KB of the final HTML page to flag noindex, a canonical pointing elsewhere, meta refresh redirects and soft 404s ('page not found' on a 200 page). Turn off for header-only speed."
+          },
+          "ignoreQueryInMatch": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ignore ?query when matching the expected URL. Treat https://new.com/page?utm=x as the same destination as https://new.com/page."
+          },
+          "stateKey": {
+            "type": "string",
+            "description": "Monitor name (remember results between runs). Optional. Any short name. Results are remembered under it, so each row shows changed / unchanged / new and the previous status. Use it with a schedule to watch redirects or key pages after launch.",
+            "examples": [
+              "client-a-migration"
+            ]
+          },
+          "onlyChanged": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return URLs that changed since the last run. Needs a monitor name. Unchanged URLs are not returned and not charged; the first run returns everything."
+          },
           "startUrls": {
             "type": "array",
-            "description": "Start URLs. Pages to start from. The Actor fetches each page, extracts http(s) links, and checks them. Leave empty for a short demo on example.com. One URL per line.",
+            "description": "Start URLs. Crawl mode: pages to start from. The Actor fetches each page, extracts http(s) links and checks them. Ignored when the URL list, redirect map or sitemap above is filled. Leave everything empty for a short demo on example.com.",
             "items": {
               "type": "string"
             },
@@ -4071,17 +4133,16 @@
             "maximum": 100,
             "description": "Pages to crawl per host. How many HTML pages on the same host as each start URL to fetch for extracting more links. 1 = only the start URL(s). Further same-host pages are queued only when this is greater than 1. robots.txt is respected for crawl sources."
           },
-          "maxLinks": {
-            "type": "integer",
-            "default": 200,
-            "minimum": 1,
-            "maximum": 2000,
-            "description": "Maximum links to check. Maximum unique http(s) URLs to check. This is what you are charged for. Hard max 2,000. (maxResults is accepted as an alias.)"
-          },
           "checkExternal": {
             "type": "boolean",
             "default": true,
             "description": "Check outbound (external) links. When on, links to other hosts are checked too. Turn off to check only same-host links."
+          },
+          "maxLinks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Maximum URLs to check. Maximum unique URLs to check (what you are charged for). URL list / sitemap mode: default 1,000, up to 10,000. Crawl mode: default 200, up to 2,000. (maxResults is accepted as an alias.)"
           },
           "timeoutSecs": {
             "type": "integer",

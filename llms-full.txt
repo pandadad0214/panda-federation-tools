@@ -411,16 +411,17 @@ Output per item: `agentSummary`, `noticeId`, `title`, `publicationDate`, `countr
 SUMMARY / files: `TED_XLSX`, `TED_CSV`.
 Price: $0.002 per notice returned.
 
-## Broken Link Checker
+## Broken Link Checker & Redirect Map Validator
 
 URL: https://apify.com/pandadad0214/broken-link-checker
 MCP tool (this repo): `broken_link_checker`
-Use when: you need to find 404s, redirects and dead links on a website: crawl start pages and check each unique http(s) link.
-Input: `startUrls`, `maxPages` (default 5), `maxLinks` (default 200), `checkExternal` (default true), `timeoutSecs` (default 15).
-Minimal input: `{"startUrls": ["https://example.com"], "maxPages": 1, "maxLinks": 20}`
-Output per item: `agentSummary`, `originalUrl`, `finalUrl`, `statusCode`, `broken`, `redirected`, `external`, `contentType`, `sourcePage`, `error`.
-SUMMARY / files: `LINKS_XLSX` (all links + Broken sheet), `LINKS_CSV`.
-Price: $0.001 per link that returns an HTTP status.
+Use when: you need to verify a site migration redirect map (each old URL lands on the expected new URL in one permanent hop), bulk-check URL status and redirect chains, check every URL in a sitemap, or crawl a site for 404s.
+Input (URL list / redirect map mode): `urls` (one URL, or "old-url expected-url" per line; comma, tab, `->` and `.htaccess` Redirect lines accepted; header rows skipped), `redirectMap` ([{"from", "to"}]), `sitemapUrl`, `baseUrl` (for /path lines), `checkIndexability` (default true), `ignoreQueryInMatch` (default false), `stateKey` (monitor name), `onlyChanged` (default false), `maxLinks` (default 1,000, up to 10,000), `timeoutSecs` (default 15).
+Input (crawl mode, used when the fields above are empty): `startUrls`, `maxPages` (default 5), `maxLinks` (default 200, up to 2,000), `checkExternal` (default true).
+Minimal input: `{"redirectMap": [{"from": "http://python.org/", "to": "https://www.python.org/"}]}` or `{"startUrls": ["https://example.com"], "maxPages": 1, "maxLinks": 20}`
+Output per item (URL mode): `agentSummary`, `verdict` (map: correct / works with issues / broken; list: ok / redirect / issues / broken / not checked), `problems`, `originalUrl`, `expectedUrl`, `finalUrl`, `statusCode`, `firstStatus`, `hops`, `chain`, `redirectChain`, `temporaryRedirect`, `redirectLoop`, `redirectsToHomepage`, `softNotFound`, `destinationMatch`, `indexable`, `title`, `robots`, `canonical`, `changed`, `previousStatus`. Crawl mode: `originalUrl`, `finalUrl`, `statusCode`, `broken`, `redirected`, `external`, `sourcePage`, `error`.
+SUMMARY / files: SUMMARY `takeaway`, `verdictCounts`, `problemCounts`, `needsFixing`; `LINKS_XLSX` (Results + Needs fixing sheets, or Links + Broken in crawl mode), `LINKS_CSV`.
+Price: $0.001 per URL that returns an HTTP status (timeouts, DNS/TLS failures, blocked addresses and unchanged rows with onlyChanged are free).
 
 ## Colorado New Business Leads
 
