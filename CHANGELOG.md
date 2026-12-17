@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-17
+
 ### Added
 - New MCP tool now public on the Apify Store (42 tools total): `google_news_monitor` (web-security): only-new Google News articles about brands, competitors or topics, syndicated copies folded into one row, real publisher URLs, mention checked in the headline or article, optional webhook digest.
 
@@ -134,7 +136,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Earlier
 - Tool index (`README.md`, `llms.txt`, `llms-full.txt`), MIT license and `server.json` for the hosted Academic Research MCP Server (`io.github.pandadad0214/panda-research-mcp`, version 1.0.0) in the official MCP Registry.
 
-[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.7.0...v1.8.0
