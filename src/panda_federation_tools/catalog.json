@@ -1587,9 +1587,9 @@
     {
       "name": "podcast_leads_finder",
       "actor": "pandadad0214/podcast-leads-finder",
-      "title": "Podcast Leads Finder: Podcast Host Emails & Guest Booking List",
+      "title": "Podcast Directory Scraper: Host Contacts & Guest Booking List",
       "description": "Find active podcasts to pitch by topic from Apple Podcasts and each show's public RSS feed: host, contact email published in the feed, website, socials, episode count, last episode date and a guest-friendly signal. Unlike local_business_leads or company_team_finder (businesses and staff), this targets shows and their hosts for guest booking or sponsorship outreach. Use when you need a podcast guesting, PR or sponsorship list for a niche. Do not use for audience or download numbers (not public) or for general topic popularity (use topic_trends_tracker). Parameters: each keyword is searched separately and results are de-duplicated; deepSearch=true (default) searches descriptions too for up to 3x more shows but is slower. onlyWithEmail and guestFriendlyOnly filter before billing, so they shrink both list and cost. activeWithinDays=0 includes dormant shows. Emails come only from RSS feeds; nothing is guessed. Returns per item: agentSummary, podcastName, author, email, emailSource, website, socials, appleUrl, feedUrl, primaryGenre, episodeCount, lastEpisodeDate, avgDaysBetweenEpisodes, guestFriendly, guestEpisodeShare, recentEpisodeTitles.",
-      "storeDescription": "Find active podcasts to pitch by topic and country. One row per show with host, the contact email published in its RSS feed, website, socials, episode count, last episode date and a has-guests signal, plus Excel and CSV.",
+      "storeDescription": "Podcast directory scraper for Apple Podcasts: active shows to pitch by topic and country, with host, the contact email published in its RSS feed, website, socials, episode count, last episode date and a has-guests signal. Excel and CSV.",
       "url": "https://apify.com/pandadad0214/podcast-leads-finder",
       "pricing": [
         {
@@ -1830,9 +1830,9 @@
     {
       "name": "company_website_enricher",
       "actor": "pandadad0214/company-website-enricher",
-      "title": "Company Website Enricher: Tech Stack, Emails & Socials",
-      "description": "Enrich company domains from public sources (the company's own site with robots.txt respected, DNS and RDAP): name, description, published emails and phones, LinkedIn and socials, address, tech stack by category, mail provider, SaaS tools seen in DNS and domain age. Unlike company_team_finder (named people and titles) and company_hiring_signals (open jobs), this returns one firmographic row per company. Use when you have domains and need contact points, technographics or a filter like sites running Shopify or HubSpot. Do not use to find people (use company_team_finder) or to grade email security (use email_domain_security_checker). Parameters: onlyWithTech, onlyWithEmail and onlyWithPhone filter before billing, so filtered-out domains are free. extraPages (0-4) reads contact/about/team pages: more found contacts, slower runs, same price. Only published contacts are returned; no guessed emails. Unreachable sites are free. Returns per item: agentSummary, companyName, description, primaryEmail, emails, phones, linkedinUrl, socials, address, cms, techStack, techByCategory, mailProvider, emailSendingTools, verifiedServices, domainCreated, domainAgeYears, domainExpires, registrar, copyrightYear, status.",
-      "storeDescription": "Enrich a list of company domains in one run with contacts, socials and tech stack. Name, description, public emails and phones, LinkedIn and social links, CMS, analytics, CRM, ads and chat tools, mail provider, SaaS seen in DNS and domain age. Excel and CSV.",
+      "title": "Website Contact Extractor & Tech Stack Enricher: Emails & Tech",
+      "description": "Use when you need verified public emails (including Cloudflare-protected and obfuscated addresses), E.164 phones, WhatsApp/Telegram/booking links, contact forms, 11 social profiles, 155+ technologies, mail provider, DNS-verified SaaS, and RDAP domain age for any list of company domains or pasted CSV text. Accepts domains, URLs, emails, or domainsText; filter by onlyWithEmail, onlyWithPhone, or onlyWithTech.",
+      "storeDescription": "Use this to extract verified public emails (including Cloudflare-protected & obfuscated addresses), phones, WhatsApp/booking links, contact forms, 11 socials, and 155+ technologies + DNS SaaS tools from any list of company domains in one flat per-domain run. Excel and CSV.",
       "url": "https://apify.com/pandadad0214/company-website-enricher",
       "pricing": [
         {
@@ -1846,20 +1846,28 @@
         "properties": {
           "domains": {
             "type": "array",
-            "description": "Company domains, websites or emails. One per line: example.com, https://www.example.com/page or name@example.com all work (the domain is extracted, duplicates dropped). Leave empty for a 3-domain demo.",
+            "description": "Company domains, website URLs or emails. One per line: example.com, https://www.example.com/page or name@example.com all work (duplicates dropped, private/local addresses blocked). Leave both fields empty for a 3-domain demo.",
             "items": {
               "type": "string"
             },
             "examples": [
               [
-                "glossier.com",
-                "basecamp.com"
+                "apify.com",
+                "basecamp.com",
+                "allbirds.com"
               ]
+            ]
+          },
+          "domainsText": {
+            "type": "string",
+            "description": "Or paste domains / URLs / CSV text. Optional. Paste a newline-, comma-, semicolon- or tab-separated list of domains, URLs or emails (e.g., straight from a spreadsheet). Combined with the list above and deduplicated.",
+            "examples": [
+              "apify.com, basecamp.com\nallbirds.com"
             ]
           },
           "onlyWithTech": {
             "type": "array",
-            "description": "Only return sites using any of these technologies. Optional. Keep only domains where at least one of these shows up in the tech stack, email tools or DNS-verified services, e.g. Shopify, HubSpot, Klaviyo, WordPress, Salesforce, Microsoft 365. Others are not returned and not charged.",
+            "description": "Only return sites using any of these technologies. Optional. Keep only domains where at least one of these shows up in the 155+ tech stack, email tools or DNS-verified services, e.g. Shopify, HubSpot, Klaviyo, WordPress, Stripe, Next.js. Filtered-out domains cost nothing.",
             "items": {
               "type": "string"
             },
@@ -1873,19 +1881,19 @@
           "onlyWithEmail": {
             "type": "boolean",
             "default": false,
-            "description": "Only return domains with a public email. Domains without an email on their website are not returned and not charged."
+            "description": "Only return domains with a public email. Domains without a public email on their website are not returned and not charged."
           },
           "onlyWithPhone": {
             "type": "boolean",
             "default": false,
-            "description": "Only return domains with a phone number. Domains without a phone link on their website are not returned and not charged."
+            "description": "Only return domains with a phone number. Domains without a phone number on their website are not returned and not charged."
           },
           "extraPages": {
             "type": "integer",
             "default": 2,
             "minimum": 0,
             "maximum": 4,
-            "description": "Extra pages per site. Besides the home page, read up to this many contact / about / team pages to find emails, phones and the address. 0 to 4; default 2."
+            "description": "Extra pages per site. Besides the home page, read up to this many contact / about / team / imprint pages to find emails, phones, WhatsApp, booking links and contact forms. Included in the flat per-domain price (0 to 4; default 2)."
           },
           "maxDomains": {
             "type": "integer",
@@ -1977,9 +1985,9 @@
     {
       "name": "company_team_finder",
       "actor": "pandadad0214/company-team-finder",
-      "title": "Company Team & Decision-Maker Finder: Names, Titles, Emails",
+      "title": "Company Team & Decision-Maker Finder + Website Enricher",
       "description": "Find the named people at a company from its own public website (team, leadership, about and staff pages): name, title, seniority, department, decision-maker flag, published email, LinkedIn link and the company's email pattern. Unlike company_website_enricher (one firmographic row per company) and researcher_expert_finder (academics ranked by publications), this returns one row per person; it never scrapes LinkedIn. Use when you need decision makers or staff contacts at known companies. Do not use for academic experts (use researcher_expert_finder), for company-level contacts or tech stack (use company_website_enricher), or when the site has no team page. Parameters: billing is per person, not per company, so maxPeoplePerCompany (most senior first) and decisionMakersOnly are the main cost levers; run_max_items sets maxCompanies only. Pasting the exact team page URL is faster and more reliable than a bare domain. maxPagesPerCompany trades coverage for speed. emailGuess is inferred (pattern from published emails, else unverified first.last) and comes with emailConfidence; verify before sending. Companies with no readable team page are free. Returns per item: agentSummary, company, domain, name, firstName, lastName, title, seniority, department, isDecisionMaker, email, emailGuess, emailConfidence, linkedinUrl, profileUrl, sourceUrl, foundVia.",
-      "storeDescription": "Find the people behind a company from its own website, with no LinkedIn scraping. Names, job titles, seniority, department, published emails, LinkedIn links and the email pattern, read from team, leadership and staff pages. Excel and CSV.",
+      "storeDescription": "Find team members & decision-makers (names, titles, seniority, emails, LinkedIn, email pattern) plus full website enrichment (tech stack, public emails, phones, socials, DNS SaaS & domain age). Excel & CSV.",
       "url": "https://apify.com/pandadad0214/company-team-finder",
       "pricing": [
         {
@@ -2003,6 +2011,11 @@
                 "https://www.fishmanhaygood.com/attorneys/"
               ]
             ]
+          },
+          "enrichCompany": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enrich companies (tech stack, emails, phones, socials, DNS & domain age). On by default. Adds tech stack (~150 fingerprints), CMS, public company emails & phones, social links, mail provider, SPF/DNS SaaS tools, and domain age to every person row plus the Companies & Technologies Excel sheets."
           },
           "decisionMakersOnly": {
             "type": "boolean",
@@ -2045,6 +2058,31 @@
               ]
             }
           },
+          "onlyWithTech": {
+            "type": "array",
+            "description": "Only companies using any of these technologies. Optional. Keep only companies where at least one of these shows up in the tech stack, mail provider, SPF tools or DNS-verified services. Filtered companies are free.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Shopify",
+                "HubSpot",
+                "WordPress",
+                "Microsoft 365"
+              ]
+            ]
+          },
+          "onlyWithEmail": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only companies with a public email. Optional. Keep only companies that publish a company email or at least one person email on their website. Others are skipped and free."
+          },
+          "onlyWithPhone": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only companies with a public phone number. Optional. Keep only companies that publish a phone link on their website. Others are skipped and free."
+          },
           "maxPeoplePerCompany": {
             "type": "integer",
             "default": 50,
@@ -2057,14 +2095,14 @@
             "default": 6,
             "minimum": 2,
             "maximum": 20,
-            "description": "Max pages per company. Home page plus team, leadership, about and staff pages. Default 6."
+            "description": "Max pages per company. Home page plus team, leadership, about, staff and contact pages. Default 6."
           },
           "maxCompanies": {
             "type": "integer",
             "default": 100,
             "minimum": 1,
             "maximum": 5000,
-            "description": "Maximum companies. You pay per person found; companies with nobody found are free."
+            "description": "Maximum companies. You pay per person found; companies with nobody found or filtered out are free."
           }
         },
         "required": [],
@@ -3255,9 +3293,9 @@
     {
       "name": "florida_new_business_leads",
       "actor": "pandadad0214/florida-new-business-leads",
-      "title": "Florida New Business Leads: New LLCs & Corporations Daily",
+      "title": "Florida & Multi-State New Business Leads (FL, TX, NY, CO)",
       "description": "List newly filed Florida LLCs, corporations and nonprofits from the official Sunbiz (Division of Corporations) daily data files, with principal and mailing address, officers/managers, registered agent, FEI/EIN when filed and an industry guess from the name. Unlike texas_new_business_leads (Texas Comptroller franchise taxpayers) and local_business_leads (established shops on OpenStreetMap), this is brand-new Florida formations. Use when you sell to new business owners (bookkeeping, insurance, banking, web design, signage) or monitor new competitors in a Florida city or ZIP. Do not use for other states, for historical entity search or for annual-report status checks. Parameters: daysBack (work days only; max 62 days per run) or dateFrom/dateTo; cities and zipPrefixes match principal or mailing address; industries and nameKeywords match words in the name, excludeKeywords removes holding companies; newFormationsOnly (default true) skips reinstatements and old foreign entities; personAgentOnly keeps filings without an agent company (often owner-filed); maxResults caps billed businesses. Runs with no matches are free. Returns per item: agentSummary, documentNumber, name, filingType, filingTypeLabel, status, formedDate, filedOn, principalAddress, principalCity, principalZip, mailingAddress, mailingCity, mailingState, mailingZip, feiNumber, registeredAgent, registeredAgentType, officers, officerNames, industryGuess, sunbizUrl; plus BUSINESSES_XLSX (with Officers sheet)/CSV.",
-      "storeDescription": "Get every new Florida LLC, corporation and nonprofit from official Sunbiz daily data. Address, officers and managers, registered agent, EIN when filed and an industry guess; filter by city, ZIP, industry and name. Excel.",
+      "storeDescription": "Get new LLCs, corporations & nonprofits from official public state filings: Florida Sunbiz daily (default), Texas Comptroller, New York DOS, and Colorado SOS. Filter by state, city, ZIP, industry, officers & only-new digest mode. Excel & CSV.",
       "url": "https://apify.com/pandadad0214/florida-new-business-leads",
       "pricing": [
         {
@@ -3269,12 +3307,33 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "states": {
+            "type": "array",
+            "default": [
+              "FL"
+            ],
+            "description": "States. Pick one or more official state feeds. Default is Florida (FL). Multi-state runs balance results across every selected state.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FL",
+                "TX",
+                "NY",
+                "CO"
+              ]
+            },
+            "examples": [
+              [
+                "FL"
+              ]
+            ]
+          },
           "daysBack": {
             "type": "integer",
             "default": 7,
             "minimum": 1,
             "maximum": 62,
-            "description": "Filed in the last N days. Default 7. Files exist for work days only. Use 1 on a daily schedule."
+            "description": "Filed in the last N days. Default 7. FL Sunbiz files exist for work days only. Use 1-3 on a daily schedule."
           },
           "dateFrom": {
             "type": "string",
@@ -3284,12 +3343,26 @@
             "type": "string",
             "description": "Filed on or before. Optional YYYY-MM-DD."
           },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only-new digest mode (skip previously seen filings). Remembers returned state+document IDs in a named Apify key-value store for 90 days so scheduled daily/weekly runs only return and charge for brand-new filings."
+          },
+          "digestKey": {
+            "type": "string",
+            "default": "default",
+            "description": "Digest memory key. Optional label (e.g. miami-roofing or tx-ny-llcs) so different schedules maintain separate seen-filing lists."
+          },
           "filingTypes": {
             "type": "array",
-            "description": "Entity types. Empty = all types.",
+            "description": "Entity types. Empty = all types. Universal options (LLC, CORP, NONPROFIT, LP) work across all 4 states; Florida Sunbiz codes (FLAL, DOMP, etc.) also map cleanly to TX/NY/CO when multi-state is selected.",
             "items": {
               "type": "string",
               "enum": [
+                "LLC",
+                "CORP",
+                "NONPROFIT",
+                "LP",
                 "FLAL",
                 "DOMP",
                 "DOMNP",
@@ -3309,21 +3382,21 @@
           },
           "cities": {
             "type": "array",
-            "description": "Cities. Principal or mailing city, e.g. Miami, Orlando, Tampa, Jacksonville.",
+            "description": "Cities. Principal or mailing city, e.g. Miami, Austin, Brooklyn, Denver.",
             "items": {
               "type": "string"
             }
           },
           "zipPrefixes": {
             "type": "array",
-            "description": "ZIP prefixes. e.g. 331 (Miami), 328 (Orlando), 336 (Tampa), 33401.",
+            "description": "ZIP prefixes. e.g. 331 (Miami), 787 (Austin), 100 (Manhattan), 802 (Denver).",
             "items": {
               "type": "string"
             }
           },
           "industries": {
             "type": "array",
-            "description": "Industry guess. Guessed from words in the business name (e.g. ROOFING, REALTY, TRUCKING).",
+            "description": "Industry guess. Guessed from words in the business name (e.g. ROOFING, REALTY, TRUCKING) across all selected states.",
             "items": {
               "type": "string",
               "enum": [
@@ -3361,17 +3434,17 @@
           "newFormationsOnly": {
             "type": "boolean",
             "default": true,
-            "description": "Only new formations. Skip filings for entities formed more than 45 days before the file date (e.g. reinstatements and old foreign entities). Future effective dates are kept."
+            "description": "Only new formations (FL). For Florida Sunbiz: skip filings for entities formed more than 45 days before the file date (e.g. reinstatements)."
           },
           "requireOfficer": {
             "type": "boolean",
             "default": false,
-            "description": "Only with an officer or manager listed. Skip filings with no named officer, manager or member."
+            "description": "Only with an officer or manager listed. Skip filings with no named officer, manager or CEO (primarily FL and NY)."
           },
           "personAgentOnly": {
             "type": "boolean",
             "default": false,
-            "description": "Only when the registered agent is a person. Skips filings that use a registered-agent company, which usually means the owner filed directly."
+            "description": "Only when the registered agent is a person. Skips filings that use a registered-agent company, which usually means the owner filed directly (FL, CO, NY)."
           },
           "maxResults": {
             "type": "integer",

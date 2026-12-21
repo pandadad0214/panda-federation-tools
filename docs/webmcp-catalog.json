@@ -261,8 +261,8 @@
         },
         {
           "name": "company_website_enricher",
-          "title": "Company Website Enricher",
-          "description": "Enrich company domains with name, description, published contacts, social links, tech and domain age.",
+          "title": "Website Contact Extractor & Tech Stack Enricher",
+          "description": "Extract public emails (Cloudflare & obfuscated decoded), E.164 phones, WhatsApp/booking links, contact forms, 11 socials, 155+ tech stack & DNS SaaS per domain.",
           "apify": "https://apify.com/pandadad0214/company-website-enricher",
           "url": "https://apify.com/pandadad0214/company-website-enricher"
         },

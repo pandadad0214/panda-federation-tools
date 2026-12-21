@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [1.9.1] - 2026-12-17
 
 ### Added
+- **2026-12-21:** Upgraded `company_website_enricher` to **Website Contact Extractor & Tech Stack Enricher** (v0.2.2): Cloudflare `data-cfemail` & obfuscated email decoding, personal vs role email classification with MX hints, E.164 phones, WhatsApp/Telegram/booking links, contact forms, 11 socials, 155+ tech fingerprints, pasted `domainsText`, per-hop SSRF protection, and dataset `SUMMARY` record.
 - New MCP tool now public on the Apify Store (42 tools total): `google_news_monitor` (web-security): only-new Google News articles about brands, competitors or topics, syndicated copies folded into one row, real publisher URLs, mention checked in the headline or article, optional webhook digest.
 
 ### Changed

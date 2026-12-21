@@ -162,7 +162,7 @@ Output per item: `agentSummary`, `company`, `domain`, `signal` (hot/warm/cold/no
 SUMMARY: `signals`, `hot`, `notFound`, `takeaway`, `nextStep`. Records: `HIRING_XLSX` (Companies + every open job), `COMPANIES_CSV`, `JOBS_CSV`. Companies without a public board are returned free.
 Price: $0.003 per company returned.
 
-## Company Website Enricher
+## Website Contact Extractor & Tech Stack Enricher
 
 URL: https://apify.com/pandadad0214/company-website-enricher
 MCP tool (this repo): `company_website_enricher`
