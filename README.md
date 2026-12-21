@@ -44,6 +44,8 @@ uvx --from panda-federation-tools panda-research-tools
 
 No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Landing page and chooser: [pandadad0214.github.io/panda-federation-tools](https://pandadad0214.github.io/panda-federation-tools/).
 
+**Free tools in your browser (no signup):** [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/)
+
 ## For AI agents
 
 | Field | Value |
