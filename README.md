@@ -46,7 +46,7 @@ uvx --from panda-federation-tools panda-research-tools
 
 No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Landing page and chooser: [pandadad0214.github.io/panda-federation-tools](https://pandadad0214.github.io/panda-federation-tools/).
 
-**Free tools in your browser (no signup):** [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/)
+**7 free tools in your browser (no signup — [browse all](https://pandafederation.com/tools/)):** [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/) · [US Federal Grants & SBIR/STTR Deadline Tracker](https://pandafederation.com/tools/us-federal-grants/) · [VIN Decoder & NHTSA Safety Recall Lookup](https://pandafederation.com/tools/vin-recall-lookup/)
 
 ## For AI agents
 
@@ -212,6 +212,15 @@ Lists all 42 tools. Kept for older configs. Prefer a focused domain server above
 | `google_news_monitor` | [google-news-monitor](https://apify.com/pandadad0214/google-news-monitor) | Only-new Google News articles about your brand, competitors or topics: syndicated copies folded, real publisher URLs, mention checked in headline or article, webhook digest | $0.002 / article |
 
 Every tool also accepts three optional run controls: `run_max_items` (results to return, default 50), `run_max_charge_usd` (spending cap for the call, default $0.50) and `run_timeout_secs` (default 120, max 300). While a run is in progress the server sends MCP progress notifications every few seconds, so clients that support them do not time out. Most tools answer in 5–15 seconds for a few inputs; `local_business_leads` and big crawls can take a minute or more, so give them `run_timeout_secs: 300`.
+
+#### Newer standalone Apify Actors & open-source tools
+
+| Tool | Apify Actor / Source | What it does | Free browser version |
+|---|---|---|---|
+| **Dataset Merge & Dedupe** | [dataset-merge-dedupe](https://apify.com/pandadad0214/dataset-merge-dedupe) ([GitHub](https://github.com/pandadad0214/dataset-merge-dedupe)) | Merge, deduplicate and clean CSV, JSON, NDJSON and Apify datasets with exact or fuzzy matching | [Browser utility](https://pandafederation.com/tools/dataset-merge-dedupe/) |
+| **US HTS Tariff & Duty Rate Lookup** | [hts-tariff-lookup](https://apify.com/pandadad0214/hts-tariff-lookup) ([GitHub](https://github.com/pandadad0214/hts-tariff-lookup)) | Official USITC Harmonized Tariff Schedule duty rates, MFN/special column rates and descriptions | [Browser lookup](https://pandafederation.com/tools/hts-tariff-lookup/) |
+| **Only-New Digest & Webhook Alerts** | [only-new-digest-alerts](https://apify.com/pandadad0214/only-new-digest-alerts) | Delta tracker for Apify datasets and JSON/CSV feeds: emits only new items since the last run and posts webhook digests | — |
+| **International Public Tenders** | [international-public-tenders](https://github.com/pandadad0214/international-public-tenders) *(Apify Store listing queued)* | Open Contracting (OCDS) public procurement tenders across UK, Australia and Canada | [Browser explorer](https://pandafederation.com/tools/intl-public-tenders/) |
 
 Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/pandadad0214/panda-research-mcp) ($0.01–$0.02 per call).
 
