@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pandadad0214/panda-research-mcp",
-  "title": "Panda Research MCP (hosted subset)",
-  "description": "Hosted research subset: check citations, catch fake/retracted papers, search OpenAlex & PubMed.",
+  "title": "Panda Research MCP (compatibility alias; hosted subset)",
+  "description": "Compatibility alias; new installs: panda-research-tools + funding/leads/web-security domain servers.",
   "websiteUrl": "https://apify.com/pandadad0214/panda-research-mcp",
   "version": "1.9.2",
   "remotes": [
