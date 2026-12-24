@@ -17,7 +17,7 @@ No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify
 - New-business outreach: https://mcp.apify.com?tools=pandadad0214/florida-new-business-leads,pandadad0214/texas-new-business-leads,pandadad0214/new-york-new-business-leads,pandadad0214/colorado-new-business-leads,pandadad0214/company-website-enricher
 - Federal bids and funding: https://mcp.apify.com?tools=pandadad0214/sam-gov-opportunities,pandadad0214/federal-contract-finder,pandadad0214/grants-finder,pandadad0214/sbir-sttr-topic-radar
 - Healthcare research and outreach: https://mcp.apify.com?tools=pandadad0214/npi-provider-lists,pandadad0214/clinical-trial-leads,pandadad0214/pubmed-evidence-table
-- Name and launch a site (domain availability, email DNS security, AI search/SEO audit, broken links): https://mcp.apify.com?tools=pandadad0214/bulk-domain-whois-expiry,pandadad0214/email-domain-security-checker,pandadad0214/ai-search-seo-audit,pandadad0214/broken-link-checker
+- Name and launch a site (domain availability, email DNS security, AI search/SEO audit, broken links): https://mcp.apify.com?tools=pandadad0214/bulk-domain-whois-expiry,pandadad0214/email-domain-security-checker,pandadad0214/ai-search-seo-audit — SEO, GEO/AEO & AI-search readiness audit: live GPTBot/ClaudeBot/PerplexityBot WAF diff, Product/JSON-LD/Microdata schema validation, llms.txt soft-404 & draft
 
 ## Citations and references
 

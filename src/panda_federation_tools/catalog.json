@@ -1533,9 +1533,9 @@
     {
       "name": "ai_search_seo_audit",
       "actor": "pandadad0214/ai-search-seo-audit",
-      "title": "AI Search & SEO Audit: GEO, llms.txt & Schema Checker",
+      "title": "AI Search & SEO Audit: GEO, AI Crawlers, llms.txt & Schema",
       "description": "Audit web pages for classic SEO and for AI-search readiness (ChatGPT, Perplexity, Claude, Google AI Overviews): titles, meta, schema/FAQ markup, author/date signals, blocked AI crawlers, llms.txt and ranked fixes, with an SEO score and an AI-readiness score per page. Unlike website_change_monitor (diffs pages over time) and hidden_ai_instructions_scanner (finds concealed prompt-injection text), this grades how discoverable and citable a page is. Use when you need an on-page SEO/GEO audit or an llms.txt draft. Do not use for change tracking (use website_change_monitor) or security scanning (use hidden_ai_instructions_scanner or email_domain_security_checker). Parameters: crawlInternalLinks multiplies pages: each URL can add up to that many same-site pages, and every page is billed, so maxPages/run_max_items is the real cost cap. generateLlmsTxt drafts one llms.txt per site lacking it at no extra charge. Pages that block our crawler are returned unbilled. Returns per item: agentSummary, url, seoScore, aiReadinessScore, title, metaDescription, h1, wordCount, schemaTypes, faqSchema, aiSearchBotsBlocked, aiTrainingBotsBlocked, llmsTxt, sitemapFound, canonical, noindex, crawlerBlocked, fixes.",
-      "storeDescription": "Audit web pages for SEO and AI search readiness (ChatGPT, Perplexity, Claude, Google AI Overviews). Per URL: SEO and AI scores, blocked AI crawlers, schema, FAQ, author/date, llms.txt and prioritized fixes, plus Excel.",
+      "storeDescription": "Use this to audit web pages for SEO, GEO/AEO, live AI crawler access (GPTBot, ClaudeBot, PerplexityBot), Product/Article/LocalBusiness schema validation, and llms.txt soft-404s. Input: URLs. Output: 0-100 scores, fixes, drafts, Excel and CSV.",
       "url": "https://apify.com/pandadad0214/ai-search-seo-audit",
       "pricing": [
         {
@@ -1549,7 +1549,7 @@
         "properties": {
           "urls": {
             "type": "array",
-            "description": "Page URLs. Pages to audit, one per line. https:// is added if missing (example.com/pricing works). Leave empty for a 2-page demo.",
+            "description": "Page URLs. Pages to audit, one per entry. https:// is added if missing (example.com/pricing works). Leave both URL fields empty for a free 2-page demo.",
             "items": {
               "type": "string"
             },
@@ -1560,12 +1560,22 @@
               ]
             ]
           },
+          "urlsText": {
+            "type": "string",
+            "default": "",
+            "description": "Paste URLs (one per line). Optional: paste a list of URLs one per line instead of adding them one by one. Merged with Page URLs above."
+          },
+          "checkAiCrawlers": {
+            "type": "boolean",
+            "default": true,
+            "description": "Live AI crawler check (GPTBot, ClaudeBot, PerplexityBot). On by default: fetches each start URL (up to 20 per run) as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot to catch silent WAF/Cloudflare blocks that robots.txt does not show."
+          },
           "crawlInternalLinks": {
             "type": "integer",
             "default": 0,
             "minimum": 0,
             "maximum": 100,
-            "description": "Also audit internal pages (per URL). 0 = audit only the URLs above. 1 to 100 = also audit up to this many same-site pages linked from each URL (good for a quick whole-site check from the homepage)."
+            "description": "Also audit internal pages (per URL). 0 = audit only the URLs above. 1 to 100 = also audit up to this many same-site pages linked from each URL."
           },
           "maxPages": {
             "type": "integer",
@@ -1577,7 +1587,7 @@
           "generateLlmsTxt": {
             "type": "boolean",
             "default": true,
-            "description": "Draft an llms.txt for sites without one. On by default: for each site with no /llms.txt, writes a ready-to-edit draft (from the audited pages and homepage links) into the LLMS_TXT_DRAFTS record and the Sites sheet. No extra charge."
+            "description": "Draft an llms.txt for sites without one. On by default: for each site with no valid /llms.txt, writes a ready-to-edit draft into LLMS_TXT_DRAFTS and the Sites sheet. No extra charge."
           }
         },
         "required": [],
@@ -2012,11 +2022,6 @@
               ]
             ]
           },
-          "enrichCompany": {
-            "type": "boolean",
-            "default": true,
-            "description": "Enrich companies (tech stack, emails, phones, socials, DNS & domain age). On by default. Adds tech stack (~150 fingerprints), CMS, public company emails & phones, social links, mail provider, SPF/DNS SaaS tools, and domain age to every person row plus the Companies & Technologies Excel sheets."
-          },
           "decisionMakersOnly": {
             "type": "boolean",
             "default": false,
@@ -2058,31 +2063,6 @@
               ]
             }
           },
-          "onlyWithTech": {
-            "type": "array",
-            "description": "Only companies using any of these technologies. Optional. Keep only companies where at least one of these shows up in the tech stack, mail provider, SPF tools or DNS-verified services. Filtered companies are free.",
-            "items": {
-              "type": "string"
-            },
-            "examples": [
-              [
-                "Shopify",
-                "HubSpot",
-                "WordPress",
-                "Microsoft 365"
-              ]
-            ]
-          },
-          "onlyWithEmail": {
-            "type": "boolean",
-            "default": false,
-            "description": "Only companies with a public email. Optional. Keep only companies that publish a company email or at least one person email on their website. Others are skipped and free."
-          },
-          "onlyWithPhone": {
-            "type": "boolean",
-            "default": false,
-            "description": "Only companies with a public phone number. Optional. Keep only companies that publish a phone link on their website. Others are skipped and free."
-          },
           "maxPeoplePerCompany": {
             "type": "integer",
             "default": 50,
@@ -2095,14 +2075,14 @@
             "default": 6,
             "minimum": 2,
             "maximum": 20,
-            "description": "Max pages per company. Home page plus team, leadership, about, staff and contact pages. Default 6."
+            "description": "Max pages per company. Home page plus team, leadership, about and staff pages. Default 6."
           },
           "maxCompanies": {
             "type": "integer",
             "default": 100,
             "minimum": 1,
             "maximum": 5000,
-            "description": "Maximum companies. You pay per person found; companies with nobody found or filtered out are free."
+            "description": "Maximum companies. You pay per person found; companies with nobody found are free."
           }
         },
         "required": [],
@@ -2314,6 +2294,13 @@
             "minimum": 1,
             "maximum": 100000,
             "description": "Maximum carriers. You pay per carrier returned, so this also caps the cost. Newest registrations first."
+          },
+          "proxyConfiguration": {
+            "type": "object",
+            "default": {
+              "useApifyProxy": false
+            },
+            "description": "Proxy configuration (optional). Optional proxy fallback if you do not have a free Socrata App Token and shared IPs are rate-limited (HTTP 429). Disabled by default."
           }
         },
         "required": [],

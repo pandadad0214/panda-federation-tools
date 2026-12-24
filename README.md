@@ -207,7 +207,7 @@ Lists all 48 tools. Kept for older configs. Prefer a focused domain server above
 | MCP tool | Apify Actor | What it does | Price (Apify free plan) |
 |---|---|---|---|
 | `email_domain_security_checker` | [email-domain-security-checker](https://apify.com/pandadad0214/email-domain-security-checker) | SPF, DKIM, DMARC, MTA-STS and BIMI audit with an A–F grade and fix list | $0.002 / domain |
-| `ai_search_seo_audit` | [ai-search-seo-audit](https://apify.com/pandadad0214/ai-search-seo-audit) | SEO and AI-search (GEO) readiness per page, AI crawler access, llms.txt draft | $0.004 / page |
+| `ai_search_seo_audit` | [ai-search-seo-audit](https://apify.com/pandadad0214/ai-search-seo-audit) | SEO, GEO/AEO & AI-search readiness per page: live GPTBot/ClaudeBot/PerplexityBot WAF diff, Product/JSON-LD/Microdata schema validation, llms.txt soft-404 & draft | $0.004 / page |
 | `website_change_monitor` | [website-change-monitor](https://apify.com/pandadad0214/website-change-monitor) | Page diffs, price changes and keyword alerts on any public page | $0.0015 / page |
 | `hidden_ai_instructions_scanner` | [hidden-ai-instructions-scanner](https://apify.com/pandadad0214/hidden-ai-instructions-scanner) | Finds text hidden from people but aimed at AI agents (prompt injection) | Free |
 | `bulk_domain_whois_expiry` | [bulk-domain-whois-expiry](https://apify.com/pandadad0214/bulk-domain-whois-expiry) | Domain availability for names x TLDs (official RDAP), plus bulk WHOIS: registrar, expiry and days left, DNS host | $0.001 / definite answer + tiny Actor-start fee |
