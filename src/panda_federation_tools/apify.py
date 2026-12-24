@@ -38,7 +38,6 @@ def _error_message(resp: httpx.Response) -> str:
         return ""
 
 
-
 def _parse_retry_after(header_value: str | None) -> float | None:
     if not header_value:
         return None
@@ -124,7 +123,7 @@ class ApifyClient:
                         "Check your Apify Console before retrying: the run may have started."
                     ) from exc
                 if resp.status_code in RETRY_STATUSES and attempt < MAX_ATTEMPTS:
-                    await asyncio.sleep(self._retry_wait_secs(attempt, resp.headers.get('retry-after')))
+                    await asyncio.sleep(self._retry_wait_secs(attempt, resp.headers.get("retry-after")))
                     continue
                 return self._handle(resp, actor, timeout_secs)
         raise ApifyError("Apify request failed.")  # pragma: no cover
