@@ -153,6 +153,18 @@ def _tool(spec: ToolSpec) -> types.Tool:
     )
 
 
+def _all_error_items(items: list[dict[str, Any]]) -> bool:
+    return bool(items) and all(bool(item.get("error")) for item in items)
+
+
+def _agent_summary(spec: ToolSpec, items: list[dict[str, Any]], all_errors: bool) -> str:
+    if not items:
+        return f"{spec.name}: 0 items returned from {spec.actor} (no per-result charge)."
+    if all_errors:
+        return f"{spec.name}: returned {len(items)} error item(s) from {spec.actor}; check input or upstream source."
+    return f"{spec.name}: returned {len(items)} item(s) from {spec.actor}."
+
+
 def _error(msg: str) -> types.CallToolResult:
     return types.CallToolResult(content=[types.TextContent(type="text", text=msg)], is_error=True)
 
@@ -236,9 +248,19 @@ async def call_tool(
     except Exception as exc:  # never leak internals or secrets
         log.error("unexpected error in %s: %s", spec.name, redact(type(exc).__name__, settings.token))
         return _error(f"Unexpected error running {spec.name}. Please try again.")
-    payload: dict[str, Any] = {"actor": spec.actor, "count": len(items), "items": items}
+    all_errors = _all_error_items(items)
+    payload: dict[str, Any] = {
+        "actor": spec.actor,
+        "count": len(items),
+        "agentSummary": _agent_summary(spec, items, all_errors),
+        "items": items,
+    }
     if not items:
         payload["note"] = "No results. Runs that find nothing are not charged per result."
+    elif all_errors:
+        payload["warning"] = (
+            "All returned items contain an 'error' field; inspect item error details before relying on this result."
+        )
     text = _fit_text(payload)
     return types.CallToolResult(content=[types.TextContent(type="text", text=text)], structured_content=payload)
 

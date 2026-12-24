@@ -151,3 +151,15 @@ def test_redact_and_repr():
 async def test_rejects_bad_actor_id():
     with pytest.raises(ApifyError, match="Invalid Actor id"):
         await ApifyClient(TOKEN).run_actor("../etc", {}, timeout_secs=10, max_items=1, max_charge_usd=0.1)
+
+
+def test_retry_wait_secs_honors_retry_after_and_caps():
+    c = ApifyClient(TOKEN, retry_delay=1.0)
+    wait = c._retry_wait_secs(1, retry_after="4")
+    assert 3.0 <= wait <= 5.0
+    capped = c._retry_wait_secs(1, retry_after="999")
+    assert capped <= 30.0
+    fallback = c._retry_wait_secs(2, retry_after="not-a-number")
+    assert 1.5 <= fallback <= 2.5
+    zero = ApifyClient(TOKEN, retry_delay=0)._retry_wait_secs(1, retry_after="10")
+    assert zero == 0.0

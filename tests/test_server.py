@@ -177,3 +177,19 @@ def test_every_result_cap_field_exists_in_its_actor_schema():
     for tool in load_catalog():
         if tool.name in RESULT_CAP_FIELDS:
             assert tool.result_cap_field == RESULT_CAP_FIELDS[tool.name], tool.name
+
+
+async def test_agent_summary_and_silent_error_warning():
+    ok_fake = FakeClient(items=[{"title": "Paper A"}])
+    async with Client(server_with(ok_fake)) as c:
+        ok_res = await c.call_tool("topic_trends_tracker", {})
+    ok_payload = json.loads(ok_res.content[0].text)
+    assert "returned 1 item(s)" in ok_payload["agentSummary"]
+    assert "warning" not in ok_payload
+
+    err_fake = FakeClient(items=[{"error": "upstream 503", "url": "https://example.com"}])
+    async with Client(server_with(err_fake)) as c:
+        err_res = await c.call_tool("topic_trends_tracker", {})
+    err_payload = json.loads(err_res.content[0].text)
+    assert "error item(s)" in err_payload["agentSummary"]
+    assert "warning" in err_payload

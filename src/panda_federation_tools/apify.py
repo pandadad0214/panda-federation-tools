@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import random
 import re
 from typing import Any
 
@@ -14,6 +15,8 @@ from panda_federation_tools import __version__
 # 429 (request rejected by the rate limiter) and connection failures (request never sent).
 RETRY_STATUSES = {429}
 MAX_ATTEMPTS = 2
+MAX_RETRY_AFTER_SECS = 30.0
+_RNG = random.SystemRandom()
 _TOKEN_RE = re.compile(r"apify_api_[A-Za-z0-9]+")
 
 
@@ -35,6 +38,19 @@ def _error_message(resp: httpx.Response) -> str:
         return ""
 
 
+
+def _parse_retry_after(header_value: str | None) -> float | None:
+    if not header_value:
+        return None
+    try:
+        secs = float(header_value.strip())
+    except ValueError:
+        return None
+    if secs < 0:
+        return None
+    return min(secs, MAX_RETRY_AFTER_SECS)
+
+
 class ApifyClient:
     def __init__(
         self,
@@ -51,6 +67,14 @@ class ApifyClient:
 
     def __repr__(self) -> str:  # never show the token
         return f"ApifyClient(api_base={self._api_base!r})"
+
+    def _retry_wait_secs(self, attempt: int, retry_after: str | None = None) -> float:
+        if self._retry_delay <= 0:
+            return 0.0
+        parsed = _parse_retry_after(retry_after)
+        base = parsed if parsed is not None else self._retry_delay * attempt
+        jitter = _RNG.uniform(0.75, 1.25)
+        return min(base * jitter, MAX_RETRY_AFTER_SECS)
 
     async def run_actor(
         self, actor: str, run_input: dict[str, Any], *, timeout_secs: int, max_items: int, max_charge_usd: float
@@ -82,7 +106,7 @@ class ApifyClient:
                     resp = await http.post(url, params=params, json=run_input, headers=headers)
                 except httpx.TimeoutException as exc:
                     if isinstance(exc, httpx.ConnectTimeout) and attempt < MAX_ATTEMPTS:
-                        await asyncio.sleep(self._retry_delay)
+                        await asyncio.sleep(self._retry_wait_secs(attempt))
                         continue
                     raise ApifyError(
                         f"Timed out after {timeout_secs}s waiting for {actor}. "
@@ -90,7 +114,7 @@ class ApifyClient:
                     ) from exc
                 except httpx.ConnectError as exc:
                     if attempt < MAX_ATTEMPTS:
-                        await asyncio.sleep(self._retry_delay)
+                        await asyncio.sleep(self._retry_wait_secs(attempt))
                         continue
                     raise ApifyError(f"Could not connect to Apify: {redact(type(exc).__name__, self._token)}") from exc
                 except httpx.HTTPError as exc:
@@ -100,7 +124,7 @@ class ApifyClient:
                         "Check your Apify Console before retrying: the run may have started."
                     ) from exc
                 if resp.status_code in RETRY_STATUSES and attempt < MAX_ATTEMPTS:
-                    await asyncio.sleep(self._retry_delay * attempt)
+                    await asyncio.sleep(self._retry_wait_secs(attempt, resp.headers.get('retry-after')))
                     continue
                 return self._handle(resp, actor, timeout_secs)
         raise ApifyError("Apify request failed.")  # pragma: no cover
