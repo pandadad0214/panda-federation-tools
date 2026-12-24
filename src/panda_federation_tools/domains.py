@@ -19,6 +19,8 @@ DOMAINS: dict[str, frozenset[str]] = {
             "pdf_table_extractor",
             "wayback_snapshot_finder",
             "topic_trends_tracker",
+            "bulk_file_image_downloader",
+            "manual_remake",
         }
     ),
     "public-funding": frozenset(
@@ -33,6 +35,8 @@ DOMAINS: dict[str, frozenset[str]] = {
             "vin_decoder_recalls",
             "sam_gov_opportunities",
             "eu_ted_tenders",
+            "international_public_tenders",
+            "hts_tariff_lookup",
         }
     ),
     "leads": frozenset(
@@ -52,6 +56,7 @@ DOMAINS: dict[str, frozenset[str]] = {
             "h1b_lca_sponsor_leads",
             "colorado_new_business_leads",
             "france_company_leads",
+            "dataset_merge_dedupe",
         }
     ),
     "web-security": frozenset(
@@ -65,6 +70,7 @@ DOMAINS: dict[str, frozenset[str]] = {
             "rss_feed_monitor",
             "hacker_news_mention_monitor",
             "google_news_monitor",
+            "only_new_digest_alerts",
         }
     ),
 }
@@ -78,11 +84,11 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "title": "Panda Research Tools",
         "scope": (
             "Scholarly integrity and papers: citation checks, literature/PubMed search, experts, PDF tables, "
-            "Wayback Machine snapshots, topic trends."
+            "Wayback Machine snapshots, topic trends, bulk file/image downloads, manual remake PDFs."
         ),
         # Copied into each domain repo's server.json; must stay <= REGISTRY_DESCRIPTION_MAX.
         "registry_description": (
-            "Scholarly integrity — citations, literature/PubMed, experts, PDF tables, Wayback, trends (8 tools)."
+            "Scholarly integrity & docs: citations, PubMed, experts, PDF tables, manual remake, bulk files (10)."
         ),
     },
     "public-funding": {
@@ -90,10 +96,10 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "title": "Panda Public Funding Tools",
         "scope": (
             "Public money, filings and safety monitors: grants, contracts, SAM.gov bids, SBIR/STTR, SEC, "
-            "clinical trials, Federal Register, recalls, VIN decode, EU tenders."
+            "clinical trials, Federal Register, recalls, VIN decode, EU & UK/AU/CA tenders, US HTS tariffs."
         ),
         "registry_description": (
-            "Public money & safety: grants, contracts, SAM.gov bids, SBIR, SEC, FedReg, recalls, EU tenders (10)."
+            "Public money & trade: grants, contracts, SAM/EU/UK/AU/CA tenders, SBIR, SEC, HTS tariffs (12)."
         ),
     },
     "leads": {
@@ -102,10 +108,10 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "scope": (
             "Public leads and enrichment: NPI, podcasts, local businesses, hiring, websites, teams, "
             "trucking, IRS nonprofits, building permits, new Florida, Texas, New York and Colorado businesses, "
-            "H-1B sponsors, French companies."
+            "H-1B sponsors, French companies, dataset merge/dedupe."
         ),
         "registry_description": (
-            "Public leads from official data: NPI, local, hiring, trucking, IRS, permits, new firms, France (15)."
+            "Public leads & cleanup: NPI, local, hiring, trucking, IRS, permits, new firms, dedupe/merge (16)."
         ),
     },
     "web-security": {
@@ -113,10 +119,10 @@ DOMAIN_META: dict[str, dict[str, str]] = {
         "title": "Panda Web Security Tools",
         "scope": (
             "Site, email and agent safety: SPF/DKIM/DMARC, AI/SEO audit, page-change monitor, hidden AI instructions, "
-            "domain availability/WHOIS expiry, broken links, RSS feed monitor, Hacker News mention monitor."
+            "domain availability/WHOIS expiry, broken links, RSS/HN/Google News monitors, only-new delta digests."
         ),
         "registry_description": (
-            "Site/email/agent safety, monitors: SPF/DKIM, SEO, change/RSS/HN/news mentions, hidden-AI, WHOIS (9)."
+            "Site/email/agent safety & monitors: SPF/DKIM, SEO, change/RSS/HN/news, delta digests, WHOIS (10)."
         ),
     },
 }

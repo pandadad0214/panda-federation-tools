@@ -18,10 +18,10 @@ from panda_federation_tools.server import INDEX_INSTRUCTIONS, create_server, ins
 TOKEN = "apify_api_DOMAINTEST999"
 
 EXPECTED_COUNTS = {
-    "research": 8,
-    "public-funding": 10,
-    "leads": 15,
-    "web-security": 9,
+    "research": 10,
+    "public-funding": 12,
+    "leads": 16,
+    "web-security": 10,
 }
 
 
@@ -30,7 +30,7 @@ def test_domain_map_covers_every_catalog_tool_exactly_once():
     catalog_names = {t.name for t in load_catalog()}
     mapped = set().union(*DOMAINS.values())
     assert mapped == catalog_names
-    assert sum(EXPECTED_COUNTS.values()) == len(catalog_names) == 42
+    assert sum(EXPECTED_COUNTS.values()) == len(catalog_names) == 48
 
 
 def test_registry_descriptions_within_mcp_limit():

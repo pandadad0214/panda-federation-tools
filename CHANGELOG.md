@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-24
+
+### Added
+- Expanded MCP catalog from 42 to 48 tools across all four focused domain servers:
+  - `international_public_tenders` (public-funding): UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys OCDS tenders.
+  - `hts_tariff_lookup` (public-funding): official USITC Harmonized Tariff Schedule codes and US import duty rates.
+  - `dataset_merge_dedupe` (leads): merge, deduplicate and normalize Apify Datasets, JSON/JSONL/CSV URLs or inline arrays.
+  - `only_new_digest_alerts` (web-security): delta tracker for scheduled datasets with `DIGEST.md` and Slack/Discord/JSON webhook alerts.
+  - `bulk_file_image_downloader` (research): bulk file & image downloader with MIME filter, SHA-256 dedupe and Key-Value Store URLs.
+  - `manual_remake` (research): confusing PDF/photo manual rewrite to clear printable English PDF (free sample mode, Text-only $9, Standard $39).
+- Hardened Apify HTTP retries in `apify.py` with `Retry-After` header parsing (capped at 30s) and randomized jitter (`0.75x-1.25x`).
+- Added concise top-level `agentSummary` and silent-failure `warning` detection in `server.py` when every returned dataset item contains an `error` key.
+
 ## [1.9.1] - 2026-12-17
 
 ### Added
@@ -137,7 +150,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Earlier
 - Tool index (`README.md`, `llms.txt`, `llms-full.txt`), MIT license and `server.json` for the hosted Academic Research MCP Server (`io.github.pandadad0214/panda-research-mcp`, version 1.0.0) in the official MCP Registry.
 
-[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.1...HEAD
+[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.2...HEAD
+[1.9.2]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.0...v1.8.1

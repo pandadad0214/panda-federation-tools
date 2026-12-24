@@ -3307,33 +3307,12 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "states": {
-            "type": "array",
-            "default": [
-              "FL"
-            ],
-            "description": "States. Pick one or more official state feeds. Default is Florida (FL). Multi-state runs balance results across every selected state.",
-            "items": {
-              "type": "string",
-              "enum": [
-                "FL",
-                "TX",
-                "NY",
-                "CO"
-              ]
-            },
-            "examples": [
-              [
-                "FL"
-              ]
-            ]
-          },
           "daysBack": {
             "type": "integer",
             "default": 7,
             "minimum": 1,
             "maximum": 62,
-            "description": "Filed in the last N days. Default 7. FL Sunbiz files exist for work days only. Use 1-3 on a daily schedule."
+            "description": "Filed in the last N days. Default 7. Files exist for work days only. Use 1 on a daily schedule."
           },
           "dateFrom": {
             "type": "string",
@@ -3343,26 +3322,12 @@
             "type": "string",
             "description": "Filed on or before. Optional YYYY-MM-DD."
           },
-          "onlyNew": {
-            "type": "boolean",
-            "default": false,
-            "description": "Only-new digest mode (skip previously seen filings). Remembers returned state+document IDs in a named Apify key-value store for 90 days so scheduled daily/weekly runs only return and charge for brand-new filings."
-          },
-          "digestKey": {
-            "type": "string",
-            "default": "default",
-            "description": "Digest memory key. Optional label (e.g. miami-roofing or tx-ny-llcs) so different schedules maintain separate seen-filing lists."
-          },
           "filingTypes": {
             "type": "array",
-            "description": "Entity types. Empty = all types. Universal options (LLC, CORP, NONPROFIT, LP) work across all 4 states; Florida Sunbiz codes (FLAL, DOMP, etc.) also map cleanly to TX/NY/CO when multi-state is selected.",
+            "description": "Entity types. Empty = all types.",
             "items": {
               "type": "string",
               "enum": [
-                "LLC",
-                "CORP",
-                "NONPROFIT",
-                "LP",
                 "FLAL",
                 "DOMP",
                 "DOMNP",
@@ -3382,21 +3347,21 @@
           },
           "cities": {
             "type": "array",
-            "description": "Cities. Principal or mailing city, e.g. Miami, Austin, Brooklyn, Denver.",
+            "description": "Cities. Principal or mailing city, e.g. Miami, Orlando, Tampa, Jacksonville.",
             "items": {
               "type": "string"
             }
           },
           "zipPrefixes": {
             "type": "array",
-            "description": "ZIP prefixes. e.g. 331 (Miami), 787 (Austin), 100 (Manhattan), 802 (Denver).",
+            "description": "ZIP prefixes. e.g. 331 (Miami), 328 (Orlando), 336 (Tampa), 33401.",
             "items": {
               "type": "string"
             }
           },
           "industries": {
             "type": "array",
-            "description": "Industry guess. Guessed from words in the business name (e.g. ROOFING, REALTY, TRUCKING) across all selected states.",
+            "description": "Industry guess. Guessed from words in the business name (e.g. ROOFING, REALTY, TRUCKING).",
             "items": {
               "type": "string",
               "enum": [
@@ -3434,17 +3399,17 @@
           "newFormationsOnly": {
             "type": "boolean",
             "default": true,
-            "description": "Only new formations (FL). For Florida Sunbiz: skip filings for entities formed more than 45 days before the file date (e.g. reinstatements)."
+            "description": "Only new formations. Skip filings for entities formed more than 45 days before the file date (e.g. reinstatements and old foreign entities). Future effective dates are kept."
           },
           "requireOfficer": {
             "type": "boolean",
             "default": false,
-            "description": "Only with an officer or manager listed. Skip filings with no named officer, manager or CEO (primarily FL and NY)."
+            "description": "Only with an officer or manager listed. Skip filings with no named officer, manager or member."
           },
           "personAgentOnly": {
             "type": "boolean",
             "default": false,
-            "description": "Only when the registered agent is a person. Skips filings that use a registered-agent company, which usually means the owner filed directly (FL, CO, NY)."
+            "description": "Only when the registered agent is a person. Skips filings that use a registered-agent company, which usually means the owner filed directly."
           },
           "maxResults": {
             "type": "integer",
@@ -3630,7 +3595,7 @@
               "domain",
               "prefix"
             ],
-            "default": "domain",
+            "default": "exact",
             "description": "Match type (for URLs). exact = that URL only; domain = any URL on the host; prefix = that path and below. Choices: exact = Exact URL; domain = Whole domain; prefix = URL prefix."
           },
           "from": {
@@ -5087,6 +5052,597 @@
               "useApifyProxy": false
             },
             "description": "Proxy. Optional. Leave off for normal use. If Google News starts rate-limiting large runs, turn on Apify Proxy."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "international_public_tenders",
+      "actor": "pandadad0214/international-public-tenders",
+      "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
+      "description": "Fetch, filter and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys into unified OCDS records (no API keys). Use when you need non-US, non-EU government procurement bids or awards across the UK, Australia or Canada. Do not use for US federal bids (use sam_gov_opportunities) or EU TED notices (use eu_ted_tenders). Parameters: pick sources (default all four), optional keywords, daysBack (default 7, max 365), minValue, status (all/open/awarded) and maxItemsPerSource (default 50). Returns per item: agentSummary, source, ocid, title, status, buyerName, valueAmount, valueCurrency, publishedDate, deadlineDate, tenderUrl.",
+      "storeDescription": "Fetch, filter, and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into unified OCDS records. Zero API keys required.",
+      "url": "https://apify.com/pandadad0214/international-public-tenders",
+      "pricing": [
+        {
+          "event": "tender-returned",
+          "title": "Normalized tender returned",
+          "usd": 0.001
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "default": [
+              "uk_fts",
+              "uk_contracts_finder",
+              "au_austender",
+              "ca_canadabuys"
+            ],
+            "description": "Procurement sources. Official public procurement portals to query: uk_fts (UK Find a Tender), uk_contracts_finder (UK Contracts Finder), au_austender (Australia AusTender), ca_canadabuys (Canada CanadaBuys).",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "uk_fts",
+                "uk_contracts_finder",
+                "au_austender",
+                "ca_canadabuys"
+              ]
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "default": [],
+            "description": "Keywords. Optional keywords matched case-insensitively across title, description, buyerName, and categories (any keyword match includes the notice).",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              []
+            ]
+          },
+          "daysBack": {
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Days back. Look back N days from today for published/updated notices (default: 7, max: 365).",
+            "examples": [
+              7
+            ]
+          },
+          "minValue": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum value. Optional minimum contract or tender value (in the notice's native currency). Notices without a disclosed value are excluded when set."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "open",
+              "awarded"
+            ],
+            "default": "all",
+            "description": "Status filter. Filter notices by normalized status: 'all', 'open' (active/open tenders), or 'awarded' (contract awards). Choices: all = All notices; open = Open tenders only; awarded = Awarded contracts only.",
+            "examples": [
+              "all"
+            ]
+          },
+          "maxItemsPerSource": {
+            "type": "integer",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Max items per source. Maximum normalized notices to return per source (default: 50, max: 500).",
+            "examples": [
+              50
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "hts_tariff_lookup",
+      "actor": "pandadad0214/hts-tariff-lookup",
+      "title": "HTS Code & US Tariff Lookup: Duty Rates by Code or Product",
+      "description": "Look up official USITC Harmonized Tariff Schedule (HTS) codes and US import duty rates by HTS code, product keywords or a batch list (up to 100 queries per run). Use when you need General, Special (FTA) and Column 2 duty rates, statistical breakouts, units and footnotes for US imports, with Excel/CSV export. Do not use for non-US customs tariffs. Parameters: pass query and/or queries, searchMode (auto/code/keyword), maxResultsPerQuery (default 10), maxResults (default 200), optional includeChapter99 for temporary/Section 301 provisions. Each returned HTS line is billed. Returns per item: agentSummary, htsCode, description, generalRate, specialRate, column2Rate, units, footnotes.",
+      "storeDescription": "Look up US HTS codes and import duty rates from the official USITC Harmonized Tariff Schedule by HTS code, product keywords or a batch list. General, Special (FTA) and Column 2 rates, units, footnotes. Excel.",
+      "url": "https://apify.com/pandadad0214/hts-tariff-lookup",
+      "pricing": [
+        {
+          "event": "hts-result-returned",
+          "title": "HTS result returned",
+          "usd": 0.0015
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "HTS code or product keywords. One HTS code (for example 8471.30 or 6109.10.00) or product keywords (for example \"lithium ion battery\" or \"cotton t-shirt\"). Codes are detected automatically. Leave everything empty to run a small demo.",
+            "examples": [
+              "8471.30"
+            ]
+          },
+          "queries": {
+            "type": "array",
+            "description": "Batch list of queries. More HTS codes or product keywords, one per line. Combined with the single query above; duplicates are removed. Up to 100 queries per run.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "lithium ion battery",
+                "cotton t-shirt"
+              ]
+            ]
+          },
+          "maxResultsPerQuery": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum results per query. How many HTS lines to return for each query. A code lookup returns the matching line plus its statistical breakouts in schedule order; a keyword search returns the best matches first. Default 10."
+          },
+          "maxResults": {
+            "type": "integer",
+            "default": 200,
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Maximum results in total. Stop after this many HTS lines across all queries. Each returned line is one charged result. Default 200."
+          },
+          "searchMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "code",
+              "keyword"
+            ],
+            "default": "auto",
+            "description": "Search mode. auto = digits-only queries are treated as HTS codes, everything else as keywords. code = treat every query as an HTS code. keyword = treat every query as product keywords. Choices: auto = Auto-detect (default); code = Always HTS code; keyword = Always keywords."
+          },
+          "includeChapter99": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include Chapter 99 lines in keyword results. Off by default. Chapter 99 holds temporary and additional-duty provisions that mention many products; turn on to include them in keyword matches. Code lookups always return the code you ask for."
+          },
+          "includeRulings": {
+            "type": "boolean",
+            "default": false,
+            "description": "Try to add CBP CROSS rulings. Adds a crossRulings list from the CBP CROSS rulings database when its search API is available. CROSS currently requires a browser security check, so automated runs usually get an empty list plus a crossSearchUrl link to the official CROSS search for that code. No extra charge."
+          },
+          "maxRulingsPerResult": {
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum rulings per result. Only used when \"Try to add CBP CROSS rulings\" is on. Default 5."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dataset_merge_dedupe",
+      "actor": "pandadad0214/dataset-merge-dedupe",
+      "title": "Dataset Merge, Dedupe & Clean — Apify, JSON, JSONL & CSV",
+      "description": "Merge multiple Apify Datasets, public JSON/JSONL/CSV URLs or inline JSON arrays into one clean deduplicated dataset. Normalizes emails, URLs, domains and phones before comparing keys, with keepFirst, keepLast or mergeNonEmpty conflict resolution. Use when combining overlapping lead lists or scraped datasets into one clean table. Do not use for tracking only-new rows across scheduled runs (use only_new_digest_alerts). Parameters: provide datasetIds, dataUrls and/or inlineItems, optional dedupeFields (empty = full-record hash), normalize flags, conflictStrategy, renameFields, keepFields/dropFields and maxOutputRows. Returns cleaned unique rows with optional _source tags.",
+      "storeDescription": "Merge multiple Apify Datasets, JSON/JSONL/CSV URLs, or inline JSON arrays into one clean deduplicated dataset. Normalize emails, URLs, domains, and phones; dedupe on dot-paths or full-record hash; merge missing fields with keepFirst, keepLast, or mergeNonEmpty.",
+      "url": "https://apify.com/pandadad0214/dataset-merge-dedupe",
+      "pricing": [
+        {
+          "event": "row-cleaned",
+          "title": "Clean unique row returned",
+          "usd": 0.0001
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetIds": {
+            "type": "array",
+            "default": [],
+            "description": "Apify Dataset IDs. List of Apify Dataset IDs (or username~dataset-name) to fetch and merge in order.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              []
+            ]
+          },
+          "dataUrls": {
+            "type": "array",
+            "default": [],
+            "description": "Public JSON / JSONL / CSV URLs. List of public http(s) URLs returning JSON arrays, JSONL/NDJSON, or CSV files.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              []
+            ]
+          },
+          "inlineItems": {
+            "type": "array",
+            "default": [],
+            "description": "Inline JSON items. Optional array of JSON objects passed directly in input (ideal for AI agents, MCP calls, and quick tests)."
+          },
+          "dedupeFields": {
+            "type": "array",
+            "default": [],
+            "description": "Deduplicate on fields (dot-paths supported). Field names or nested dot-paths (e.g. ['email'], ['website', 'company'], ['contact.email']). Leave empty for full-record canonical hash deduplication.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "email"
+              ]
+            ]
+          },
+          "normalize": {
+            "type": "object",
+            "default": {
+              "lowercase": true,
+              "trim": true,
+              "stripUrlParams": true,
+              "normalizeDomain": true,
+              "normalizeEmail": true,
+              "normalizePhone": true
+            },
+            "description": "Normalization options. Normalize key values before comparing for duplicates (original output values are preserved).",
+            "examples": [
+              {
+                "lowercase": true,
+                "trim": true,
+                "stripUrlParams": true,
+                "normalizeDomain": true,
+                "normalizeEmail": true,
+                "normalizePhone": true
+              }
+            ]
+          },
+          "conflictStrategy": {
+            "type": "string",
+            "enum": [
+              "keepFirst",
+              "keepLast",
+              "mergeNonEmpty"
+            ],
+            "default": "keepFirst",
+            "description": "Duplicate conflict strategy. How to handle duplicate rows: keepFirst keeps the first seen, keepLast replaces with the latest, mergeNonEmpty fills missing/empty fields from duplicates. Choices: keepFirst = Keep first seen (keepFirst); keepLast = Keep last seen (keepLast); mergeNonEmpty = Merge non-empty fields (mergeNonEmpty)."
+          },
+          "renameFields": {
+            "type": "object",
+            "default": {},
+            "description": "Rename fields (applied before deduplication). Optional mapping of old top-level field names to new names (e.g. {'Email Address': 'email'}). Applied before deduping so mismatched schemas align."
+          },
+          "keepFields": {
+            "type": "array",
+            "default": [],
+            "description": "Keep only these fields. Optional list of top-level fields to keep in the final output (leave empty to keep all fields).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dropFields": {
+            "type": "array",
+            "default": [],
+            "description": "Drop these fields. Optional list of top-level fields to remove from the final output.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dropEmptyRows": {
+            "type": "boolean",
+            "default": true,
+            "description": "Drop empty rows. Drop rows where all values are null, empty strings, empty lists, or empty objects."
+          },
+          "addSourceTag": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add _source tag. Attach a _source field indicating which dataset ID, URL, or inline input each row came from."
+          },
+          "maxOutputRows": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Max output rows (0 = unlimited). Optional cap on the number of unique rows pushed to the output dataset. Use 0 for unlimited."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "only_new_digest_alerts",
+      "actor": "pandadad0214/only-new-digest-alerts",
+      "title": "Only-New Digest & Webhook Alerts — Delta Tracker for Datasets",
+      "description": "Track seen items across scheduled runs in a persistent Apify Key-Value Store, emit only genuinely new rows to the dataset, write a Markdown digest (DIGEST.md) and optionally post to Slack, Discord or a JSON webhook. Use when turning any recurring dataset or feed into a delta alert pipeline without duplicate noise. Do not use for one-off merging/deduplication of static files (use dataset_merge_dedupe). Parameters: provide datasetIds, dataUrls and/or inlineItems, stateStoreName and stateKey (reuse the same pair across runs), optional idFields, digestTitle, summaryFields, webhookUrl, dryRun (test without saving state) and resetState. Returns only newly seen items.",
+      "storeDescription": "Track seen items across scheduled runs, emit only genuinely new rows to your dataset, generate a clean Markdown digest (DIGEST.md), and alert Slack, Discord, or any JSON webhook when new items appear.",
+      "url": "https://apify.com/pandadad0214/only-new-digest-alerts",
+      "pricing": [
+        {
+          "event": "new-item-emitted",
+          "title": "New item emitted",
+          "usd": 0.0002
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetIds": {
+            "type": "array",
+            "default": [],
+            "description": "Apify Dataset IDs. One or more Apify Dataset IDs to check for new rows.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dataUrls": {
+            "type": "array",
+            "default": [],
+            "description": "Public Data URLs (JSON / JSONL / CSV). Public HTTP/HTTPS URLs returning JSON, JSONL/NDJSON, or CSV rows.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inlineItems": {
+            "type": "array",
+            "default": [],
+            "description": "Inline JSON Items. Optional array of JSON objects to check directly (ideal for AI agents, MCP calls, and testing)."
+          },
+          "stateStoreName": {
+            "type": "string",
+            "default": "only-new-digest-state",
+            "description": "State Key-Value Store Name. Named Apify Key-Value Store used to persist seen item keys across scheduled runs.",
+            "examples": [
+              "only-new-digest-state"
+            ]
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "default",
+            "description": "State Key (Feed ID). Key inside the state store. Use different keys to track multiple independent feeds in the same store.",
+            "examples": [
+              "default"
+            ]
+          },
+          "idFields": {
+            "type": "array",
+            "default": [],
+            "description": "Unique ID Fields (dot-paths). Field dot-paths used to uniquely identify each item (e.g. [\"url\"], [\"id\"], [\"company.domain\"]). Leave empty to hash the full canonical row with SHA-256.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "digestTitle": {
+            "type": "string",
+            "default": "New Items Digest",
+            "description": "Digest Title. Heading used for DIGEST.md and webhook notifications.",
+            "examples": [
+              "New Items Digest"
+            ]
+          },
+          "summaryFields": {
+            "type": "array",
+            "default": [],
+            "description": "Summary Fields (optional). Fields (supports dot-paths) to highlight per item in DIGEST.md and webhooks. Auto-selects title/name/company/url/email if omitted.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxDigestItems": {
+            "type": "integer",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Max Digest Items. Maximum number of new items listed in DIGEST.md and the webhook message (all new items are still pushed to the dataset)."
+          },
+          "webhookUrl": {
+            "type": "string",
+            "default": "",
+            "description": "Webhook URL (Slack / Discord / JSON). Optional Slack, Discord, or generic JSON webhook URL. Auto-detects Slack and Discord payload formats. Skipped when 0 new items are found unless notifyWhenEmpty is enabled."
+          },
+          "notifyWhenEmpty": {
+            "type": "boolean",
+            "default": false,
+            "description": "Notify When Empty. Send the webhook even when 0 new items are found."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": false,
+            "description": "Dry Run (Do Not Update State). Check what is new and generate outputs without saving new keys to the persistent state store."
+          },
+          "resetState": {
+            "type": "boolean",
+            "default": false,
+            "description": "Reset State Before Running. Clear previously stored seen keys for this stateKey before processing this run."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "bulk_file_image_downloader",
+      "actor": "pandadad0214/bulk-file-image-downloader",
+      "title": "Bulk File & Image Downloader — Dataset, Dedupe & KV Store",
+      "description": "Download files and images in bulk from direct HTTP(S) URLs or any Apify Dataset, filter by MIME prefix and max size, deduplicate binary content by SHA-256 hash, sniff image dimensions and save unique files to the Apify Key-Value Store with direct public URLs. Use when archiving PDFs, documents or product images from scraped URLs into a clean manifest. Do not use to scrape web pages or extract PDF tables (use pdf_table_extractor). Parameters: pass urls and/or datasetId with urlFields, optional allowedMimePrefixes, maxFileSizeMb (default 25), maxFiles (default 500), concurrency (1-20), dedupeByHash and saveToKeyValueStore. Returns per item: sourceUrl, status, mimeType, sizeBytes, sha256, width, height, kvStoreKey, publicUrl.",
+      "storeDescription": "Download files and images in bulk from direct URLs or any Apify Dataset. Filter by MIME prefix and max size, deduplicate via SHA-256, sniff image dimensions, and save unique files to the Key-Value Store with direct public URLs and a structured manifest.",
+      "url": "https://apify.com/pandadad0214/bulk-file-image-downloader",
+      "pricing": [
+        {
+          "event": "file-downloaded",
+          "title": "Unique file downloaded",
+          "usd": 0.0005
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "default": [],
+            "description": "Direct file/image URLs. List of direct HTTP(S) file or image URLs to download.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "https://pandafederation.com/robots.txt",
+                "https://pandafederation.com/llms.txt"
+              ]
+            ]
+          },
+          "datasetId": {
+            "type": "string",
+            "default": "",
+            "description": "Apify Dataset ID (optional). Optional Apify Dataset ID to read rows from and extract file/image URLs using urlFields."
+          },
+          "urlFields": {
+            "type": "array",
+            "default": [
+              "url",
+              "imageUrl",
+              "images"
+            ],
+            "description": "URL fields (dot-paths). Dot-path field names to extract URLs from each dataset row (e.g. imageUrl, images, attachments.url). Supports strings, lists of strings, and lists of objects.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedMimePrefixes": {
+            "type": "array",
+            "default": [],
+            "description": "Allowed MIME prefixes. Optional MIME type prefixes to allow (e.g. image/, application/pdf). Leave empty to allow all content types.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxFileSizeMb": {
+            "type": "number",
+            "default": 25,
+            "minimum": 0.01,
+            "maximum": 500,
+            "description": "Max file size (MB). Maximum size per downloaded file in megabytes. Files exceeding this limit are skipped."
+          },
+          "maxFiles": {
+            "type": "integer",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Max files cap. Safety cap on the total number of URLs processed in one run."
+          },
+          "concurrency": {
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Parallel downloads. Number of concurrent download workers (1–20)."
+          },
+          "dedupeByHash": {
+            "type": "boolean",
+            "default": true,
+            "description": "Deduplicate by SHA-256 hash. Skip uploading duplicate binary content when an identical SHA-256 hash was already downloaded in this run."
+          },
+          "saveToKeyValueStore": {
+            "type": "boolean",
+            "default": true,
+            "description": "Save files to Key-Value Store. Save each unique downloaded file to the default Apify Key-Value Store with a sanitized key name and return its direct public URL."
+          },
+          "filenamePrefix": {
+            "type": "string",
+            "default": "",
+            "description": "Filename prefix (optional). Optional string prefix prepended to every saved Key-Value Store key."
+          },
+          "timeoutSecs": {
+            "type": "number",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 300,
+            "description": "Per-request timeout (seconds). HTTP request timeout in seconds for each download."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "manual_remake",
+      "actor": "pandadad0214/manual-remake",
+      "title": "Manual Remake: Confusing Manual to Clear Printable PDF",
+      "description": "Rewrite a confusing product manual (PDF or photos via public fileUrls) into a clear, printable English PDF with numbered steps, parts list and optional checklist. Use when turning a hard-to-read instruction manual into a clean printable guide; set sampleMode=true (or leave fileUrls empty) for a free sample run with no charge. Do not use to extract raw spreadsheet tables from PDFs (use pdf_table_extractor). Parameters: sampleMode (free preview), fileUrls (public PDF/image links, incl. Google Drive/Dropbox), includeImages (true = Standard $39 with cleaned marked figures; false = Text-only $9), checklistMode, title and paperSize (letter/a4). Paid remakes require your own LLM key in the Apify Console (secret inputs are not passed over MCP chat). Returns output PDF link and run summary.",
+      "storeDescription": "Rewrite a confusing manual (PDF or photos) into a clear, printable English PDF. Free sample: tick Free sample or leave files empty, no key. Text-only $9: upload, your key, Reuse and clean pictures off. Standard $39: same, pictures on.",
+      "url": "https://apify.com/pandadad0214/manual-remake",
+      "pricing": [
+        {
+          "event": "standard-remake",
+          "title": "Standard remake",
+          "usd": 39
+        },
+        {
+          "event": "text-remake",
+          "title": "Text-only remake",
+          "usd": 9
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sampleMode": {
+            "type": "boolean",
+            "default": false,
+            "description": "Free sample (no upload, no key, no charge). Free sample edition: no upload, no LLM key, no charge. Tick this, or leave Manual files and Manual links empty, then Start. You get the bundled fictional Birchline ST-2 demo. The PDF and summary are marked FREE SAMPLE. Your own files are not processed while this is on. To Text-only ($9 per successful run): turn this off, upload your PDF or photos (or paste links), paste your LLM API key, turn off \"Reuse and clean pictures\", then Start. To Standard ($39 per successful run): same upload and your own key, leave \"Reuse and clean pictures\" on, then Start. If you upload files without a key, the run stops and does not swap in the demo. https://apify.com/pandadad0214/manual-remake"
+          },
+          "fileUrls": {
+            "type": "array",
+            "description": "Manual links. Or paste direct public links (or share links) to the PDF or photos. Google Drive and Dropbox share links are converted to direct downloads. Up to 50 MB per file. Private Apify storage links do not work (the Actor runs with limited permissions): use the upload box instead. Leave this and Manual files empty, or tick Free sample, then Start for the free sample (no key, no charge). With links plus your LLM API key, turn off \"Reuse and clean pictures\" for Text-only ($9 per successful run) or leave it on for Standard ($39 per successful run), then Start. https://apify.com/pandadad0214/manual-remake",
+            "items": {
+              "type": "string"
+            }
+          },
+          "includeImages": {
+            "type": "boolean",
+            "default": true,
+            "description": "Reuse and clean pictures (Standard on, Text-only off). On (default) is Standard ($39 per successful run): pictures from your upload are straightened, cropped and cleaned, with red numbered markers that match the steps. Off is Text-only ($9 per successful run): plain-English steps, parts, warnings, difficulty and time, flagged gaps and a checklist, with no picture work. If no usable pictures are found, the run is Text-only and priced as Text-only. Both paid editions need your PDF or photos (Manual files or Manual links) and your LLM API key, then Start. To the free sample: leave Manual files and Manual links empty, or tick Free sample, then Start. No key needed and nothing is charged. https://apify.com/pandadad0214/manual-remake"
+          },
+          "checklistMode": {
+            "type": "boolean",
+            "default": true,
+            "description": "Add a checklist page. Adds tick boxes to every step and a one-page checklist at the end. Default: on."
+          },
+          "title": {
+            "type": "string",
+            "description": "Title override. Optional. Title for the remade manual. Leave empty to use the product name found in the source."
+          },
+          "paperSize": {
+            "type": "string",
+            "enum": [
+              "letter",
+              "a4"
+            ],
+            "default": "letter",
+            "description": "Paper size. Page size of the print PDF. Choices: letter = US Letter; a4 = A4."
+          },
+          "llmModel": {
+            "type": "string",
+            "default": "gpt-4o-mini",
+            "description": "LLM model. Model name. Must accept pictures when you upload photos or scans (gpt-4o-mini and gpt-4o do). Default: gpt-4o-mini."
+          },
+          "llmBaseUrl": {
+            "type": "string",
+            "description": "LLM base URL. Optional. Leave empty for OpenAI (https://api.openai.com/v1). For another OpenAI-compatible provider, paste its https base URL ending in /v1."
           }
         },
         "required": [],

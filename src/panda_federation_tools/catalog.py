@@ -77,6 +77,9 @@ RESULT_CAP_FIELDS: dict[str, str] = {
     "sam_gov_opportunities": "maxResults",
     "hacker_news_mention_monitor": "maxResults",
     "google_news_monitor": "maxResults",
+    "hts_tariff_lookup": "maxResults",
+    "dataset_merge_dedupe": "maxOutputRows",
+    "bulk_file_image_downloader": "maxFiles",
 }
 
 # Tools published without pay-per-event pricing (no per-result charge).

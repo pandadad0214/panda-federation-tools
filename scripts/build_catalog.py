@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -64,6 +65,12 @@ SLUGS = [
     "sam-gov-opportunities",
     "hacker-news-mention-monitor",
     "google-news-monitor",
+    "international-public-tenders",
+    "hts-tariff-lookup",
+    "dataset-merge-dedupe",
+    "only-new-digest-alerts",
+    "bulk-file-image-downloader",
+    "manual-remake",
 ]
 # Inputs an agent should not pass through a chat transcript, or that only work in the Console.
 SKIP_EDITORS = {"fileupload"}
@@ -78,8 +85,12 @@ API = "https://api.apify.com/v2/acts/"
 def get(url: str) -> dict:
     if not url.startswith(API):
         raise ValueError(url)
+    headers = {"User-Agent": "panda-federation-tools-catalog"}
+    tok = os.environ.get("APIFY_TOKEN")
+    if tok:
+        headers["Authorization"] = f"Bearer {tok}"
     req = urllib.request.Request(  # noqa: S310 (https only, checked above)
-        url, headers={"User-Agent": "panda-federation-tools-catalog"}
+        url, headers=headers
     )
     with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (https only, checked above)
         return json.load(r)["data"]

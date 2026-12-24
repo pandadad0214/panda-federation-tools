@@ -501,16 +501,64 @@ Output per item: `agentSummary`, `url`, `timestamp`, `timestampReadable`, `origi
 SUMMARY / files: `SNAPSHOTS_XLSX`, `SNAPSHOTS_CSV`.
 Price: $0.001 per snapshot returned.
 
-## Manual Remake (Apify Actor, not an MCP tool in this repo)
+## International Public Tenders — UK, Australia & Canada (OCDS)
+
+URL: https://apify.com/pandadad0214/international-public-tenders
+MCP tool (this repo): `international_public_tenders`
+Use when: you need official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys normalized into OCDS records without API keys.
+Input: `sources`, `keywords`, `daysBack` (default 7), `minValue`, `status` (all/open/awarded), `maxItemsPerSource` (default 50).
+Minimal input: `{"sources": ["uk_fts"], "daysBack": 7, "maxItemsPerSource": 5}`
+Output per item: `agentSummary`, `source`, `ocid`, `title`, `status`, `buyerName`, `valueAmount`, `valueCurrency`, `publishedDate`, `deadlineDate`, `tenderUrl`.
+Price: $0.001 per normalized tender returned.
+
+## HTS Code & US Tariff Lookup
+
+URL: https://apify.com/pandadad0214/hts-tariff-lookup
+MCP tool (this repo): `hts_tariff_lookup`
+Use when: you need official USITC Harmonized Tariff Schedule (HTS) codes and US import duty rates (General, Special FTA, Column 2), units and footnotes by code or product keywords.
+Input: `query`, `queries`, `maxResultsPerQuery` (default 10), `maxResults` (default 200), `searchMode` (auto/code/keyword), `includeChapter99`, `includeRulings`.
+Minimal input: `{"query": "8471.30", "maxResults": 5}`
+Output per item: `agentSummary`, `htsCode`, `description`, `generalRate`, `specialRate`, `column2Rate`, `units`, `footnotes`.
+Price: $0.0015 per HTS result returned.
+
+## Dataset Merge, Dedupe & Clean
+
+URL: https://apify.com/pandadad0214/dataset-merge-dedupe
+MCP tool (this repo): `dataset_merge_dedupe`
+Use when: you need to merge and deduplicate multiple Apify Datasets, JSON/JSONL/CSV URLs or inline JSON arrays with email, URL, domain and phone normalization.
+Input: `datasetIds`, `dataUrls`, `inlineItems`, `dedupeFields`, `normalize`, `conflictStrategy` (keepFirst/keepLast/mergeNonEmpty), `renameFields`, `keepFields`, `dropFields`, `dropEmptyRows`, `addSourceTag`, `maxOutputRows`.
+Minimal input: `{"inlineItems": [{"email": "a@example.com"}, {"email": "A@example.com"}], "dedupeFields": ["email"]}`
+Price: $0.0001 per clean unique row returned.
+
+## Only-New Digest & Webhook Alerts
+
+URL: https://apify.com/pandadad0214/only-new-digest-alerts
+MCP tool (this repo): `only_new_digest_alerts`
+Use when: you need to track seen items across scheduled runs in an Apify Key-Value Store, emit only genuinely new rows, write DIGEST.md and alert Slack, Discord or a JSON webhook.
+Input: `datasetIds`, `dataUrls`, `inlineItems`, `stateStoreName`, `stateKey`, `idFields`, `digestTitle`, `summaryFields`, `maxDigestItems`, `webhookUrl`, `notifyWhenEmpty`, `dryRun`, `resetState`.
+Minimal input: `{"inlineItems": [{"id": "1", "title": "Test"}], "idFields": ["id"], "dryRun": true}`
+Price: $0.0002 per new item emitted.
+
+## Bulk File & Image Downloader
+
+URL: https://apify.com/pandadad0214/bulk-file-image-downloader
+MCP tool (this repo): `bulk_file_image_downloader`
+Use when: you need to download files and images in bulk from direct URLs or an Apify Dataset, filter by MIME prefix and max size, deduplicate by SHA-256 and save unique files to the Key-Value Store with public URLs.
+Input: `urls`, `datasetId`, `urlFields`, `allowedMimePrefixes`, `maxFileSizeMb`, `maxFiles`, `concurrency`, `dedupeByHash`, `saveToKeyValueStore`, `filenamePrefix`, `timeoutSecs`.
+Minimal input: `{"urls": ["https://example.com/image.png"], "maxFiles": 5}`
+Price: $0.0005 per unique file downloaded.
+
+## Manual Remake
 
 URL: https://apify.com/pandadad0214/manual-remake
+MCP tool (this repo): `manual_remake`
 Use when: you need a confusing PDF or photo manual rewritten into a clear, printable English PDF with numbered steps, a parts list and an optional checklist.
 Editions on one Actor: free sample (`{"sampleMode": true}`: bundled fictional demo manual, no upload, no key, no charge), Text-only (`includeImages: false`) and Standard (`includeImages: true`, pictures straightened, cropped and numbered).
 Input: `sampleMode`, `files` or `fileUrls` (PDF or page photos), `includeImages` (default true), `checklistMode` (default true), `title`, `paperSize` (letter or a4), `llmApiKey` (your own OpenAI-compatible key, stored encrypted; required for your own manual), `llmModel` (default gpt-4o-mini), `llmBaseUrl`, `pdfPassword`.
 Minimal input: `{"sampleMode": true}`
 Output: dataset rows per section/step, plus `OUTPUT.pdf`, `REMAKE.md`, `REWRITE.json` and figure PNGs in the key-value store.
 Failure mode: a run with your own files but no `llmApiKey` stops in about 2 seconds with a clear message and charges nothing.
-Price: per successful remake (Text-only or Standard; see the Actor page). The free sample costs nothing.
+Price: $9 per text-only remake; $39 per standard remake. The free sample costs nothing.
 
 ## Quiet File Team MCP (offline guidance, not an Apify wrapper)
 
