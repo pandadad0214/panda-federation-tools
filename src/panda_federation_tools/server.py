@@ -137,6 +137,16 @@ def server_identity(domain: str | None) -> tuple[str, str]:
     return meta["package"], meta["title"]
 
 
+# These Actors persist state, save files, or post webhooks in the caller's Apify account.
+# Marking them read-only contradicted their descriptions and dropped Glama behavioral transparency to 1.
+WRITES_CALLER_STORAGE: frozenset[str] = frozenset(
+    {
+        "only_new_digest_alerts",
+        "bulk_file_image_downloader",
+    }
+)
+
+
 def _tool(spec: ToolSpec) -> types.Tool:
     return types.Tool(
         name=spec.name,
@@ -145,7 +155,7 @@ def _tool(spec: ToolSpec) -> types.Tool:
         input_schema=spec.input_schema,
         annotations=types.ToolAnnotations(
             title=spec.title,
-            read_only_hint=True,
+            read_only_hint=spec.name not in WRITES_CALLER_STORAGE,
             destructive_hint=False,
             idempotent_hint=False,
             open_world_hint=True,

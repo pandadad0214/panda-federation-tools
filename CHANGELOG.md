@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Mark only_new_digest_alerts and bulk_file_image_downloader as not read-only, and describe the Apify Key-Value Store writes (and webhook posts) those tools perform, so the annotations match the behavior Glama scores.
+
+
 ## [1.9.2] - 2026-12-24
 
 ### Added

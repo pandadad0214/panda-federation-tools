@@ -134,8 +134,17 @@ class ToolSpec:
             else "run_max_items (default 50) limits items returned but does not limit what the Actor bills; "
             "use the tool's own limits and run_max_charge_usd."
         )
+        behavior = {
+            "only_new_digest_alerts": (
+                "Behavior: writes persistent seen-item state in your Apify Key-Value Store, "
+                "writes DIGEST.md, and may post to a Slack, Discord, or JSON webhook; "
+            ),
+            "bulk_file_image_downloader": (
+                "Behavior: saves downloaded files to your Apify Key-Value Store when saveToKeyValueStore is enabled; "
+            ),
+        }.get(self.name, "Behavior: read-only; ")
         return (
-            f"{self.description}\n\nBehavior: read-only; runs the Apify Actor {self.actor} ({self.url}) "
+            f"{self.description}\n\n{behavior}runs the Apify Actor {self.actor} ({self.url}) "
             f"on your own Apify account. Price: {self.price_text}. Runs that find nothing are not charged per result, "
             "and spending is capped per call by run_max_charge_usd (default $0.50). "
             f"{items} Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so "
