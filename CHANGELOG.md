@@ -4,9 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-25
+
 ### Fixed
 - Mark only_new_digest_alerts and bulk_file_image_downloader as not read-only, and describe the Apify Key-Value Store writes (and webhook posts) those tools perform, so the annotations match the behavior Glama scores.
 
+### Changed
+- Registry entry `io.github.pandadad0214/panda-research-mcp` (server.json) is marked as a compatibility alias kept for existing installs; new installs should use the focused domain servers.
 
 ## [1.9.2] - 2026-12-24
 
@@ -154,7 +158,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Earlier
 - Tool index (`README.md`, `llms.txt`, `llms-full.txt`), MIT license and `server.json` for the hosted Academic Research MCP Server (`io.github.pandadad0214/panda-research-mcp`, version 1.0.0) in the official MCP Registry.
 
-[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.2...HEAD
+[Unreleased]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/pandadad0214/panda-federation-tools/compare/v1.8.1...v1.9.0

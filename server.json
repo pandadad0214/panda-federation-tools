@@ -4,7 +4,7 @@
   "title": "Panda Research MCP (compatibility alias; hosted subset)",
   "description": "Compatibility alias; new installs: panda-research-tools + funding/leads/web-security domain servers.",
   "websiteUrl": "https://apify.com/pandadad0214/panda-research-mcp",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "remotes": [
     {
       "type": "streamable-http",

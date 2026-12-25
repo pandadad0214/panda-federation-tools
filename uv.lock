@@ -976,7 +976,7 @@ wheels = [
 
 [[package]]
 name = "panda-federation-tools"
-version = "1.9.2"
+version = "1.9.3"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },

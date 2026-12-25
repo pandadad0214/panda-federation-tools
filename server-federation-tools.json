@@ -9,13 +9,13 @@
     "source": "github",
     "id": "1440174878"
   },
-  "version": "1.9.2",
+  "version": "1.9.3",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "panda-federation-tools",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
