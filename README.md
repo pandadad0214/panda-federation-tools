@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.pandadad0214/panda-federation-tools -->
 
+[![MCP Badge](https://lobehub.com/badge/mcp/pandadad0214-panda-federation-tools)](https://lobehub.com/mcp/pandadad0214-panda-federation-tools)
+
 Give Claude, Cursor or any MCP client 48 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers. Each tool runs an Apify Actor on your own Apify account over official open data, priced per result (most $0.001–$0.004), and the free plan's $5 monthly credit covers trying them.
 
 > **What it is not:** not a hosted SaaS or LLM wrapper — this is a free, MIT-licensed local Python MCP server (`uvx panda-federation-tools`). **Pricing:** free to install; each Apify Actor run bills per event to your own Apify account ([live list rates](https://pandafederation.com/pricing.html)). **Product page:** [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html).
