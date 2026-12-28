@@ -6,7 +6,7 @@
       "actor": "pandadad0214/reference-checker",
       "title": "Fake Citation Checker: AI-Hallucinated Refs + APA, MLA, BibTeX",
       "description": "Verify an existing bibliography against Crossref: flags fake (AI-hallucinated), miscited and retracted references, one row per reference, then formats the verified ones in APA, MLA and BibTeX (citationFormats; [] = check only). Since 2026-11-21 it includes the citation_formatter output for checked references, so check-then-format is one call; FIX rows are never formatted. Use when you must audit a reference list, DOIs or titles before submission or review. Do not use to discover new papers (use literature_search or pubmed_evidence_table) or to restyle IDs/ISBNs you already trust into Chicago, Harvard, IEEE or Vancouver (use citation_formatter). Parameters: give bibliography, dois or titles (at least one). Lowering minMatchScore finds more but risks false matches; includeCandidates adds audit detail without extra charge. mode=monitor re-checks the DOIs/ORCID works against the state saved under monitorName and reports only new problems, so reuse the same monitorName on scheduled runs. Each reference checked is billed, so maxReferences/run_max_items cap cost on long lists. Returns per item: summary, status (OK/CHECK/FIX), verdict, matchedDoi, matchScore, mismatches (cited vs actual), integrity.status (retracted, corrected, expression-of-concern), openAccessUrl, warnings.",
-      "storeDescription": "Check a bibliography, DOIs or titles from ChatGPT or any draft for fake (AI-hallucinated), miscited and retracted citations, then format the real ones. Output: one row per reference with OK/CHECK/FIX, matched DOI, what is wrong, and APA, MLA or BibTeX ready to paste.",
+      "storeDescription": "Check a bibliography, DOIs, or titles from ChatGPT or any draft for AI-hallucinated, miscited, and retracted citations, then format real ones (APA/MLA/BibTeX). One row per ref with OK/CHECK/FIX. Free browser try-it: https://pandafederation.com/tools/citation-checker/",
       "url": "https://apify.com/pandadad0214/reference-checker",
       "pricing": [
         {
@@ -686,7 +686,7 @@
       "actor": "pandadad0214/grants-finder",
       "title": "Federal Grant Finder for Grant Writers & Nonprofits: Grants.gov",
       "description": "Search US federal funding in one call: open and forecasted Grants.gov opportunities plus already-funded NIH RePORTER and NSF awards, one row per grant with agency, dates, amount (USD), eligibility and link. Unlike sbir_sttr_topic_radar (SBIR/STTR solicitation topics with deadlines and DoD Q&A) and federal_contract_finder (procurement contracts on USAspending), this covers assistance grants and research awards. Use when you need grants to apply for or want to see who was funded for a topic. Do not use for contracts (use federal_contract_finder) or small-business R&D topics (use sbir_sttr_topic_radar). Parameters: sources picks the mix; grants_gov is apply-able funding, nih/nsf are past awards. maxResultsPerSource applies to each source, so worst-case billed rows = maxResultsPerSource x number of sources; run_max_items does not set it, so keep it small first and rely on run_max_charge_usd. minAmount drops rows whose source publishes no amount. applicantTypes (nonprofit, small-business, for-profit, higher-education, local-government, state-government, tribal, individual, other) filters Grants.gov by eligibility for grant writers and nonprofits. includeGrantsGovDetails adds award ceiling and eligibility but slows the run; turn it off for quick scans. Returns per item: agentSummary, source, recordType, status, title, agency, number, openDate, closeDate, amount, eligibility, summary, url.",
-      "storeDescription": "Find open federal grants a nonprofit, small business, school or city can apply for, plus who NIH and NSF already fund, in one run. For grant writers and nonprofits: one row per grant with deadline, award ceiling, eligibility and official link, in Excel or CSV.",
+      "storeDescription": "Find open federal grants a nonprofit, small business, school or city can apply for, plus who NIH and NSF already fund, in one run. For grant writers and nonprofits: one row per grant with deadline, award ceiling, eligibility. Free browser try-it: https://pandafederation.com/tools/us-federal-grants/",
       "url": "https://apify.com/pandadad0214/grants-finder",
       "pricing": [
         {
@@ -1017,9 +1017,9 @@
     {
       "name": "pdf_table_extractor",
       "actor": "pandadad0214/pdf-table-extractor",
-      "title": "PDF Table Extractor: Bank Statement PDF & Reports to Excel, CSV",
+      "title": "PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV",
       "description": "Extract every table from PDF files (by URL or from an Apify key-value store) into structured rows, Excel and CSV, with optional OCR for scanned pages. Unlike sec_financials_excel (standardized XBRL financials straight from SEC filings), this reads whatever tables a PDF contains. Use when the data you need is locked in PDF tables: reports, statements, government releases. Do not use for SEC-listed company financials (use sec_financials_excel, which is exact) or to find papers (use literature_search). Parameters: billing is per page analysed plus per table extracted, so pages and maxPagesPerPdf are the real cost levers; run_max_items does not cap pages. ocrScannedPages=false skips and lists scanned pages; turning it on adds the per-OCR-page price up to maxOcrPagesPerPdf, and is much slower. detection=auto tries ruled-grid then whitespace detection; force lattice or stream only if auto merges or splits columns. preset=bank-statement combines every transaction into one Transactions sheet/CSV; preset=financial-report skips narrative text blocks. Bad links (login wall, 404, web page, non-PDF, password) fail with a plain reason and are not charged; files over 150 MB fail and are not charged. Returns per item (one per table): summary, pages, header, row and column counts and cell data; Excel/CSV files stay in the run's Apify key-value store.",
-      "storeDescription": "PDF to Excel and CSV: extract every table from reports, filings and bank or card statements. Bank-statement preset combines all transactions into one sheet; financial-report preset skips narrative text. OCR (beta) for scans, clear errors for bad links.",
+      "storeDescription": "Use this to convert PDFs into LLM-ready Markdown, full text, PDF metadata, page-cited RAG chunks, and clean Excel/CSV tables (including bank statements and 10-K reports). Supports URLs, pasted lists, uploads, base64, page ranges, passwords, OCR (beta), and free 0-charge demo runs.",
       "url": "https://apify.com/pandadad0214/pdf-table-extractor",
       "pricing": [
         {
@@ -1043,7 +1043,7 @@
         "properties": {
           "pdfUrls": {
             "type": "array",
-            "description": "PDF URLs. Direct links to PDF files. Google Drive and Dropbox share links are converted to direct downloads automatically. Up to 150 MB per file.",
+            "description": "PDF URLs. Direct https:// links to PDF files (Google Drive and Dropbox share links are auto-converted). Leave empty for a free 0-charge demo run.",
             "items": {
               "type": "string"
             },
@@ -1053,21 +1053,19 @@
               ]
             ]
           },
-          "pdfStore": {
+          "urlsText": {
             "type": "string",
-            "description": "Key-value store with PDFs. Optional. Pick a key-value store in your account that holds PDFs. The Actor gets read access to this store only."
+            "description": "Pasted PDF URLs (one per line). Optional. Paste multiple PDF URLs separated by newlines (blank lines and # comments are ignored)."
           },
-          "pdfStoreKeys": {
-            "type": "array",
-            "description": "Record keys in that store. Optional. Keys of the PDFs to process (e.g. REPORT.pdf). Leave empty to process every PDF record in the store (up to 50).",
-            "items": {
-              "type": "string"
-            },
-            "examples": [
-              [
-                "REPORT.pdf"
-              ]
-            ]
+          "outputMode": {
+            "type": "string",
+            "enum": [
+              "all",
+              "markdown",
+              "tables"
+            ],
+            "default": "all",
+            "description": "Output mode. 'all' (default): LLM-ready Markdown + full text + metadata + RAG chunks AND structured Excel/CSV tables. 'markdown': fast text, Markdown, metadata & RAG chunks only (no table billing). 'tables': classic Excel/CSV table extraction only. Choices: all = Markdown, text, RAG chunks & structured tables (default); markdown = Markdown, text & RAG chunks only (fast, no table fee); tables = Structured tables only (Excel & CSV)."
           },
           "preset": {
             "type": "string",
@@ -1077,24 +1075,64 @@
               "financial-report"
             ],
             "default": "general",
-            "description": "Document type. Tunes extraction for the kind of PDF. Bank statement: whitespace-column detection, tables joined across pages, and every transaction combined into one TRANSACTIONS sheet and CSV (Date, Description, Debit, Credit, Amount, Balance, Page). Financial report: annual/quarterly reports, 10-K/10-Q, statistical releases; numbers as real numbers and narrative text blocks left out (not charged). General (default): every table as found. Same prices for all three. Choices: general = General (every table); bank-statement = Bank or card statement (one transactions sheet); financial-report = Financial or statistical report."
+            "description": "Document preset. Optional table preset. 'bank-statement' combines all dated transaction tables into one Transactions sheet & TRANSACTIONS_CSV. 'financial-report' skips narrative text blocks. Choices: general = General PDF / report; bank-statement = Bank or card statement (combines transactions into one sheet); financial-report = Financial report / 10-K (skips narrative text blocks)."
           },
           "pages": {
             "type": "string",
-            "description": "Pages. Optional. Only these pages, e.g. 1-5, 8, 12-end. Leave empty for all pages (up to the page limit below).",
-            "examples": [
-              "1-5, 8, 12-end"
-            ]
+            "description": "Pages. Optional page selection, e.g. '1-5, 8, 12-end'. Leave blank to read from page 1 up to Maximum pages per PDF."
           },
           "maxPagesPerPdf": {
             "type": "integer",
             "default": 100,
             "minimum": 1,
             "maximum": 2000,
-            "description": "Maximum pages per PDF. Caps cost and run time on very long documents. You pay per page analysed. Whole number, 1 to 2,000 pages; default 100.",
-            "examples": [
-              5
-            ]
+            "description": "Maximum pages per PDF. Cap on pages processed per PDF (1 to 2,000; default 100)."
+          },
+          "includeTablesInMarkdown": {
+            "type": "boolean",
+            "default": true,
+            "description": "Embed real GFM tables in Markdown. When Output mode is 'all', embed extracted tables as clean GitHub-Flavored Markdown tables inline under their page anchor. Default: on."
+          },
+          "includeRagChunks": {
+            "type": "boolean",
+            "default": true,
+            "description": "Generate page-cited RAG chunks. Split clean Markdown along heading & paragraph boundaries with page numbers, section headings, and token estimates (saved in RAG_CHUNKS_JSON and dataset). Default: on."
+          },
+          "chunkSize": {
+            "type": "integer",
+            "default": 1200,
+            "minimum": 200,
+            "maximum": 8000,
+            "description": "RAG chunk size (characters). Target maximum characters per RAG chunk (200 to 8,000; default 1,200 ~300 tokens)."
+          },
+          "chunkOverlap": {
+            "type": "integer",
+            "default": 150,
+            "minimum": 0,
+            "maximum": 1000,
+            "description": "RAG chunk overlap (characters). Overlap carried between consecutive RAG chunks (0 to 1,000; default 150)."
+          },
+          "pdfFiles": {
+            "type": "array",
+            "description": "PDF files (Key-Value Store records or URLs). Apify Key-Value Store record paths ('storeId/key.pdf') or direct file URLs.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pdfBase64": {
+            "type": "array",
+            "description": "Base64 PDFs (for API / MCP callers). Optional JSON array of {fileName, data} objects (or raw base64 PDF strings) for serverless/MCP workflows."
+          },
+          "pdfStore": {
+            "type": "string",
+            "description": "Key-Value Store ID or name. Optional Apify Key-Value Store ID containing PDFs to batch-extract."
+          },
+          "pdfStoreKeys": {
+            "type": "array",
+            "description": "Specific keys in that Key-Value Store. Leave empty to process up to 50 PDFs in the store.",
+            "items": {
+              "type": "string"
+            }
           },
           "detection": {
             "type": "string",
@@ -1104,7 +1142,7 @@
               "stream"
             ],
             "default": "auto",
-            "description": "Table detection. Auto tries ruled-grid detection first and switches to whitespace (column alignment) detection when that recovers more of the table. Pick one mode if you know your PDF's style. Choices: auto = Auto (recommended); lattice = Ruled tables only (cell borders); stream = Whitespace tables only (no borders)."
+            "description": "Table detection method. 'auto' tries ruled grids first and whitespace layout second. Use 'lattice' for bordered tables or 'stream' for borderless tables. Choices: auto = Auto (ruled grids + whitespace tables); lattice = Ruled / bordered tables only (lattice); stream = Whitespace tables only (no borders, stream)."
           },
           "headerDetection": {
             "type": "string",
@@ -1114,34 +1152,34 @@
               "none"
             ],
             "default": "auto",
-            "description": "Header row. Auto finds header rows above the first data row (multi-line headers are joined). First row = always use row 1. None = generic Column 1, Column 2… names. Choices: auto = Auto-detect; firstRow = Always the first row; none = No header."
+            "description": "Table header detection. How to detect column headers for extracted tables: auto-detect multi-line headers, always use the first row, or treat all rows as data. Choices: auto = Auto-detect header rows; firstRow = First row is header; none = No header row."
           },
           "mergeWrappedRows": {
             "type": "boolean",
             "default": true,
-            "description": "Merge wrapped rows. Join labels that wrap onto a second line back into one row, so numbers stay on the right line. Default: on."
+            "description": "Merge wrapped table rows. Join multi-line descriptions that wrap onto continuation rows inside a table. Default: on."
           },
           "mergeAcrossPages": {
             "type": "boolean",
             "default": true,
-            "description": "Join tables that continue on the next page. When a table carries on over a page break with the same columns, output it as one table with a page range. Default: on."
+            "description": "Join tables that continue on the next page. Stitch multi-page tables with matching columns into a single table with a page range. Default: on."
           },
           "numbersAsNumbers": {
             "type": "boolean",
             "default": true,
-            "description": "Numbers as numbers in Excel. Write 1,234 / (56) / 4.2% as real Excel numbers (parentheses = negative) so you can sum and chart them. CSV and dataset keep the text exactly as printed. Default: on."
+            "description": "Numbers as numbers in Excel. Write 1,234 / (56) / 4.2% as real Excel numbers so you can sum and chart them. Default: on."
           },
           "ocrScannedPages": {
             "type": "boolean",
             "default": false,
-            "description": "OCR scanned pages (beta). Pages with no text layer (scans, photos) are always detected. Off (default): they are skipped, listed in SUMMARY and on the Index sheet, and cost nothing. On: they are read with Tesseract OCR (English) and their tables are marked 'verify'. OCR is slow (about a minute per page) and can misread digits and dot leaders, so use it for clean scans and check the numbers."
+            "description": "OCR scanned pages (beta). Pages with no text layer are always detected. Off (default): skipped at $0 cost and listed in SUMMARY. On: read via Tesseract OCR (English) for text, Markdown & tables."
           },
           "maxOcrPagesPerPdf": {
             "type": "integer",
             "default": 10,
             "minimum": 0,
             "maximum": 100,
-            "description": "Maximum OCR pages per PDF. OCR has its own cap because it is slow and priced per page. Extra scanned pages are flagged, not charged. Whole number, 0 to 100 pages; default 10."
+            "description": "Maximum OCR pages per PDF. Cap on OCR pages per PDF (0 to 100; default 10)."
           }
         },
         "required": [],
@@ -1481,7 +1519,7 @@
       "actor": "pandadad0214/email-domain-security-checker",
       "title": "SPF, DKIM & DMARC Checker: Bulk Email Domain Security Audit",
       "description": "Audit email authentication for a list of domains: SPF, DKIM (about 40 common selectors), DMARC, MX provider, MTA-STS, TLS-RPT and BIMI, graded A-F with spoofing risk and plain-English fixes. Unlike company_website_enricher (firmographics, tech stack, contacts), this only grades mail security posture from public DNS. Use when you need deliverability or spoofing checks, a security prospect list, or a vendor review. Do not use for website SEO or AI-readiness (use ai_search_seo_audit) or for page-level prompt injection (use hidden_ai_instructions_scanner). Parameters: domains accept bare domains, emails or URLs and are normalized and de-duplicated. DKIM is only confirmed when a selector matches; add dkimSelectors you know are in use, otherwise a missing DKIM may be a false negative. Nonexistent or unresolvable domains are returned with a status and not charged. Returns per item: agentSummary, domain, grade, score (0-100), spoofable, mailProvider, spfRecord, spfAll, spfLookups, dmarcRecord, dmarcPolicy, dmarcReporting, dkimSelectorsFound, mtaSts, tlsRpt, bimi, mxHosts, fixes (prioritized), status.",
-      "storeDescription": "Check SPF, DKIM, DMARC, MX provider, BIMI and MTA-STS for a list of domains or emails in bulk. One row per domain with an A-F grade, spoofing risk, mail provider, allowed senders and plain-English fixes, plus Excel and CSV.",
+      "storeDescription": "Check SPF, DKIM, DMARC, MX provider, BIMI, and MTA-STS for domains or emails in bulk. One row per domain with A-F grade, spoofing risk, allowed senders, and fixes in Excel/CSV. Free browser try-it: https://pandafederation.com/tools/email-security-checker/",
       "url": "https://apify.com/pandadad0214/email-domain-security-checker",
       "pricing": [
         {
@@ -2554,7 +2592,7 @@
       "actor": "pandadad0214/hidden-ai-instructions-scanner",
       "title": "Hidden AI Instructions Scanner: Prompt Injection Detector",
       "description": "Scan web pages for text hidden from people but read by AI agents (display:none, off-screen, tiny or same-color text, HTML comments, alt/meta/data attributes, zero-width and Unicode tag characters) and classify it as policy notice, manipulation or harmful prompt injection, with location and excerpt. Unlike ai_search_seo_audit (visible SEO and AI-readiness) and website_change_monitor (diffs over time), this is a security check on content an agent is about to read. Use when an agent or workflow will ingest a page and you need to know whether it carries hidden instructions, or when auditing your own site. Do not use for SEO grading (use ai_search_seo_audit) or for email security (use email_domain_security_checker). Parameters: renderJs=true runs a real browser to catch script-injected text (much slower, plus settleSecs per page); off is a fast HTTP read. agentUaDiff adds three fetches per page (GPTBot, ClaudeBot, ChatGPT-User) to detect cloaking. crawlDepth follows same-site links but maxPages always caps the run. Findings are leads for review, not proof of intent. Returns per item: page summaries (type page-summary, url, verdict, findings, categories, topSeverity, techniques, agentSummary) and findings (technique, location, excerpt, category, severity).",
-      "storeDescription": "Free: check web pages for text hidden from people but read by AI agents, and flag prompt injection. Finds display:none, off-screen, tiny or same-color text, comments, alt/meta, zero-width and Unicode tag characters, with category, location and excerpt.",
+      "storeDescription": "Free: scan web pages for text hidden from people but read by AI agents, and flag prompt injection. Finds display:none, off-screen, tiny/same-color text, comments, and Unicode tags. Free browser try-it: https://pandafederation.com/tools/hidden-ai-scanner/",
       "url": "https://apify.com/pandadad0214/hidden-ai-instructions-scanner",
       "pricing": [],
       "inputSchema": {
@@ -2908,7 +2946,7 @@
       "actor": "pandadad0214/federal-register-monitor",
       "title": "Federal Register Monitor: New Rules & Comment Deadlines",
       "description": "Track new US federal rules, proposed rules, notices and presidential documents from the official FederalRegister.gov API, with agency, publication and effective dates, comment deadline and days left, docket IDs, RIN, abstract and comment links. Unlike grants_finder (assistance opportunities) and federal_contract_finder (awarded contracts), this monitors the Federal Register rulemaking feed. Use when compliance, policy, lobbying or capture teams need new rules or open comment periods by keyword or agency. Do not use for grant RFPs (use grants_finder) or for awarded contract data (use federal_contract_finder). Parameters: keywords and agencies narrow the search; commentsOpenOnly=true keeps only open dockets; documentTypes RULE|PRORULE|NOTICE|PRESDOCU; daysBack or publishedFrom/To set the window; significantOnly filters significant rules; maxResults caps billed documents. Empty runs are free. Returns per item: agentSummary, documentNumber, type, title, agencies, publicationDate, effectiveDate, commentsCloseDate, commentDaysLeft, commentOpen, significant, docketIds, rins, citation, abstract, commentUrl, url, pdfUrl, regulationsGovDocketUrl; plus FEDREG_XLSX/CSV.",
-      "storeDescription": "Track new US federal rules, proposed rules and notices from the official FederalRegister.gov API. Agency, comment deadline and days left, effective date, docket, RIN and comment link; filter by keyword, agency, type and open comment periods. Excel.",
+      "storeDescription": "Track new US federal rules, proposed rules, and notices from the official FederalRegister.gov API. Agency, comment deadline, days left, effective date, docket, RIN, and comment link. Free browser try-it: https://pandafederation.com/tools/federal-register/",
       "url": "https://apify.com/pandadad0214/federal-register-monitor",
       "pricing": [
         {
@@ -3006,7 +3044,7 @@
       "actor": "pandadad0214/product-recall-monitor",
       "title": "Product Recall Monitor: FDA Food, Drug, Device & CPSC Recalls",
       "description": "Pull one feed of US product recalls from openFDA (food, drug, medical device enforcement) and CPSC SaferProducts.gov (consumer products), with product, reason or hazard, recalling firm, FDA class, status, distribution, lots/UPCs, retailers and remedy. Unlike clinical_trial_leads (registered studies) and federal_register_monitor (rulemaking), this is safety recall enforcement. Use when QA, retail, insurance, marketplace or consumer-safety teams need recent recalls by keyword, firm, class, state or date. Do not use for vehicle VIN recalls (use vin_decoder_recalls) or for clinical-trial safety results. Parameters: sources food|drug|device|consumer (default all); keywords and firmContains filter before billing; classifications Class I|II|III (FDA); daysBack or dateFrom; states for distribution; maxResults caps billed recalls. Empty runs are free. Returns per item: agentSummary, source, recallNumber, date, classification, status, product, reason, firm, firmLocation, firmState, distribution, quantity, codes, retailers, remedy, hazard, url; plus RECALLS_XLSX/CSV.",
-      "storeDescription": "Get one feed of US product recalls from FDA (food, drugs, medical devices) and CPSC (consumer products). Product, reason or hazard, firm, class, status, distribution, lots, UPCs, retailers and remedy; filter by keyword, firm, class, state, date. Excel.",
+      "storeDescription": "Get one feed of US product recalls from FDA (food, drugs, medical devices) and CPSC (consumer products). Product, reason or hazard, firm, class, status, distribution, lots, UPCs, retailers and remedy; filter by keyword. Free browser try-it: https://pandafederation.com/tools/us-product-recalls/",
       "url": "https://apify.com/pandadad0214/product-recall-monitor",
       "pricing": [
         {
@@ -3100,7 +3138,7 @@
       "actor": "pandadad0214/vin-decoder-recalls",
       "title": "VIN Decoder + Recalls: Bulk NHTSA Specs & Safety Recalls",
       "description": "Bulk-decode vehicle identification numbers with the official NHTSA vPIC API and attach NHTSA recall campaigns and complaint counts for each model year in the same run (year, make, model, trim, body, engine, fuel, drivetrain, plant, safety features). Unlike product_recall_monitor (FDA/CPSC product recalls) and company_website_enricher (firmographics), this is VIN-level vehicle data. Use when dealers, fleets, insurers, marketplaces or repair shops need specs plus open safety recalls for many VINs. Do not use for consumer product or drug recalls (use product_recall_monitor) or for title/lien history. Parameters: vins (list; duplicates removed; up to 10,000); includeRecalls and includeComplaints default true; includeInvalid keeps undecodable VINs as free skipped rows; maxResults caps billed decodes. Undecodable VINs are skipped for free. Returns per item: agentSummary, vin, valid, modelYear, make, model, trim, bodyClass, vehicleType, driveType, engine, fuel, manufacturer, plant, safetyFeatures, recallCount, parkItRecall, recalls, complaintCount, nhtsaRecallUrl; plus VINS_XLSX (Vehicles + Recalls sheets)/CSV.",
-      "storeDescription": "Bulk-decode VINs with the official NHTSA vPIC API and add safety recalls in the same run. Year, make, model, trim, body, engine, fuel, drivetrain, GVWR, plant and safety features, plus recall campaigns and complaint counts. Excel and CSV.",
+      "storeDescription": "Bulk-decode VINs with the official NHTSA vPIC API and add safety recalls in the same run. Year, make, model, trim, body, engine, fuel, drivetrain, GVWR, plant and safety features, plus recall campaigns and complaint counts. Free browser try-it: https://pandafederation.com/tools/vin-recall-lookup/",
       "url": "https://apify.com/pandadad0214/vin-decoder-recalls",
       "pricing": [
         {
@@ -3756,7 +3794,7 @@
       "actor": "pandadad0214/h1b-lca-sponsor-leads",
       "title": "H-1B LCA Visa Sponsor Leads: DOL Employers, Jobs & Wages",
       "description": "Find employers sponsoring H-1B, H-1B1 and E-3 workers from the US Department of Labor OFLC LCA disclosure data (FY2026 Q3 default), with job title, SOC code, worksite, wage range and unit, case status, dates and worker count, plus a free employer roll-up sheet. Unlike npi_provider_lists (healthcare providers) and federal_contract_finder (federal awards), this is labor-condition-application filings. Use when recruiters, immigration attorneys, payroll/benefits/relocation sellers or wage analysts need sponsor lists by employer, state, city, title or SOC. Do not use for approved-visa outcomes, individual workers or non-LCA visas (PERM, O-1). Parameters: employers, states, cities, titleContains, socContains narrow rows; visaClass defaults H-1B (All widens it); caseStatuses, minWage with wageUnit, receivedFrom/To or daysBack filter further; fiscalYearQuarter or dataUrl pick another disclosure file; demoMode (or empty input) returns a tiny embedded sample without the ~250 MB DOL download; maxResults caps billed cases (hard max 5000). Tight filters finish faster. Runs with no matches are free. Returns per item: agentSummary, caseNumber, status, receivedDate, visaClass, employerName, employerCity, employerState, jobTitle, socCode, socTitle, worksiteCity, worksiteState plus wage, date and worker-count fields; plus LCA_CASES_XLSX (Cases + Employers sheets)/CSV.",
-      "storeDescription": "Find H-1B, H-1B1 and E-3 visa sponsors from official DOL OFLC LCA disclosure data. One row per case with employer, job title, SOC, worksite, wage and status, plus a free Employers sheet; filter by state, title, SOC and date. Excel and CSV.",
+      "storeDescription": "Find H-1B, H-1B1 and E-3 visa sponsors from official DOL OFLC LCA disclosure data. One row per case with employer, job title, SOC, worksite, wage and status, plus a free Employers sheet; filter by state, title, SOC and date. Free browser try-it: https://pandafederation.com/tools/h1b-visa-sponsors/",
       "url": "https://apify.com/pandadad0214/h1b-lca-sponsor-leads",
       "pricing": [
         {
@@ -4756,9 +4794,9 @@
     {
       "name": "hacker_news_mention_monitor",
       "actor": "pandadad0214/hacker-news-mention-monitor",
-      "title": "Hacker News Mention Monitor: Brand & Keyword Alerts",
+      "title": "Hacker News Scraper & Keyword Monitor",
       "description": "Watch Hacker News stories and comments for brand, product, competitor or person names (keywords) and for links to website domains, and return one row per verified mention with type (story or comment), matched term and where it matched (title, link, text), a snippet around the match, author, created time and age, points and comment count for stories, the HN link, the story URL, and whether the thread is on the HN front page right now (rank from the live top stories). Every row is checked against the item's own text, so loose search hits are dropped and never billed. With onlyNew (default true) the Actor remembers returned mentions per stateKey in a named key-value store in your account, so scheduled runs return and bill only new mentions; frontPageAlerts re-sends a known story once when it reaches the front page. Unlike rss_feed_monitor (any site's feed items) and website_change_monitor (page diffs), this searches all of Hacker News through the official public HN Search (Algolia) and Firebase APIs. Use when you need brand monitoring, launch tracking, competitor mentions or a 'what did HN say about X since last time' step. Do not use for Reddit, X or other networks, for whole comment threads, or for private data. Parameters: keywords and/or domains (up to 50 total, at least one required); lookbackHours (default 72, max 720); onlyNew; stateKey; frontPageAlerts; itemTypes (story, comment); minPoints (stories only); skipHiringThreads (default true, skips the monthly Who is hiring threads); excludeKeywords; ignoreAuthors; caseSensitive; maxResults (default 200). Returns agentSummary per mention and a SUMMARY takeaway with counts per term and front-page threads; Excel HN_MENTIONS_XLSX and CSV. Billed per verified mention returned; runs with nothing new are free.",
-      "storeDescription": "Use this to get only the new Hacker News stories and comments that mention your brand, product, competitors or website domain, each match verified in the item's own text, with front-page flags and an optional Slack/Discord/webhook digest. Excel and CSV.",
+      "storeDescription": "Scrape Hacker News stories, comments, Ask HN, and Show HN by keyword or domain—and monitor for new mentions on a schedule. Every match is verified in the item's own text, with points, front-page rank, optional Slack/Discord/webhook alerts, and Excel/CSV export.",
       "url": "https://apify.com/pandadad0214/hacker-news-mention-monitor",
       "pricing": [
         {
@@ -5050,7 +5088,7 @@
       "actor": "pandadad0214/international-public-tenders",
       "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
       "description": "Fetch, filter and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys into unified OCDS records (no API keys). Use when you need non-US, non-EU government procurement bids or awards across the UK, Australia or Canada. Do not use for US federal bids (use sam_gov_opportunities) or EU TED notices (use eu_ted_tenders). Parameters: pick sources (default all four), optional keywords, daysBack (default 7, max 365), minValue, status (all/open/awarded) and maxItemsPerSource (default 50). Returns per item: agentSummary, source, ocid, title, status, buyerName, valueAmount, valueCurrency, publishedDate, deadlineDate, tenderUrl.",
-      "storeDescription": "Fetch, filter, and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into unified OCDS records. Zero API keys required.",
+      "storeDescription": "Fetch, filter, and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into unified OCDS records. Zero API keys required. Free browser try-it: https://pandafederation.com/tools/intl-public-tenders/",
       "url": "https://apify.com/pandadad0214/international-public-tenders",
       "pricing": [
         {
@@ -5142,7 +5180,7 @@
       "actor": "pandadad0214/hts-tariff-lookup",
       "title": "HTS Code & US Tariff Lookup: Duty Rates by Code or Product",
       "description": "Look up official USITC Harmonized Tariff Schedule (HTS) codes and US import duty rates by HTS code, product keywords or a batch list (up to 100 queries per run). Use when you need General, Special (FTA) and Column 2 duty rates, statistical breakouts, units and footnotes for US imports, with Excel/CSV export. Do not use for non-US customs tariffs. Parameters: pass query and/or queries, searchMode (auto/code/keyword), maxResultsPerQuery (default 10), maxResults (default 200), optional includeChapter99 for temporary/Section 301 provisions. Each returned HTS line is billed. Returns per item: agentSummary, htsCode, description, generalRate, specialRate, column2Rate, units, footnotes.",
-      "storeDescription": "Look up US HTS codes and import duty rates from the official USITC Harmonized Tariff Schedule by HTS code, product keywords or a batch list. General, Special (FTA) and Column 2 rates, units, footnotes. Excel.",
+      "storeDescription": "Look up US HTS codes and import duty rates from the official USITC Harmonized Tariff Schedule by HTS code, product keywords or a batch list. General, Special (FTA) and Column 2 rates, units, footnotes. Excel. Free browser try-it: https://pandafederation.com/tools/hts-tariff-lookup/",
       "url": "https://apify.com/pandadad0214/hts-tariff-lookup",
       "pricing": [
         {
@@ -5225,7 +5263,7 @@
       "actor": "pandadad0214/dataset-merge-dedupe",
       "title": "Dataset Merge, Dedupe & Clean — Apify, JSON, JSONL & CSV",
       "description": "Merge multiple Apify Datasets, public JSON/JSONL/CSV URLs or inline JSON arrays into one clean deduplicated dataset. Normalizes emails, URLs, domains and phones before comparing keys, with keepFirst, keepLast or mergeNonEmpty conflict resolution. Use when combining overlapping lead lists or scraped datasets into one clean table. Do not use for tracking only-new rows across scheduled runs (use only_new_digest_alerts). Parameters: provide datasetIds, dataUrls and/or inlineItems, optional dedupeFields (empty = full-record hash), normalize flags, conflictStrategy, renameFields, keepFields/dropFields and maxOutputRows. Returns cleaned unique rows with optional _source tags.",
-      "storeDescription": "Merge multiple Apify Datasets, JSON/JSONL/CSV URLs, or inline JSON arrays into one clean deduplicated dataset. Normalize emails, URLs, domains, and phones; dedupe on dot-paths or full-record hash; merge missing fields with keepFirst, keepLast, or mergeNonEmpty.",
+      "storeDescription": "Merge multiple Apify Datasets, JSON/JSONL/CSV URLs, or inline JSON arrays into one clean deduplicated dataset. Normalize emails, URLs, domains, and phones; dedupe on dot-paths or full-record hash; merge missing fields. Free browser try-it: https://pandafederation.com/tools/dataset-merge-dedupe/",
       "url": "https://apify.com/pandadad0214/dataset-merge-dedupe",
       "pricing": [
         {

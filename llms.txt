@@ -39,7 +39,7 @@ No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify
 
 ## Documents and public data
 
-- [PDF Table Extractor: Bank Statement PDF & Reports to Excel, CSV](https://apify.com/pandadad0214/pdf-table-extractor) [MCP tool `pdf_table_extractor`]: Use when you need every table in a PDF extracted to Excel and CSV, bank or card statements combined into one transactions sheet, or financial-report tables without narrative text, with OCR for scanned pages.
+- [PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV](https://apify.com/pandadad0214/pdf-table-extractor) [MCP tool `pdf_table_extractor`]: Convert PDFs into LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and clean Excel/CSV tables (bank statements & 10-Ks); URLs, uploads, base64, OCR, free 0-charge demo.
 - [NPI Registry Scraper: NPPES Healthcare Providers by Specialty](https://apify.com/pandadad0214/npi-provider-lists) [MCP tool `npi_provider_lists`]: Use when you need de-duplicated lists of US healthcare providers from the official NPI Registry by specialty, state, city, ZIP, name or a batch of NPI numbers.
 - [USAspending Scraper (Federal Contract Finder)](https://apify.com/pandadad0214/federal-contract-finder) [MCP tool `federal_contract_finder`]: Use when you need US federal contract awards, the incumbents in a market, or contracts ending soon (recompete leads) by NAICS, PSC, agency, state or set-aside.
 
