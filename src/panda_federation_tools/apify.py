@@ -230,9 +230,7 @@ class ApifyClient:
         if status == 429:
             retry_after = _parse_retry_after(resp.headers.get("retry-after"))
             hint = (
-                f" Retry after {round(retry_after)}s."
-                if retry_after is not None
-                else " Wait a moment and try again."
+                f" Retry after {round(retry_after)}s." if retry_after is not None else " Wait a moment and try again."
             )
             raise ApifyError(
                 f"Apify rate limit reached.{hint}",
