@@ -24,7 +24,7 @@ Give Claude, Cursor or any MCP client 48 public-data tools for research, US fede
 
 **[⬇ Download the latest Release](https://github.com/pandadad0214/panda-federation-tools/releases/latest)** · [Changelog](CHANGELOG.md)
 
-**Landing page:** [pandadad0214.github.io/panda-federation-tools](https://pandadad0214.github.io/panda-federation-tools/)
+**Product catalog:** [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html) · **Free keyless Remote MCP:** `https://mcp.pandafederation.com/mcp` ([setup](https://pandafederation.com/mcp/remote/))
 
 ## Part of [Panda Federation](https://pandafederation.com/)
 
@@ -44,9 +44,9 @@ uvx --from panda-federation-tools panda-research-tools
 2. **Pick one domain server** from the table below (research, public funding, leads or web security) and add it to your MCP client with `APIFY_TOKEN` in its env (copy-paste configs below).
 3. **Ask in plain words**, e.g. "Check these 12 references for fake or retracted papers." Start with one or two inputs, read the `summary` / `agentSummary` line, then widen.
 
-No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Landing page and chooser: [pandadad0214.github.io/panda-federation-tools](https://pandadad0214.github.io/panda-federation-tools/).
+No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Need zero setup and zero API key? Connect to our free keyless Remote MCP at `https://mcp.pandafederation.com/mcp` ([8 free public-data tools](https://pandafederation.com/mcp/remote/)). Full catalog and chooser: [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html).
 
-**9 free tools in your browser (no signup — [browse all](https://pandafederation.com/tools/)):** [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/) · [US Federal Grants & SBIR/STTR Deadline Tracker](https://pandafederation.com/tools/us-federal-grants/) · [VIN Decoder & NHTSA Safety Recall Lookup](https://pandafederation.com/tools/vin-recall-lookup/) · [H-1B LCA Visa Sponsor & Wage Explorer](https://pandafederation.com/tools/h1b-visa-sponsors/) · [Free SPF, DKIM & DMARC Checker](https://pandafederation.com/tools/email-security-checker/)
+**11 free tools in your browser (no signup — [browse all](https://pandafederation.com/tools/)):** [Citation Checker](https://pandafederation.com/tools/citation-checker/) · [Federal Register](https://pandafederation.com/tools/federal-register/) · [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/) · [US Federal Grants & SBIR/STTR Deadline Tracker](https://pandafederation.com/tools/us-federal-grants/) · [VIN Decoder & NHTSA Safety Recall Lookup](https://pandafederation.com/tools/vin-recall-lookup/) · [H-1B LCA Visa Sponsor & Wage Explorer](https://pandafederation.com/tools/h1b-visa-sponsors/) · [Free SPF, DKIM & DMARC Checker](https://pandafederation.com/tools/email-security-checker/)
 
 ## For AI agents
 
@@ -132,11 +132,11 @@ uvx panda-federation-tools
 Lists all 48 tools. Kept for older configs. Prefer a focused domain server above.
 
 ### Other ways to install
-- **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.3 panda-research-tools`
-- **From the Release download:** `uvx --from https://github.com/pandadad0214/panda-federation-tools/releases/download/v1.9.3/panda_federation_tools-1.9.3-py3-none-any.whl panda-research-tools`
+- **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.4 panda-research-tools`
+- **From the Release download:** `uvx --from https://github.com/pandadad0214/panda-federation-tools/releases/download/v1.9.4/panda_federation_tools-1.9.4-py3-none-any.whl panda-research-tools`
 - **Helper script:** download `install.sh` (macOS/Linux) or `install.ps1` (Windows) from the latest Release.
 - **pip:** `pip install panda-federation-tools` then `panda-research-tools` (or another domain script).
-- **Docker:** `docker build -t panda-federation-tools https://github.com/pandadad0214/panda-federation-tools.git#v1.9.3` then `docker run -i --rm -e APIFY_TOKEN -e PFT_DOMAIN=research panda-federation-tools`.
+- **Docker:** `docker build -t panda-federation-tools https://github.com/pandadad0214/panda-federation-tools.git#v1.9.4` then `docker run -i --rm -e APIFY_TOKEN -e PFT_DOMAIN=research panda-federation-tools`.
 
 **No install?** Hosted research subset (4 tools) at `https://pandadad0214--panda-research-mcp.apify.actor/mcp` with header `Authorization: Bearer <your Apify token>`. See [Hosted options](#hosted-options-no-install).
 
