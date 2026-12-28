@@ -175,8 +175,31 @@ def _agent_summary(spec: ToolSpec, items: list[dict[str, Any]], all_errors: bool
     return f"{spec.name}: returned {len(items)} item(s) from {spec.actor}."
 
 
-def _error(msg: str) -> types.CallToolResult:
-    return types.CallToolResult(content=[types.TextContent(type="text", text=msg)], is_error=True)
+def _error(
+    msg: str,
+    *,
+    code: str = "tool_error",
+    status_code: int | None = None,
+    retryable: bool = False,
+    retry_after_seconds: float | None = None,
+    actor: str | None = None,
+) -> types.CallToolResult:
+    payload: dict[str, Any] = {
+        "error": msg,
+        "code": code,
+        "retryable": retryable,
+    }
+    if status_code is not None:
+        payload["status"] = status_code
+    if retry_after_seconds is not None:
+        payload["retry_after_seconds"] = retry_after_seconds
+    if actor:
+        payload["actor"] = actor
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=json.dumps(payload, ensure_ascii=False))],
+        structured_content=payload,
+        is_error=True,
+    )
 
 
 def validate_arguments(spec: ToolSpec, arguments: dict[str, Any]) -> list[str]:
@@ -237,7 +260,11 @@ async def call_tool(
     arguments = dict(arguments or {})
     problems = validate_arguments(spec, arguments)
     if problems:
-        return _error("Invalid input for " + spec.name + ":\n- " + "\n- ".join(problems[:20]))
+        return _error(
+            "Invalid input for " + spec.name + ":\n- " + "\n- ".join(problems[:20]),
+            code="invalid_input",
+            actor=spec.actor,
+        )
     max_items = int(arguments.pop("run_max_items", settings.max_items))
     max_charge = float(arguments.pop("run_max_charge_usd", settings.max_charge_usd))
     timeout_secs = int(arguments.pop("run_timeout_secs", settings.timeout_secs))
@@ -245,19 +272,38 @@ async def call_tool(
         arguments.pop(key, None)
     arguments = spec.apply_result_cap(arguments, max_items)
     client = factory(settings)
+    apify_err: ApifyError | None = None
+    items: list[dict[str, Any]] = []
     try:
         async with anyio.create_task_group() as tg:
             if progress is not None:
                 tg.start_soon(_heartbeat, progress, spec, timeout_secs)
-            items = await client.run_actor(
-                spec.actor, arguments, timeout_secs=timeout_secs, max_items=max_items, max_charge_usd=max_charge
-            )
-            tg.cancel_scope.cancel()
+            try:
+                items = await client.run_actor(
+                    spec.actor, arguments, timeout_secs=timeout_secs, max_items=max_items, max_charge_usd=max_charge
+                )
+            except ApifyError as exc:
+                apify_err = exc
+            finally:
+                tg.cancel_scope.cancel()
+        if apify_err is not None:
+            raise apify_err
     except ApifyError as exc:
-        return _error(redact(str(exc), settings.token))
+        return _error(
+            redact(str(exc), settings.token),
+            code=exc.code,
+            status_code=exc.status_code,
+            retryable=exc.retryable,
+            retry_after_seconds=exc.retry_after_seconds,
+            actor=exc.actor or spec.actor,
+        )
     except Exception as exc:  # never leak internals or secrets
         log.error("unexpected error in %s: %s", spec.name, redact(type(exc).__name__, settings.token))
-        return _error(f"Unexpected error running {spec.name}. Please try again.")
+        return _error(
+            f"Unexpected error running {spec.name}. Please try again.",
+            code="unexpected_error",
+            actor=spec.actor,
+        )
     all_errors = _all_error_items(items)
     payload: dict[str, Any] = {
         "actor": spec.actor,

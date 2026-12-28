@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import random
 import re
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 import httpx2 as httpx
@@ -22,6 +24,23 @@ _TOKEN_RE = re.compile(r"apify_api_[A-Za-z0-9]+")
 
 class ApifyError(Exception):
     """An error safe to show to the user or agent (contains no secrets)."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: str = "apify_error",
+        status_code: int | None = None,
+        retryable: bool = False,
+        retry_after_seconds: float | None = None,
+        actor: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.code = code
+        self.status_code = status_code
+        self.retryable = retryable
+        self.retry_after_seconds = retry_after_seconds
+        self.actor = actor
 
 
 def redact(text: str, token: str = "") -> str:
@@ -41,10 +60,19 @@ def _error_message(resp: httpx.Response) -> str:
 def _parse_retry_after(header_value: str | None) -> float | None:
     if not header_value:
         return None
-    try:
-        secs = float(header_value.strip())
-    except ValueError:
+    raw = header_value.strip()
+    if not raw:
         return None
+    try:
+        secs = float(raw)
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(raw)
+        except (TypeError, ValueError, IndexError):
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+        secs = (dt - datetime.now(UTC)).total_seconds()
     if secs < 0:
         return None
     return min(secs, MAX_RETRY_AFTER_SECS)
@@ -81,10 +109,12 @@ class ApifyClient:
         if not self._token:
             raise ApifyError(
                 "APIFY_TOKEN is not set. Add your Apify API token (https://console.apify.com/settings/integrations) "
-                "to this MCP server's environment and restart it."
+                "to this MCP server's environment and restart it.",
+                code="missing_token",
+                actor=actor,
             )
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_-]*", actor):
-            raise ApifyError(f"Invalid Actor id: {actor!r}")
+            raise ApifyError(f"Invalid Actor id: {actor!r}", code="invalid_actor", actor=actor)
         url = f"{self._api_base}/v2/acts/{actor.replace('/', '~')}/run-sync-get-dataset-items"
         params: dict[str, str | int | float] = {
             "timeout": timeout_secs,
@@ -109,24 +139,35 @@ class ApifyClient:
                         continue
                     raise ApifyError(
                         f"Timed out after {timeout_secs}s waiting for {actor}. "
-                        "Try a smaller input or a larger run_timeout_secs (max 300)."
+                        "Try a smaller input or a larger run_timeout_secs (max 300).",
+                        code="timeout",
+                        retryable=isinstance(exc, httpx.ConnectTimeout),
+                        actor=actor,
                     ) from exc
                 except httpx.ConnectError as exc:
                     if attempt < MAX_ATTEMPTS:
                         await asyncio.sleep(self._retry_wait_secs(attempt))
                         continue
-                    raise ApifyError(f"Could not connect to Apify: {redact(type(exc).__name__, self._token)}") from exc
+                    raise ApifyError(
+                        f"Could not connect to Apify: {redact(type(exc).__name__, self._token)}",
+                        code="connect_error",
+                        retryable=True,
+                        actor=actor,
+                    ) from exc
                 except httpx.HTTPError as exc:
                     # The request may have reached Apify and started a run; do not retry (no double charge).
                     raise ApifyError(
                         f"Network error calling Apify ({redact(type(exc).__name__, self._token)}). "
-                        "Check your Apify Console before retrying: the run may have started."
+                        "Check your Apify Console before retrying: the run may have started.",
+                        code="network_error",
+                        retryable=False,
+                        actor=actor,
                     ) from exc
                 if resp.status_code in RETRY_STATUSES and attempt < MAX_ATTEMPTS:
                     await asyncio.sleep(self._retry_wait_secs(attempt, resp.headers.get("retry-after")))
                     continue
                 return self._handle(resp, actor, timeout_secs)
-        raise ApifyError("Apify request failed.")  # pragma: no cover
+        raise ApifyError("Apify request failed.", code="apify_error", actor=actor)  # pragma: no cover
 
     def _handle(self, resp: httpx.Response, actor: str, timeout_secs: int) -> list[dict[str, Any]]:
         status = resp.status_code
@@ -135,24 +176,76 @@ class ApifyClient:
             try:
                 data = resp.json()
             except ValueError as exc:
-                raise ApifyError("Apify returned a response that is not JSON.") from exc
+                raise ApifyError(
+                    "Apify returned a response that is not JSON.",
+                    code="invalid_response",
+                    status_code=status,
+                    actor=actor,
+                ) from exc
             if not isinstance(data, list):
-                raise ApifyError("Apify returned an unexpected response shape.")
+                raise ApifyError(
+                    "Apify returned an unexpected response shape.",
+                    code="invalid_response",
+                    status_code=status,
+                    actor=actor,
+                )
             return [d if isinstance(d, dict) else {"value": d} for d in data]
         if status == 400:
-            raise ApifyError(f"{actor} rejected the input: {detail or 'invalid input'}")
+            raise ApifyError(
+                f"{actor} rejected the input: {detail or 'invalid input'}",
+                code="invalid_input",
+                status_code=status,
+                actor=actor,
+            )
         if status in (401, 403):
-            raise ApifyError("Apify rejected the token (check APIFY_TOKEN and its permissions).")
+            raise ApifyError(
+                "Apify rejected the token (check APIFY_TOKEN and its permissions).",
+                code="unauthorized",
+                status_code=status,
+                actor=actor,
+            )
         if status == 402:
-            raise ApifyError("Your Apify account is out of credit or over its usage limit.")
+            raise ApifyError(
+                "Your Apify account is out of credit or over its usage limit.",
+                code="payment_required",
+                status_code=status,
+                actor=actor,
+            )
         if status == 404:
-            raise ApifyError(f"Actor {actor} was not found on Apify.")
+            raise ApifyError(
+                f"Actor {actor} was not found on Apify.",
+                code="not_found",
+                status_code=status,
+                actor=actor,
+            )
         if status == 408:
             raise ApifyError(
                 f"{actor} did not finish within {timeout_secs}s and was stopped. Narrow the input or raise "
                 "run_timeout_secs (max 300). Results found before the stop are in the run's dataset "
-                "in your Apify Console."
+                "in your Apify Console.",
+                code="run_timeout",
+                status_code=status,
+                actor=actor,
             )
         if status == 429:
-            raise ApifyError("Apify rate limit reached. Wait a moment and try again.")
-        raise ApifyError(f"Apify error {status}: {detail or 'unexpected error'}")
+            retry_after = _parse_retry_after(resp.headers.get("retry-after"))
+            hint = (
+                f" Retry after {round(retry_after)}s."
+                if retry_after is not None
+                else " Wait a moment and try again."
+            )
+            raise ApifyError(
+                f"Apify rate limit reached.{hint}",
+                code="rate_limited",
+                status_code=status,
+                retryable=True,
+                retry_after_seconds=retry_after,
+                actor=actor,
+            )
+        raise ApifyError(
+            f"Apify error {status}: {detail or 'unexpected error'}",
+            code="upstream_error",
+            status_code=status,
+            retryable=status >= 500,
+            actor=actor,
+        )

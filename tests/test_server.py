@@ -193,3 +193,24 @@ async def test_agent_summary_and_silent_error_warning():
     err_payload = json.loads(err_res.content[0].text)
     assert "error item(s)" in err_payload["agentSummary"]
     assert "warning" in err_payload
+
+
+async def test_structured_rate_limit_error_payload():
+    err = ApifyError(
+        "Apify rate limit reached. Retry after 9s.",
+        code="rate_limited",
+        status_code=429,
+        retryable=True,
+        retry_after_seconds=9.0,
+        actor="pandadad0214/topic-trends-tracker",
+    )
+    async with Client(server_with(FakeClient(error=err))) as c:
+        r = await c.call_tool("topic_trends_tracker", {})
+    assert r.is_error
+    payload = json.loads(r.content[0].text)
+    assert payload["code"] == "rate_limited"
+    assert payload["status"] == 429
+    assert payload["retryable"] is True
+    assert payload["retry_after_seconds"] == 9.0
+    assert payload["actor"] == "pandadad0214/topic-trends-tracker"
+    assert r.structured_content == payload

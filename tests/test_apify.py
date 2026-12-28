@@ -163,3 +163,19 @@ def test_retry_wait_secs_honors_retry_after_and_caps():
     assert 1.5 <= fallback <= 2.5
     zero = ApifyClient(TOKEN, retry_delay=0)._retry_wait_secs(1, retry_after="10")
     assert zero == 0.0
+
+
+async def test_429_preserves_structured_retry_after():
+    def handler(req: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, headers={"Retry-After": "12"})
+
+    client = ApifyClient("apify_api_test", transport=httpx.MockTransport(handler), retry_delay=0)
+    with pytest.raises(ApifyError) as exc_info:
+        await client.run_actor("pandadad0214/example", {}, timeout_secs=30, max_items=5, max_charge_usd=1.0)
+    err = exc_info.value
+    assert err.code == "rate_limited"
+    assert err.status_code == 429
+    assert err.retryable is True
+    assert err.retry_after_seconds == 12.0
+    assert err.actor == "pandadad0214/example"
+    assert "12s" in str(err)

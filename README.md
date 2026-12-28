@@ -44,7 +44,7 @@ uvx --from panda-federation-tools panda-research-tools
 2. **Pick one domain server** from the table below (research, public funding, leads or web security) and add it to your MCP client with `APIFY_TOKEN` in its env (copy-paste configs below).
 3. **Ask in plain words**, e.g. "Check these 12 references for fake or retracted papers." Start with one or two inputs, read the `summary` / `agentSummary` line, then widen.
 
-No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Need zero setup and zero API key? Connect to our free keyless Remote MCP at `https://mcp.pandafederation.com/mcp` ([8 free public-data tools](https://pandafederation.com/mcp/remote/)). Full catalog and chooser: [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html).
+No install? Use the hosted research subset (see [Hosted options](#hosted-options-no-install)). Need zero setup and zero API key? Connect to our free keyless Remote MCP at `https://mcp.pandafederation.com/mcp` ([9 free public-data tools](https://pandafederation.com/mcp/remote/)). Full catalog and chooser: [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html).
 
 **11 free tools in your browser (no signup — [browse all](https://pandafederation.com/tools/)):** [Citation Checker](https://pandafederation.com/tools/citation-checker/) · [Federal Register](https://pandafederation.com/tools/federal-register/) · [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/) · [CSV & JSON Dataset Merge, Dedupe & Clean](https://pandafederation.com/tools/dataset-merge-dedupe/) · [Hidden AI Prompt-Injection & Invisible Text Scanner](https://pandafederation.com/tools/hidden-ai-scanner/) · [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/) · [US Product Recalls Lookup](https://pandafederation.com/tools/us-product-recalls/) · [US Federal Grants & SBIR/STTR Deadline Tracker](https://pandafederation.com/tools/us-federal-grants/) · [VIN Decoder & NHTSA Safety Recall Lookup](https://pandafederation.com/tools/vin-recall-lookup/) · [H-1B LCA Visa Sponsor & Wage Explorer](https://pandafederation.com/tools/h1b-visa-sponsors/) · [Free SPF, DKIM & DMARC Checker](https://pandafederation.com/tools/email-security-checker/)
 
@@ -132,11 +132,11 @@ uvx panda-federation-tools
 Lists all 48 tools. Kept for older configs. Prefer a focused domain server above.
 
 ### Other ways to install
-- **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.5 panda-research-tools`
-- **From the Release download:** `uvx --from https://github.com/pandadad0214/panda-federation-tools/releases/download/v1.9.5/panda_federation_tools-1.9.5-py3-none-any.whl panda-research-tools`
+- **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.6 panda-research-tools`
+- **From the Release download:** `uvx --from https://github.com/pandadad0214/panda-federation-tools/releases/download/v1.9.6/panda_federation_tools-1.9.6-py3-none-any.whl panda-research-tools`
 - **Helper script:** download `install.sh` (macOS/Linux) or `install.ps1` (Windows) from the latest Release.
 - **pip:** `pip install panda-federation-tools` then `panda-research-tools` (or another domain script).
-- **Docker:** `docker build -t panda-federation-tools https://github.com/pandadad0214/panda-federation-tools.git#v1.9.5` then `docker run -i --rm -e APIFY_TOKEN -e PFT_DOMAIN=research panda-federation-tools`.
+- **Docker:** `docker build -t panda-federation-tools https://github.com/pandadad0214/panda-federation-tools.git#v1.9.6` then `docker run -i --rm -e APIFY_TOKEN -e PFT_DOMAIN=research panda-federation-tools`.
 
 **No install?** Hosted research subset (4 tools) at `https://pandadad0214--panda-research-mcp.apify.actor/mcp` with header `Authorization: Bearer <your Apify token>`. See [Hosted options](#hosted-options-no-install).
 
@@ -355,3 +355,37 @@ Layout: `src/panda_federation_tools/` (server, Apify client, domains, bundled `c
 Open an [issue](https://github.com/pandadad0214/panda-federation-tools/issues) here or on any tool's Apify Issues tab. We answer within a day.
 
 Built by Panda Federation with AI assistance. MIT licensed.
+
+## Rate limits, errors, and output shape
+
+- **No double-charge retries:** `ApifyClient` only retries pre-run failures where no Actor run started (HTTP `429` rate limits and connection failures, up to 2 attempts), honoring numeric and HTTP-date `Retry-After` headers capped at 30s. Network errors after a request is sent are never auto-retried.
+- **No silent caching:** Every call runs fresh against your `APIFY_TOKEN` (empty runs are not charged per result). For free, keyless, edge-cached lookups (9 tools including USGS Earthquakes), use the remote MCP server at `https://mcp.pandafederation.com/mcp` (policy & examples at `https://mcp.pandafederation.com/metadata.json`).
+- **Worked JSON output shape (success):**
+
+```json
+{
+  "actor": "pandadad0214/academic-reference-checker",
+  "count": 1,
+  "agentSummary": "reference_checker: returned 1 item(s) from pandadad0214/academic-reference-checker.",
+  "items": [
+    {
+      "status": "verified",
+      "doi": "10.1038/nature12373",
+      "title": "Nanometre-scale thermometry in a living cell"
+    }
+  ]
+}
+```
+
+- **Structured error payload (`isError: true`):**
+
+```json
+{
+  "error": "Apify rate limit reached. Retry after 12s.",
+  "code": "rate_limited",
+  "status": 429,
+  "retryable": true,
+  "retry_after_seconds": 12.0,
+  "actor": "pandadad0214/academic-reference-checker"
+}
+```
