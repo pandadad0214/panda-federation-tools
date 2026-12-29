@@ -175,6 +175,21 @@ def _agent_summary(spec: ToolSpec, items: list[dict[str, Any]], all_errors: bool
     return f"{spec.name}: returned {len(items)} item(s) from {spec.actor}."
 
 
+def _verdict_counts(items: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for item in items:
+        integrity = item.get("integrity")
+        integrity = integrity if isinstance(integrity, dict) else {}
+        v = item.get("verdict")
+        if integrity.get("isRetracted") is True or item.get("isRetracted") is True:
+            v = "retracted"
+        elif v is None and item.get("error"):
+            v = "error"
+        if isinstance(v, str) and v:
+            counts[v] = counts.get(v, 0) + 1
+    return counts
+
+
 def _error(
     msg: str,
     *,
@@ -317,6 +332,25 @@ async def call_tool(
         payload["warning"] = (
             "All returned items contain an 'error' field; inspect item error details before relying on this result."
         )
+    counts = _verdict_counts(items)
+    if counts:
+        payload["verdictCounts"] = counts
+        payload["agentSummary"] += " Verdicts: " + ", ".join(f"{k} {v}" for k, v in counts.items()) + "."
+    unsafe = sum(1 for item in items if item.get("safeToCite") is False)
+    if unsafe:
+        payload["unsafeToCiteCount"] = unsafe
+        payload["agentSummary"] += (
+            f" {unsafe} item(s) are not cleared for citation; read each item's verdict and details."
+        )
+        payload.setdefault(
+            "warning", "Some results are not cleared for citation. Read the verdict and details of each item."
+        )
+    if items and not all_errors:
+        errors = sum(1 for item in items if item.get("error"))
+        if errors:
+            payload.setdefault("warning", f"{errors} returned item(s) contain an error; the result set is incomplete.")
+    if not items:
+        payload["note"] += " An empty result does not prove that a paper, link, or product is safe or problem-free."
     text = _fit_text(payload)
     return types.CallToolResult(content=[types.TextContent(type="text", text=text)], structured_content=payload)
 

@@ -398,3 +398,7 @@ Built by Panda Federation with AI assistance. MIT licensed.
   "actor": "pandadad0214/academic-reference-checker"
 }
 ```
+
+## Reading checker results
+
+The tool response includes `verdictCounts` when returned items have a headline `verdict`. These counts cover every returned item, even if the text response is shortened. Citation tools also return `safeToCite` per item; only `true` means that the item passed with no blocking or unresolved issue. A retracted paper has `verdict: retracted` even if its title or other details also differ; `metadataVerdict` keeps the metadata comparison. An empty result or a failed check is not a clean result.
