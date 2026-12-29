@@ -13,7 +13,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
       id-token: write
@@ -27,10 +27,200 @@ jobs:
       - name: Check the tag matches server.json
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v$(python3 -c 'import json;print(json.load(open("server.json"))["version"])')" = "${GITHUB_REF_NAME}"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check uv.lock and Ruff before release
+        run: bash scripts/check-release.sh
       - name: Install mcp-publisher (pinned, checksum verified)
         run: |
           curl -fsSL -o mcp-publisher.tgz "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
           echo "${MCP_PUBLISHER_SHA256}  mcp-publisher.tgz" | sha256sum -c -
           tar xzf mcp-publisher.tgz mcp-publisher
+      - name: Wait for matching PyPI version
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+          import sys
+          import time
+          import tomllib
+          import urllib.error
+          import urllib.request
+          from urllib.parse import quote
+
+          WAIT_SECONDS = 540
+
+
+          def normalize(name):
+              return re.sub(r"[-_.]+", "-", name).lower()
+
+
+          def fail(message):
+              print(f"::error::{message}", file=sys.stderr, flush=True)
+              sys.exit(1)
+
+
+          server_file = os.environ.get("MCP_SERVER_FILE", "server.json")
+          with open(server_file, encoding="utf-8") as f:
+              server = json.load(f)
+
+          packages = server.get("packages") or []
+          targets = []
+          for package in packages:
+              if package.get("registryType") == "pypi":
+                  base = package.get("registryBaseUrl") or "https://pypi.org"
+                  if base.rstrip("/") != "https://pypi.org":
+                      fail(f"Unsupported PyPI registry URL in {server_file}: {base}")
+                  targets.append((package.get("identifier"), package.get("version")))
+
+          if not packages:
+              # Remote-only server: still wait for this repository's matching release.
+              with open("pyproject.toml", "rb") as f:
+                  project = tomllib.load(f)["project"]
+              if server.get("version") != project.get("version"):
+                  fail(
+                      f"{server_file} version {server.get('version')} does not match "
+                      f"pyproject.toml version {project.get('version')}"
+                  )
+              targets.append((project.get("name"), project.get("version")))
+
+          deadline = time.monotonic() + WAIT_SECONDS
+
+
+          def check(name, version):
+              url = f"https://pypi.org/pypi/{quote(name, safe='')}/{quote(version, safe='')}/json"
+              remaining = deadline - time.monotonic()
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "Accept": "application/json",
+                      "Cache-Control": "no-cache",
+                      "User-Agent": "panda-mcp-release-check",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=max(1, min(15, remaining))) as response:  # noqa: S310 - fixed HTTPS PyPI endpoint
+                      data = json.load(response)
+                  info = data.get("info") or {}
+                  actual_name = info.get("name") or ""
+                  actual_version = info.get("version")
+                  if normalize(actual_name) == normalize(name) and actual_version == version:
+                      return True, "available"
+                  return False, f"PyPI returned {actual_name} {actual_version}"
+              except urllib.error.HTTPError as e:
+                  e.close()
+                  if e.code in (404, 408, 425, 429) or 500 <= e.code < 600:
+                      return False, f"HTTP {e.code}"
+                  fail(f"Unexpected HTTP {e.code} while checking PyPI for {name} {version}")
+              except (
+                  urllib.error.URLError,
+                  TimeoutError,
+                  OSError,
+                  ValueError,
+                  http.client.HTTPException,
+              ) as e:
+                  return False, f"{type(e).__name__}: {e}"
+
+
+          for name, version in targets:
+              if not isinstance(name, str) or not name or not isinstance(version, str) or not version:
+                  fail(f"{server_file} is missing a PyPI package name or version")
+              delay = 10
+              attempt = 0
+              while True:
+                  attempt += 1
+                  available, detail = check(name, version)
+                  if available:
+                      print(f"PyPI has {name} {version}", flush=True)
+                      break
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 0:
+                      fail(
+                          f"Timed out after {WAIT_SECONDS // 60} minutes waiting for PyPI package "
+                          f"{name} {version} (last result: {detail}). Nothing was published to the MCP Registry. "
+                          "Check the Release workflow and PyPI, then rerun this workflow."
+                      )
+                  sleep_for = min(delay, remaining)
+                  print(
+                      f"Attempt {attempt}: PyPI {name} {version} is not ready ({detail}); retrying in {sleep_for:.0f}s",
+                      flush=True,
+                  )
+                  time.sleep(sleep_for)
+                  delay = min(delay * 2, 120)
+
+          if not targets:
+              print(f"No PyPI packages declared in {server_file}; skipping PyPI wait.", flush=True)
+          PY
       - run: ./mcp-publisher login github-oidc
-      - run: ./mcp-publisher publish
+      - name: Publish to MCP Registry (retry if PyPI version is missing)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          server_file = os.environ.get("MCP_SERVER_FILE", "server.json")
+          delays = [10, 20, 40, 80, 150]
+          missing_patterns = [
+              re.compile(r"PyPI package .*? exists,? but version .*? (?:was )?not found", re.I),
+              re.compile(r"PyPI package .*? version .*? not found", re.I),
+              re.compile(r"PyPI package .*? not found \(status: 404\)", re.I),
+              re.compile(r"PyPI could not confirm package .*?version status: 404", re.I),
+          ]
+
+
+          def is_missing_pypi(output):
+              if "version_already_exists" in output or "already exists" in output:
+                  return False
+              return any(pattern.search(output) for pattern in missing_patterns)
+
+
+          for attempt in range(1, len(delays) + 2):
+              try:
+                  result = subprocess.run(  # noqa: S603 - fixed local, checksum-verified publisher
+                      ["./mcp-publisher", "publish", server_file],
+                      stdout=subprocess.PIPE,
+                      stderr=subprocess.STDOUT,
+                      text=True,
+                      errors="replace",
+                      timeout=120,
+                      check=False,
+                  )
+              except subprocess.TimeoutExpired:
+                  print(
+                      "::error::MCP Registry publish timed out after 120 seconds. "
+                      "Check the registry before retrying, because the publish may have completed.",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              print(result.stdout, end="" if result.stdout.endswith("\n") else "\n", flush=True)
+              if result.returncode == 0:
+                  sys.exit(0)
+              if not is_missing_pypi(result.stdout):
+                  print(
+                      "::error::MCP Registry publish failed with a non-retryable error.",
+                      file=sys.stderr,
+                  )
+                  sys.exit(result.returncode if result.returncode > 0 else 1)
+              if attempt > len(delays):
+                  break
+              delay = delays[attempt - 1]
+              print(
+                  f"MCP Registry still reports the PyPI version missing (attempt {attempt}/{len(delays) + 1}); "
+                  f"retrying publish in {delay}s",
+                  flush=True,
+              )
+              time.sleep(delay)
+
+          print(
+              "::error::MCP Registry still reports the PyPI version as missing after "
+              f"{len(delays) + 1} publish attempts. Check PyPI and rerun this workflow.",
+              file=sys.stderr,
+          )
+          sys.exit(1)
+          PY

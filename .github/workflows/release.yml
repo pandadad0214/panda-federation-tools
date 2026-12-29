@@ -38,9 +38,10 @@ jobs:
           test "$(python3 -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" = "$v"
           test "$(python3 -c 'import json;print(json.load(open("server.json"))["version"])')" = "$v"
           grep -q "__version__ = \"$v\"" src/panda_federation_tools/__init__.py
-      - run: uv sync --locked
-      - run: uv run pytest
-      - run: uv run ruff check . && uv run mypy
+      - name: Check uv.lock and Ruff before release
+        run: bash scripts/check-release.sh
+      - run: uv run --locked pytest
+      - run: uv run --locked mypy
       - run: uv build
       - name: Build Claude Desktop extension (.mcpb)
         run: bash scripts/build_mcpb.sh
