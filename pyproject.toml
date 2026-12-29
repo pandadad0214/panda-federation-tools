@@ -69,7 +69,7 @@ dev = [
 packages = ["src/panda_federation_tools"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "scripts", "README.md", "LICENSE", "CHANGELOG.md", "server.json"]
+include = ["src", "tests", "scripts", "docs/catalog", "README.md", "LICENSE", "CHANGELOG.md", "server.json"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

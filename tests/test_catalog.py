@@ -54,8 +54,13 @@ def test_docs_list_every_tool():
     full = (ROOT / "llms-full.txt").read_text(encoding="utf-8")
     for tool in load_catalog():
         assert f"`{tool.name}`" in readme, f"README is missing {tool.name}"
-        assert tool.url in llms, f"llms.txt is missing {tool.url}"
         assert tool.url in full, f"llms-full.txt is missing {tool.url}"
+        if tool.visibility == "public":
+            assert tool.url in llms, f"llms.txt is missing {tool.url}"
+        else:
+            assert f"`{tool.name}`" in llms, f"llms.txt is missing {tool.name}"
+            assert tool.url not in llms, f"llms.txt links to private Actor {tool.name}"
+            assert tool.url not in readme, f"README links to private Actor {tool.name}"
 
 
 def test_versions_match():

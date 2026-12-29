@@ -505,6 +505,7 @@ Price: $0.001 per snapshot returned.
 
 URL: https://apify.com/pandadad0214/international-public-tenders
 MCP tool (this repo): `international_public_tenders`
+Visibility: Private — not public on the Apify Store.
 Use when: you need official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys normalized into OCDS records without API keys.
 Input: `sources`, `keywords`, `daysBack` (default 7), `minValue`, `status` (all/open/awarded), `maxItemsPerSource` (default 50).
 Minimal input: `{"sources": ["uk_fts"], "daysBack": 7, "maxItemsPerSource": 5}`
@@ -543,6 +544,7 @@ Price: $0.0002 per new item emitted.
 
 URL: https://apify.com/pandadad0214/bulk-file-image-downloader
 MCP tool (this repo): `bulk_file_image_downloader`
+Visibility: Private — not public on the Apify Store.
 Use when: you need to download files and images in bulk from direct URLs or an Apify Dataset, filter by MIME prefix and max size, deduplicate by SHA-256 and save unique files to the Key-Value Store with public URLs.
 Input: `urls`, `datasetId`, `urlFields`, `allowedMimePrefixes`, `maxFileSizeMb`, `maxFiles`, `concurrency`, `dedupeByHash`, `saveToKeyValueStore`, `filenamePrefix`, `timeoutSecs`.
 Minimal input: `{"urls": ["https://example.com/image.png"], "maxFiles": 5}`

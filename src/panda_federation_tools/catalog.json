@@ -128,7 +128,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 0,
+        "summary": "Finds fake, AI-hallucinated, mismatched and retracted citations, then formats the verified ones (APA, MLA, BibTeX)",
+        "price": "$0.01 / reference",
+        "llmsLabel": "Fake Citation Checker (Reference Checker)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to know whether references, DOIs or paper titles are real, correctly cited and not retracted (catches AI-hallucinated citations), then get the verified ones formatted in APA, MLA and BibTeX in the same run."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "citation_formatter",
@@ -241,7 +251,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 1,
+        "summary": "DOI, PMID, arXiv, ISBN or messy text → APA, MLA, Chicago, Harvard, IEEE, Vancouver, BibTeX, RIS (check-then-format now also in reference-checker)",
+        "price": "$0.003 / citation",
+        "llmsLabel": "Citation Generator API",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need DOIs, ISBNs, PMIDs, arXiv IDs or messy references turned into APA, MLA, Chicago, Harvard, IEEE, Vancouver, BibTeX or RIS. To check references first and format in one run, use Reference Checker."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "literature_search",
@@ -522,7 +542,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 2,
+        "summary": "Real papers from 250M+ OpenAlex works, with citations, free PDFs and BibTeX; `mode: experts` ranks the experts on the topic",
+        "price": "$0.003 / paper; $0.0025 / expert (experts mode, from Dec 6, 2026)",
+        "llmsLabel": "Google Scholar Scraper Alternative: Papers, Authors & Experts (Literature Search)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need real scholarly papers on a topic, ranked, with citation counts, free PDF links, retraction flags and BibTeX, or (mode=experts) the ranked academic experts on that topic."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "pubmed_evidence_table",
@@ -679,7 +709,17 @@
           "queries"
         ],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 3,
+        "summary": "PubMed → evidence table for systematic reviews and medical writers (study design, sample size, retractions, PRISMA counts)",
+        "price": "$0.004 / article",
+        "llmsLabel": "PubMed Evidence Table for Systematic Reviews & Medical Writers",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need PubMed studies in a screening-ready evidence table with study design, sample size, retraction status and PRISMA counts."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "grants_finder",
@@ -866,7 +906,17 @@
           "keywords"
         ],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 10,
+        "summary": "Grants.gov opportunities by applicant type (nonprofits, small business, tribes, governments) plus NIH and NSF awards in one table",
+        "price": "$0.003 / grant",
+        "llmsLabel": "Federal Grant Finder for Grant Writers & Nonprofits (Grants.gov)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need open or upcoming US federal grant opportunities, filtered by applicant type (nonprofit, small business, tribal, government), plus funded NIH and NSF awards in one table."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "researcher_expert_finder",
@@ -1012,7 +1062,17 @@
           "topic"
         ],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 4,
+        "summary": "Ranked academic experts and KOLs for a topic, with ORCID and h-index (also literature-search experts mode)",
+        "price": "$0.0025 / expert",
+        "llmsLabel": "Google Scholar Author Alternative (Researcher & Expert Finder)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need ranked academic experts and key opinion leaders for a research topic. Also available as experts mode in Literature Search."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "pdf_table_extractor",
@@ -1184,7 +1244,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 5,
+        "summary": "PDF → LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and Excel/CSV tables; bank-statement & financial-report presets; OCR & base64",
+        "price": "$0.001 / page; $0.003 / table; $0.02 / OCR page",
+        "llmsLabel": "PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV",
+        "llmsSuffix": "",
+        "llmsDescription": "Convert PDFs into LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and clean Excel/CSV tables (bank statements & 10-Ks); URLs, uploads, base64, OCR, free 0-charge demo."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "npi_provider_lists",
@@ -1321,7 +1391,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 22,
+        "summary": "De-duplicated US healthcare provider lists from the official NPI Registry by specialty, area or NPI batch",
+        "price": "$0.0015 / provider",
+        "llmsLabel": "NPI Registry Scraper: NPPES Healthcare Providers by Specialty",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need de-duplicated lists of US healthcare providers from the official NPI Registry by specialty, state, city, ZIP, name or a batch of NPI numbers."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "federal_contract_finder",
@@ -1512,7 +1592,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 11,
+        "summary": "USAspending contract awards, incumbents and recompete leads",
+        "price": "$0.002 / contract",
+        "llmsLabel": "USAspending Scraper (Federal Contract Finder)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need US federal contract awards, the incumbents in a market, or contracts ending soon (recompete leads) by NAICS, PSC, agency, state or set-aside."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "email_domain_security_checker",
@@ -1566,7 +1656,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 38,
+        "summary": "SPF, DKIM, DMARC, MTA-STS and BIMI audit with an A–F grade and fix list",
+        "price": "$0.002 / domain",
+        "llmsLabel": "Email Domain Security Checker",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to know whether domains have SPF, DKIM, DMARC, MTA-STS and BIMI set up correctly, can be spoofed, and what to fix (email deliverability audit)."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "ai_search_seo_audit",
@@ -1630,7 +1730,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 39,
+        "summary": "SEO, GEO/AEO & AI-search readiness per page: live GPTBot/ClaudeBot/PerplexityBot WAF diff, Product/JSON-LD/Microdata schema validation, llms.txt soft-404 & draft",
+        "price": "$0.004 / page",
+        "llmsLabel": "AI Search & SEO Audit",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need SEO and AI-search (GEO) readiness scores for web pages, whether AI crawlers are blocked, ranked fixes and an llms.txt draft."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "podcast_leads_finder",
@@ -1718,7 +1828,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 23,
+        "summary": "Active podcasts by topic with host, published contact email and guest flag",
+        "price": "$0.004 / podcast",
+        "llmsLabel": "Podcast Leads Finder",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need active podcasts on a topic with the host, the contact email the show publishes, publishing activity and whether it features guests."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "local_business_leads",
@@ -1805,7 +1925,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 24,
+        "summary": "Local businesses by category and city from OpenStreetMap (Google Maps alternative)",
+        "price": "$0.001 / business",
+        "llmsLabel": "Local Business Leads (Google Maps alternative)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need local businesses of a type in a city or radius with address, phone, email, website and opening hours from OpenStreetMap."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "company_hiring_signals",
@@ -1873,7 +2003,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 25,
+        "summary": "Open and new jobs, leadership roles and a hiring score from public ATS boards",
+        "price": "$0.003 / company",
+        "llmsLabel": "Company Hiring Signals",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to know whether companies are hiring, how fast and for which teams (open jobs, new jobs in 7/30 days, leadership roles, keyword hits, hiring score) from their public Greenhouse, Lever, Ashby, Workable, SmartRecruiters or Recruitee boards."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "company_website_enricher",
@@ -1953,7 +2093,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 26,
+        "summary": "Domains/URLs/CSV -> emails (Cloudflare & obfuscated decoded), personal/role + MX hint, E.164 phones, WhatsApp/booking/contact forms, 11 socials, 155+ tech stack, DNS SaaS & domain age",
+        "price": "$0.003/domain",
+        "llmsLabel": "Website Contact Extractor & Tech Stack Enricher",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need verified public emails (including Cloudflare-protected and obfuscated addresses), E.164 phones, WhatsApp/booking links, contact forms, 11 socials, 155+ technologies, DNS-verified SaaS, and domain age for a list of company domains."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "topic_trends_tracker",
@@ -2028,7 +2178,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 7,
+        "summary": "Wikipedia pageview trends with 30-day and YoY change (Google Trends alternative)",
+        "price": "$0.002 / topic",
+        "llmsLabel": "Topic Trends Tracker (Google Trends alternative)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need real numbers on public interest in topics, brands, products or people over time (Wikipedia pageviews): trend, 30-day and year-over-year change, peaks and a 0-100 interest index."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "company_team_finder",
@@ -2125,7 +2285,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 27,
+        "summary": "Leaders and decision makers from companies' own team pages (no LinkedIn scraping)",
+        "price": "$0.002 / person",
+        "llmsLabel": "Company Team & Decision-Maker Finder",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need the leaders and decision makers of companies (name, title, seniority, department, published email or email pattern, LinkedIn link) from their own public team and leadership pages, without scraping LinkedIn."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "trucking_company_leads",
@@ -2343,7 +2513,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 28,
+        "summary": "New and existing US carriers and brokers from official FMCSA data",
+        "price": "$0.002 / carrier",
+        "llmsLabel": "Trucking Company Leads (FMCSA)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need new or existing US trucking companies, freight brokers or forwarders with USDOT/MC number, phone, email, officers, fleet size, drivers and cargo from official FMCSA open data, filtered by state, registration date and fleet size."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "website_change_monitor",
@@ -2446,7 +2626,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 40,
+        "summary": "Page diffs, price changes and keyword alerts on any public page",
+        "price": "$0.0015 / page",
+        "llmsLabel": "Website Change Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to know whether public web pages changed since the last check and what changed (added/removed text, change percent, price changes, keyword alerts), e.g. competitor pricing, terms or careers pages."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "sbir_sttr_topic_radar",
@@ -2532,7 +2722,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 12,
+        "summary": "Open SBIR/STTR topics from every agency with deadlines and DoD Q&A",
+        "price": "$0.003 / topic",
+        "llmsLabel": "SBIR/STTR Topic Radar",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need open SBIR/STTR topics from every agency by keyword, with full topic text, close dates and DoD Q&A."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "sec_financials_excel",
@@ -2585,7 +2785,17 @@
           "companies"
         ],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 13,
+        "summary": "SEC EDGAR XBRL financials → comps and model-ready Excel",
+        "price": "$0.002 / company-year",
+        "llmsLabel": "SEC Financials to Excel",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need standardized annual income statement, balance sheet and cash-flow lines for US-listed companies from SEC EDGAR XBRL, as comps or model data."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "hidden_ai_instructions_scanner",
@@ -2663,7 +2873,17 @@
           "urls"
         ],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 41,
+        "summary": "Finds text hidden from people but aimed at AI agents (prompt injection)",
+        "price": "Free",
+        "llmsLabel": "Hidden AI Instructions Scanner",
+        "llmsSuffix": " (free)",
+        "llmsDescription": "Use before an agent reads a site it doesn't trust, to find text hidden from people but aimed at AI agents (prompt injection) with technique, location, excerpt and category (policy notice, manipulation, harmful)."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "clinical_trial_leads",
@@ -2811,7 +3031,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 14,
+        "summary": "ClinicalTrials.gov trials with sponsors, phases, contacts and every site",
+        "price": "$0.002 / trial",
+        "llmsLabel": "Clinical Trial Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need ClinicalTrials.gov trials by condition, drug, sponsor, phase, status or location, with sponsors, contacts and every study site."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "nonprofit_leads_irs",
@@ -2939,7 +3169,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 29,
+        "summary": "IRS charity and foundation lists by state, cause and size",
+        "price": "$0.001 / nonprofit",
+        "llmsLabel": "Nonprofit Leads (IRS)",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need nonprofit and foundation lists from the IRS Exempt Organizations file, filtered by state, NTEE cause, 501(c) type and size."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "federal_register_monitor",
@@ -3037,7 +3277,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 15,
+        "summary": "New federal rules and notices with open comment deadlines",
+        "price": "$0.001 / document",
+        "llmsLabel": "Federal Register Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need new US federal rules, proposed rules and notices by keyword or agency, with comment deadlines and days left."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "product_recall_monitor",
@@ -3131,7 +3381,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 16,
+        "summary": "FDA food, drug and device plus CPSC recalls in one feed",
+        "price": "$0.0015 / recall",
+        "llmsLabel": "Product Recall Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need FDA (food, drugs, devices) and CPSC (consumer products) recalls in one feed, with product, hazard, firm, class and status."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "vin_decoder_recalls",
@@ -3188,7 +3448,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 17,
+        "summary": "Bulk NHTSA VIN decode with recall campaigns and complaint counts",
+        "price": "$0.001 / VIN",
+        "llmsLabel": "VIN Decoder + Recalls",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to bulk-decode VINs with NHTSA vPIC (year, make, model, trim, engine, plant) plus NHTSA recall campaigns and complaint counts."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "building_permit_leads",
@@ -3313,7 +3583,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 30,
+        "summary": "New building permits from 8 US cities with trade category, job value and contractor",
+        "price": "$0.0015 / permit",
+        "llmsLabel": "Building Permit Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need newly issued building permits from US city open-data portals (NYC, LA, Chicago, SF, Seattle, Austin, New Orleans, Cambridge) with address, trade category (roofing, solar, HVAC, new construction), job value, contractor and owner."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "florida_new_business_leads",
@@ -3446,7 +3726,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 31,
+        "summary": "New Florida LLCs and corporations daily (Sunbiz) with officers and addresses",
+        "price": "$0.0015 / business",
+        "llmsLabel": "Florida New Business Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need new Florida LLCs, corporations and nonprofits from the official Sunbiz daily files, with addresses, officers/managers, registered agent and an industry guess, filtered by city, ZIP or industry."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "bulk_domain_whois_expiry",
@@ -3574,7 +3864,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 42,
+        "summary": "Domain availability for names x TLDs (official RDAP), plus bulk WHOIS: registrar, expiry and days left, DNS host",
+        "price": "$0.001 / definite answer + tiny Actor-start fee",
+        "llmsLabel": "Domain Availability Checker & WHOIS Expiry (RDAP): Names x TLDs",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to know which names are available across many TLDs (names x TLDs, brandable variations), or registrar, expiry dates and days left for many domains, from official registry RDAP (WHOIS and DNS fallback). Only definite answers billed, plus only the tiny Apify Actor-start fee."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "wayback_snapshot_finder",
@@ -3678,7 +3978,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 6,
+        "summary": "Internet Archive snapshots: timestamps, archive URLs, first/last seen (dead links, dated evidence)",
+        "price": "$0.001 / snapshot",
+        "llmsLabel": "Wayback Snapshot Finder",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need Internet Archive CDX snapshot timestamps, archive URLs and first/last-seen dates for URLs or domains."
+      },
+      "domain": "research",
+      "visibility": "public"
     },
     {
       "name": "texas_new_business_leads",
@@ -3787,7 +4097,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 32,
+        "summary": "New Texas franchise taxpayers (Comptroller open data) with SOS number and charter date",
+        "price": "$0.0015 / business",
+        "llmsLabel": "Texas New Business Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need newly registered Texas businesses from the Comptroller Active Franchise Taxpayers file, with address, SOS number, charter date and org type."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "h1b_lca_sponsor_leads",
@@ -3925,7 +4245,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 34,
+        "summary": "DOL H-1B LCA disclosure: employers, titles, worksites and wages",
+        "price": "$0.002 / case",
+        "llmsLabel": "H-1B LCA Visa Sponsor Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need DOL H-1B LCA disclosure rows: employer, job title, worksite, wage and case status, with an employer roll-up sheet."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "new_york_new_business_leads",
@@ -4030,7 +4360,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 33,
+        "summary": "New NY LLCs and corporations from official DOS open data",
+        "price": "$0.0015 / business",
+        "llmsLabel": "New York New Business Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need newly filed New York LLCs, corporations and other entities from the official Department of State open data, with county, process address, and CEO and registered agent when filed."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "eu_ted_tenders",
@@ -4095,7 +4435,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 19,
+        "summary": "Official EU TED public procurement notices by keyword, CPV and country",
+        "price": "$0.002 / notice",
+        "llmsLabel": "EU TED Tenders",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need official EU TED public procurement notices by keyword, CPV code, buyer country and date, with value, deadline and TED links."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "broken_link_checker",
@@ -4217,7 +4567,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 43,
+        "summary": "Verify a migration redirect map (verdict per old URL), bulk URL status and redirect chains, sitemap check, or crawl a site for 404s",
+        "price": "$0.001 / URL",
+        "llmsLabel": "Broken Link Checker & Redirect Map Validator",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need to verify a site migration redirect map (old URL -> expected URL, verdict per row: correct / works with issues / broken, with reasons), bulk-check URL status and redirect chains, check every URL in a sitemap, or crawl a site for 404s. Optional monitor name returns only changed URLs."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "colorado_new_business_leads",
@@ -4332,7 +4692,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 35,
+        "summary": "New Colorado LLCs and corporations from official SOS open data, with a likely-owner flag",
+        "price": "$0.0015 / business",
+        "llmsLabel": "Colorado New Business Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need newly formed Colorado LLCs, corporations and nonprofits from the official Secretary of State open data, with address, registered agent and a likely-owner (self-agent) flag, filtered by city, ZIP, type or name."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "france_company_leads",
@@ -4540,7 +4910,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 36,
+        "summary": "French companies from the official SIRENE + RNE directory: SIREN, VAT, activity, size, revenue, directors",
+        "price": "$0.002 / company",
+        "llmsLabel": "France Company Leads",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need French companies from the official SIRENE + RNE directory: SIREN, VAT, NAF activity, size, address, published revenue, directors and labels, filtered by NAF, department, size or revenue (prospecting opt-outs excluded)."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "rss_feed_monitor",
@@ -4624,7 +5004,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 44,
+        "summary": "Only-new items from RSS, Atom and JSON feeds (or websites), keyword and age filters",
+        "price": "$0.0005 / item",
+        "llmsLabel": "RSS & Atom Feed Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need only the new items from many RSS, Atom or JSON feeds (or plain website URLs, feed autodiscovered) since the last run, with keyword and age filters."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "sam_gov_opportunities",
@@ -4789,7 +5179,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 18,
+        "summary": "Open SAM.gov bids, sources sought and award notices with deadlines and contacts (no API key)",
+        "price": "$0.0015 / notice",
+        "llmsLabel": "SAM.gov Contract Opportunities",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need open US federal bids (solicitations, sources sought, award notices) from the official SAM.gov public extract, no API key, by NAICS, PSC, set-aside, agency, state and deadline, with contracting contacts."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "hacker_news_mention_monitor",
@@ -4918,7 +5318,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 45,
+        "summary": "Only-new, verified Hacker News stories and comments that mention your brand, competitors or domain, with front-page flag and webhook digest",
+        "price": "$0.0015 / mention",
+        "llmsLabel": "Hacker News Mention Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need only the new Hacker News stories and comments that really mention a brand, product, competitor or website domain since the last run, with points, front-page flag and an optional Slack/Discord/JSON webhook digest."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "google_news_monitor",
@@ -5081,7 +5491,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 46,
+        "summary": "Only-new Google News articles about your brand, competitors or topics: syndicated copies folded, real publisher URLs, mention checked in headline or article, webhook digest",
+        "price": "$0.002 / article",
+        "llmsLabel": "Google News Monitor",
+        "llmsSuffix": "",
+        "llmsDescription": "Use when you need only the new Google News articles about a brand, competitor, company or topic since the last run, with syndicated copies folded into one row, real publisher URLs, the mention checked in the headline or article, and an optional Slack/Discord/JSON webhook digest."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "international_public_tenders",
@@ -5173,7 +5593,18 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 20,
+        "summary": "UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys tenders in unified OCDS records",
+        "price": "$0.001 / tender",
+        "llmsLabel": "International Public Tenders (UK, AU, CA)",
+        "llmsSuffix": "",
+        "llmsDescription": "Official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys in unified OCDS records."
+      },
+      "domain": "public-funding",
+      "visibility": "private",
+      "visibilityLocked": true
     },
     {
       "name": "hts_tariff_lookup",
@@ -5256,7 +5687,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 21,
+        "summary": "Official USITC HTS codes and US import duty rates (General, Special FTA, Column 2) by code or keyword",
+        "price": "$0.0015 / result",
+        "llmsLabel": "HTS Code & US Tariff Lookup",
+        "llmsSuffix": "",
+        "llmsDescription": "Official USITC Harmonized Tariff Schedule codes and US import duty rates (General, Special FTA, Column 2) by code or keyword."
+      },
+      "domain": "public-funding",
+      "visibility": "public"
     },
     {
       "name": "dataset_merge_dedupe",
@@ -5387,7 +5828,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 37,
+        "summary": "Merge and deduplicate Apify Datasets, JSON/JSONL/CSV URLs or inline arrays with email/URL/domain/phone normalization",
+        "price": "$0.0001 / row",
+        "llmsLabel": "Dataset Merge, Dedupe & Clean",
+        "llmsSuffix": "",
+        "llmsDescription": "Merge and deduplicate Apify Datasets, JSON, JSONL or CSV URLs or inline arrays with email, URL, domain and phone normalization."
+      },
+      "domain": "leads",
+      "visibility": "public"
     },
     {
       "name": "only_new_digest_alerts",
@@ -5497,7 +5948,17 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 47,
+        "summary": "Delta tracker for scheduled datasets: emit only new rows, generate DIGEST.md and alert Slack/Discord/JSON webhooks",
+        "price": "$0.0002 / item",
+        "llmsLabel": "Only-New Digest & Webhook Alerts",
+        "llmsSuffix": "",
+        "llmsDescription": "Delta tracker for scheduled datasets that emits only new rows, writes DIGEST.md and alerts Slack, Discord or JSON webhooks."
+      },
+      "domain": "web-security",
+      "visibility": "public"
     },
     {
       "name": "bulk_file_image_downloader",
@@ -5601,7 +6062,18 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 8,
+        "summary": "Bulk download files and images from URLs or datasets with MIME filter, SHA-256 dedupe and KV Store URLs",
+        "price": "$0.0005 / file",
+        "llmsLabel": "Bulk File & Image Downloader",
+        "llmsSuffix": "",
+        "llmsDescription": "Bulk download files and images from URLs or datasets with MIME filter, SHA-256 dedupe and Key-Value Store public URLs."
+      },
+      "domain": "research",
+      "visibility": "private",
+      "visibilityLocked": true
     },
     {
       "name": "manual_remake",
@@ -5672,7 +6144,29 @@
         },
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "listing": {
+        "order": 9,
+        "summary": "Rewrite a confusing PDF or photo manual into a clear printable English PDF (free sample mode; paid Text-only or Standard)",
+        "price": "$9 / text-only; $39 / standard",
+        "llmsLabel": "Manual Remake",
+        "llmsSuffix": "",
+        "llmsDescription": "Rewrite confusing PDF or photo manuals into clear printable English PDFs (free sample mode, Text-only $9, Standard $39)."
+      },
+      "domain": "research",
+      "visibility": "public"
+    }
+  ],
+  "additionalPublicActors": [
+    {
+      "slug": "panda-research-mcp",
+      "title": "Academic Research MCP Server",
+      "visibility": "public"
+    },
+    {
+      "slug": "quiet-file-team-setup",
+      "title": "Quiet File Team Setup Kit Generator",
+      "visibility": "public"
     }
   ]
 }

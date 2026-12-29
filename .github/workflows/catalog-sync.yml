@@ -1,0 +1,97 @@
+name: Catalog sync
+
+# Regenerates catalog surfaces from src/panda_federation_tools/catalog.json.
+# Run manually or send a repository_dispatch event named catalog-changed
+# after publishing an Actor or changing its visibility.
+# Uses only anonymous Apify requests. It never publishes or changes an Actor.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/panda_federation_tools/catalog.json
+      - scripts/catalog_sync.py
+      - .github/workflows/catalog-sync.yml
+  schedule:
+    - cron: "23 11 * * *" # daily, 4:23 AM Arizona time
+    - cron: "23 15 * * 1" # Monday, 8:23 AM Arizona time
+  workflow_dispatch:
+  repository_dispatch:
+    types: [catalog-changed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Refresh visibility and regenerate catalog surfaces
+        run: |
+          set -euo pipefail
+          python3 scripts/catalog_sync.py --refresh-visibility
+          python3 scripts/catalog_sync.py --check
+      - name: Commit generated changes
+        run: |
+          set -euo pipefail
+          git add -- src/panda_federation_tools/catalog.json README.md llms.txt llms-full.txt docs/catalog
+          if git diff --cached --quiet; then
+            echo "No catalog changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync generated catalog surfaces [automated]"
+          git push origin HEAD:main
+
+  report:
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PandaFederation/pandafederation.github.io
+          path: .site-check
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Compare tool names and prepare Mini-Money weekly sync
+        run: |
+          set +e
+          python3 scripts/catalog_sync.py --report-only --report-dir "$RUNNER_TEMP/catalog-report" \
+            --live-diff --days 7 --site .site-check --fail-on-drift
+          status=$?
+          if [ -f "$RUNNER_TEMP/catalog-report/catalog-report.md" ]; then
+            cat "$RUNNER_TEMP/catalog-report/catalog-report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
+      - name: Upload report for Monday check and Mini-Money
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog-sync-report
+          path: ${{ runner.temp }}/catalog-report/
+          if-no-files-found: error
+          retention-days: 14

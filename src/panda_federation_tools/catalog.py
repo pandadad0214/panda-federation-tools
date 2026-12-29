@@ -95,6 +95,7 @@ class ToolSpec:
     url: str
     pricing: tuple[dict[str, Any], ...]
     actor_schema: dict[str, Any]
+    visibility: str = "public"
 
     @property
     def price_text(self) -> str:
@@ -143,8 +144,13 @@ class ToolSpec:
                 "Behavior: saves downloaded files to your Apify Key-Value Store when saveToKeyValueStore is enabled; "
             ),
         }.get(self.name, "Behavior: read-only; ")
+        availability = (
+            "Availability: this Apify Actor is private and not public on the Apify Store.\n\n"
+            if self.visibility != "public"
+            else ""
+        )
         return (
-            f"{self.description}\n\n{behavior}runs the Apify Actor {self.actor} ({self.url}) "
+            f"{availability}{self.description}\n\n{behavior}runs the Apify Actor {self.actor} ({self.url}) "
             f"on your own Apify account. Price: {self.price_text}. Runs that find nothing are not charged per result, "
             "and spending is capped per call by run_max_charge_usd (default $0.50). "
             f"{items} Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so "
@@ -166,6 +172,7 @@ def load_catalog() -> tuple[ToolSpec, ...]:
             url=t["url"],
             pricing=tuple(t.get("pricing") or ()),
             actor_schema=t["inputSchema"],
+            visibility=t.get("visibility", "public"),
         )
         for t in data["tools"]
     )

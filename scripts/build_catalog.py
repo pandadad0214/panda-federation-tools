@@ -2,14 +2,17 @@
 """Regenerate src/panda_federation_tools/catalog.json from the public Apify Store.
 
 Reads each Actor's public metadata and the input schema of its default build from
-the Apify API. No token is needed (all Actors are public). Run it after you publish
+the Apify API. catalog.json is the single source of the tool list, order and listing copy.
+No token is needed; visibility is always checked anonymously. Run it after you publish
 or change an Actor, then commit the updated catalog.json:
 
     python scripts/build_catalog.py
+    python scripts/build_catalog.py --add-tool new-actor --domain research
 """
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
@@ -19,59 +22,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import catalog_sync
+
 OWNER = "pandadad0214"
-# Order here is the order tools are listed by the MCP server.
-SLUGS = [
-    "reference-checker",
-    "citation-formatter",
-    "literature-search",
-    "pubmed-evidence-table",
-    "grants-finder",
-    "researcher-expert-finder",
-    "pdf-table-extractor",
-    "npi-provider-lists",
-    "federal-contract-finder",
-    "email-domain-security-checker",
-    "ai-search-seo-audit",
-    "podcast-leads-finder",
-    "local-business-leads",
-    "company-hiring-signals",
-    "company-website-enricher",
-    "topic-trends-tracker",
-    "company-team-finder",
-    "trucking-company-leads",
-    "website-change-monitor",
-    # Built and tested; skipped automatically until each one is public on the Store.
-    "sbir-sttr-topic-radar",
-    "sec-financials-excel",
-    "hidden-ai-instructions-scanner",
-    "clinical-trial-leads",
-    "nonprofit-leads-irs",
-    "federal-register-monitor",
-    "product-recall-monitor",
-    "vin-decoder-recalls",
-    "building-permit-leads",
-    "florida-new-business-leads",
-    "bulk-domain-whois-expiry",
-    "wayback-snapshot-finder",
-    "texas-new-business-leads",
-    "h1b-lca-sponsor-leads",
-    "new-york-new-business-leads",
-    "eu-ted-tenders",
-    "broken-link-checker",
-    "colorado-new-business-leads",
-    "france-company-leads",
-    "rss-feed-monitor",
-    "sam-gov-opportunities",
-    "hacker-news-mention-monitor",
-    "google-news-monitor",
-    "international-public-tenders",
-    "hts-tariff-lookup",
-    "dataset-merge-dedupe",
-    "only-new-digest-alerts",
-    "bulk-file-image-downloader",
-    "manual-remake",
-]
 # Inputs an agent should not pass through a chat transcript, or that only work in the Console.
 SKIP_EDITORS = {"fileupload"}
 KEEP_KEYS = ("type", "enum", "default", "minimum", "maximum")
@@ -142,49 +95,107 @@ def price_lines(act: dict) -> list[dict]:
     return out
 
 
-def build() -> list[dict]:
+def source_data() -> dict:
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    catalog_sync.validate(data)
+    return data
+
+
+def build(add_tool: str | None = None, domain: str | None = None) -> list[dict]:
+    import copy
+
+    previous_data = source_data()
+    previous = {catalog_sync.slug_of(t): t for t in previous_data["tools"]}
+    slugs = list(previous)
+    if add_tool:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", add_tool):
+            raise SystemExit(f"invalid Actor slug: {add_tool!r}")
+        if add_tool in previous:
+            raise SystemExit(f"{add_tool} is already in the catalog")
+        if add_tool in catalog_sync.HELD_PRIVATE:
+            raise SystemExit(f"{add_tool} is held private")
+        if domain not in catalog_sync.DOMAINS:
+            raise SystemExit("--add-tool requires --domain with a known domain")
+        slugs.append(add_tool)
+
     overrides = {k: v for k, v in json.loads(DESCRIPTIONS.read_text(encoding="utf-8")).items() if not k.startswith("_")}
     tools = []
-    for slug in SLUGS:
-        try:
-            act = get(f"{API}{OWNER}~{slug}")
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
-            print(f"skip {slug}: not public yet", file=sys.stderr)
+    for slug in slugs:
+        old = previous.get(slug)
+        # Always verify visibility anonymously: an APIFY_TOKEN can read private Actors.
+        held = slug in catalog_sync.HELD_PRIVATE or bool(old and old.get("visibility") != "public")
+        if held or not catalog_sync.live_public(slug):
+            if old is not None:
+                kept = copy.deepcopy(old)
+                kept["visibility"] = "private"
+                tools.append(kept)
+                print(f"keep {slug}: private; preserved existing metadata without publishing it", file=sys.stderr)
+            else:
+                print(f"skip {slug}: not public yet", file=sys.stderr)
             continue
-        build = get(f"{API}{OWNER}~{slug}/builds/default")
-        schema = (build.get("actorDefinition") or {}).get("input") or json.loads(build.get("inputSchema") or "{}")
+        act = get(f"{API}{OWNER}~{slug}")
+        if act.get("isPublic") is not True:
+            raise SystemExit(f"{slug}: visibility changed during refresh; catalog was not written")
+        build_info = get(f"{API}{OWNER}~{slug}/builds/default")
+        schema = (build_info.get("actorDefinition") or {}).get("input") or json.loads(
+            build_info.get("inputSchema") or "{}"
+        )
         props = {}
         for key, p in (schema.get("properties") or {}).items():
             if p.get("isSecret") or p.get("editor") in SKIP_EDITORS:
                 continue
             props[key] = convert_prop(p)
         required = [r for r in schema.get("required") or [] if r in props]
-        tools.append(
-            {
-                "name": tool_name(slug),
-                "actor": f"{OWNER}/{slug}",
-                "title": act.get("title") or slug,
-                "description": overrides.get(tool_name(slug)) or text(act.get("description")),
-                "storeDescription": text(act.get("description")),
-                "url": f"https://apify.com/{OWNER}/{slug}",
-                "pricing": price_lines(act),
-                "inputSchema": {
-                    "type": "object",
-                    "properties": props,
-                    "required": required,
-                    "additionalProperties": False,
-                },
-            }
-        )
+        tool = {
+            "name": tool_name(slug),
+            "actor": f"{OWNER}/{slug}",
+            "title": act.get("title") or slug,
+            "description": overrides.get(tool_name(slug)) or text(act.get("description")),
+            "storeDescription": text(act.get("description")),
+            "url": f"https://apify.com/{OWNER}/{slug}",
+            "pricing": price_lines(act),
+            "inputSchema": {
+                "type": "object",
+                "properties": props,
+                "required": required,
+                "additionalProperties": False,
+            },
+        }
+        if old is not None:
+            # Preserve editorial listing metadata and any additional source fields.
+            for key, value in old.items():
+                if key not in tool:
+                    tool[key] = copy.deepcopy(value)
+            if old.get("pricing") != tool["pricing"]:
+                listing = tool.setdefault("listing", {})
+                listing.pop("price", None)
+        else:
+            tool["domain"] = domain
+            tool["visibility"] = "public"
+        tools.append(tool)
         if tool_name(slug) not in overrides:
             print(f"warn {slug}: no TDQS description in {DESCRIPTIONS.name}; using the Store blurb", file=sys.stderr)
         print(f"ok {slug}: {len(props)} inputs", file=sys.stderr)
     return tools
 
 
-if __name__ == "__main__":
-    data = {"owner": OWNER, "tools": build()}
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--add-tool", help="slug of a newly published public Actor to add")
+    parser.add_argument("--domain", choices=sorted(catalog_sync.DOMAINS), help="domain for --add-tool")
+    args = parser.parse_args()
+    if args.domain and not args.add_tool:
+        parser.error("--domain requires --add-tool")
+    data = source_data()
+    data["tools"] = build(args.add_tool, args.domain)
+    catalog_sync.validate(data)
+    # Render all generated surfaces before writing, so a generation error leaves the source unchanged.
+    catalog_sync.generated(data, OUT.parents[2])
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT}", file=sys.stderr)
+    for name in catalog_sync.write_all(data, OUT.parents[2]):
+        print(f"updated {name}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

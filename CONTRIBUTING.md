@@ -27,11 +27,17 @@ CI runs the same checks on Python 3.11, 3.12 and 3.13, plus `pip-audit` and Code
 
 ## Adding or updating a tool
 Tools are generated from the public Apify Store, so the MCP schema always matches the Actor.
+`src/panda_federation_tools/catalog.json` is the single source for the tool list and generated listings.
 
-1. Add the Actor slug to `SLUGS` in `scripts/build_catalog.py` (the Actor must be public).
-2. Run `python scripts/build_catalog.py` to refresh `src/panda_federation_tools/catalog.json`.
-3. Add the tool to the table in `README.md` and to `llms.txt` and `llms-full.txt`. `tests/test_catalog.py` fails if any of them is missing.
-4. Run the checks above and open a pull request.
+1. Run `python scripts/build_catalog.py --add-tool <slug> --domain <domain>` to add a public Actor,
+   or `python scripts/build_catalog.py` to refresh `src/panda_federation_tools/catalog.json`.
+2. Add a new tool to `src/panda_federation_tools/domains.py` and its description to `scripts/tool_descriptions.json`.
+3. To change listing copy or visibility, edit `catalog.json` and run `python scripts/catalog_sync.py`.
+   This updates `README.md`, `llms.txt`, `llms-full.txt` and `docs/catalog/`.
+4. Run `python scripts/catalog_sync.py --check` and the checks above, then open a pull request.
+
+See [docs/catalog-sync.md](docs/catalog-sync.md) for the website, Monday checks and Mini-Money reports.
+Existing detailed listings in `llms-full.txt` may still need manual detail updates.
 
 ## Dependencies
 Pin new dependencies exactly in `pyproject.toml`, run `uv lock`, and commit `uv.lock`. Dependabot proposes updates weekly.

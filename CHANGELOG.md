@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Generate catalog listings, the public MCP catalog, site cards and visibility status from one catalog file, with drift checks and weekly reports.
+- MCP Registry publishing now waits for PyPI and retries when the registry has not yet seen a new version.
+
+### Changed
+- Mark `international_public_tenders` and `bulk_file_image_downloader` as private (not public on the Apify Store).
+- Release, CI and MCP Registry workflows now enforce lockfile and Ruff checks.
+
 ## [1.9.3] - 2026-12-25
 
 ### Fixed

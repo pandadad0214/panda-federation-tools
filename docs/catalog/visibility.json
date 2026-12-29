@@ -1,0 +1,404 @@
+{
+  "source": "src/panda_federation_tools/catalog.json",
+  "counts": {
+    "total": 48,
+    "public": 46,
+    "private": 2
+  },
+  "tools": [
+    {
+      "name": "reference_checker",
+      "slug": "reference-checker",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/reference-checker"
+    },
+    {
+      "name": "citation_formatter",
+      "slug": "citation-formatter",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/citation-formatter"
+    },
+    {
+      "name": "literature_search",
+      "slug": "literature-search",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/literature-search"
+    },
+    {
+      "name": "pubmed_evidence_table",
+      "slug": "pubmed-evidence-table",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/pubmed-evidence-table"
+    },
+    {
+      "name": "grants_finder",
+      "slug": "grants-finder",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/grants-finder"
+    },
+    {
+      "name": "researcher_expert_finder",
+      "slug": "researcher-expert-finder",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/researcher-expert-finder"
+    },
+    {
+      "name": "pdf_table_extractor",
+      "slug": "pdf-table-extractor",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/pdf-table-extractor"
+    },
+    {
+      "name": "npi_provider_lists",
+      "slug": "npi-provider-lists",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/npi-provider-lists"
+    },
+    {
+      "name": "federal_contract_finder",
+      "slug": "federal-contract-finder",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/federal-contract-finder"
+    },
+    {
+      "name": "email_domain_security_checker",
+      "slug": "email-domain-security-checker",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/email-domain-security-checker"
+    },
+    {
+      "name": "ai_search_seo_audit",
+      "slug": "ai-search-seo-audit",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/ai-search-seo-audit"
+    },
+    {
+      "name": "podcast_leads_finder",
+      "slug": "podcast-leads-finder",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/podcast-leads-finder"
+    },
+    {
+      "name": "local_business_leads",
+      "slug": "local-business-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/local-business-leads"
+    },
+    {
+      "name": "company_hiring_signals",
+      "slug": "company-hiring-signals",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/company-hiring-signals"
+    },
+    {
+      "name": "company_website_enricher",
+      "slug": "company-website-enricher",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/company-website-enricher"
+    },
+    {
+      "name": "topic_trends_tracker",
+      "slug": "topic-trends-tracker",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/topic-trends-tracker"
+    },
+    {
+      "name": "company_team_finder",
+      "slug": "company-team-finder",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/company-team-finder"
+    },
+    {
+      "name": "trucking_company_leads",
+      "slug": "trucking-company-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/trucking-company-leads"
+    },
+    {
+      "name": "website_change_monitor",
+      "slug": "website-change-monitor",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/website-change-monitor"
+    },
+    {
+      "name": "sbir_sttr_topic_radar",
+      "slug": "sbir-sttr-topic-radar",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/sbir-sttr-topic-radar"
+    },
+    {
+      "name": "sec_financials_excel",
+      "slug": "sec-financials-excel",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/sec-financials-excel"
+    },
+    {
+      "name": "hidden_ai_instructions_scanner",
+      "slug": "hidden-ai-instructions-scanner",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/hidden-ai-instructions-scanner"
+    },
+    {
+      "name": "clinical_trial_leads",
+      "slug": "clinical-trial-leads",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/clinical-trial-leads"
+    },
+    {
+      "name": "nonprofit_leads_irs",
+      "slug": "nonprofit-leads-irs",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/nonprofit-leads-irs"
+    },
+    {
+      "name": "federal_register_monitor",
+      "slug": "federal-register-monitor",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/federal-register-monitor"
+    },
+    {
+      "name": "product_recall_monitor",
+      "slug": "product-recall-monitor",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/product-recall-monitor"
+    },
+    {
+      "name": "vin_decoder_recalls",
+      "slug": "vin-decoder-recalls",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/vin-decoder-recalls"
+    },
+    {
+      "name": "building_permit_leads",
+      "slug": "building-permit-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/building-permit-leads"
+    },
+    {
+      "name": "florida_new_business_leads",
+      "slug": "florida-new-business-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/florida-new-business-leads"
+    },
+    {
+      "name": "bulk_domain_whois_expiry",
+      "slug": "bulk-domain-whois-expiry",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/bulk-domain-whois-expiry"
+    },
+    {
+      "name": "wayback_snapshot_finder",
+      "slug": "wayback-snapshot-finder",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/wayback-snapshot-finder"
+    },
+    {
+      "name": "texas_new_business_leads",
+      "slug": "texas-new-business-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/texas-new-business-leads"
+    },
+    {
+      "name": "h1b_lca_sponsor_leads",
+      "slug": "h1b-lca-sponsor-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/h1b-lca-sponsor-leads"
+    },
+    {
+      "name": "new_york_new_business_leads",
+      "slug": "new-york-new-business-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/new-york-new-business-leads"
+    },
+    {
+      "name": "eu_ted_tenders",
+      "slug": "eu-ted-tenders",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/eu-ted-tenders"
+    },
+    {
+      "name": "broken_link_checker",
+      "slug": "broken-link-checker",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/broken-link-checker"
+    },
+    {
+      "name": "colorado_new_business_leads",
+      "slug": "colorado-new-business-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/colorado-new-business-leads"
+    },
+    {
+      "name": "france_company_leads",
+      "slug": "france-company-leads",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/france-company-leads"
+    },
+    {
+      "name": "rss_feed_monitor",
+      "slug": "rss-feed-monitor",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/rss-feed-monitor"
+    },
+    {
+      "name": "sam_gov_opportunities",
+      "slug": "sam-gov-opportunities",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/sam-gov-opportunities"
+    },
+    {
+      "name": "hacker_news_mention_monitor",
+      "slug": "hacker-news-mention-monitor",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/hacker-news-mention-monitor"
+    },
+    {
+      "name": "google_news_monitor",
+      "slug": "google-news-monitor",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/google-news-monitor"
+    },
+    {
+      "name": "international_public_tenders",
+      "slug": "international-public-tenders",
+      "domain": "public-funding",
+      "visibility": "private",
+      "public": false
+    },
+    {
+      "name": "hts_tariff_lookup",
+      "slug": "hts-tariff-lookup",
+      "domain": "public-funding",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/hts-tariff-lookup"
+    },
+    {
+      "name": "dataset_merge_dedupe",
+      "slug": "dataset-merge-dedupe",
+      "domain": "leads",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/dataset-merge-dedupe"
+    },
+    {
+      "name": "only_new_digest_alerts",
+      "slug": "only-new-digest-alerts",
+      "domain": "web-security",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/only-new-digest-alerts"
+    },
+    {
+      "name": "bulk_file_image_downloader",
+      "slug": "bulk-file-image-downloader",
+      "domain": "research",
+      "visibility": "private",
+      "public": false
+    },
+    {
+      "name": "manual_remake",
+      "slug": "manual-remake",
+      "domain": "research",
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/manual-remake"
+    }
+  ],
+  "additionalActors": [
+    {
+      "slug": "panda-research-mcp",
+      "title": "Academic Research MCP Server",
+      "visibility": "public"
+    },
+    {
+      "slug": "quiet-file-team-setup",
+      "title": "Quiet File Team Setup Kit Generator",
+      "visibility": "public"
+    }
+  ]
+}
