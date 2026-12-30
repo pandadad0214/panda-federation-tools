@@ -257,7 +257,7 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 - **Outbound to decision makers:** `company_hiring_signals` → `company_team_finder` (names, titles, email pattern).
 - **Local prospecting:** `local_business_leads` → `ai_search_seo_audit` on their websites.
 - **Trucking and logistics sales:** `trucking_company_leads` → `company_website_enricher`.
-- **New-business outreach:** `florida_new_business_leads`, `texas_new_business_leads` `new_york_new_business_leads` or `colorado_new_business_leads` (self-agent owners) → `company_website_enricher`.
+- **New-business outreach:** `florida_new_business_leads`, `texas_new_business_leads`, `new_york_new_business_leads` or `colorado_new_business_leads` (self-agent owners) → `company_website_enricher`.
 - **Visa sponsors:** `h1b_lca_sponsor_leads` → `company_team_finder` for the hiring contacts.
 - **EU tenders:** `eu_ted_tenders` (CPV + country) for European buyers; `sam_gov_opportunities` is the US counterpart.
 - **French B2B lists:** `france_company_leads` (NAF + department + size) → `company_website_enricher`.
@@ -270,6 +270,12 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 - **Name a product:** `bulk_domain_whois_expiry` with `names` x `tlds` (only available) → pick the free endings.
 - **Dead links and dated evidence:** `wayback_snapshot_finder` → `reference_checker`.
 - **Market research:** `topic_trends_tracker` → `literature_search` or `podcast_leads_finder` on rising topics.
+
+### Start-of-year planning workflows
+- **2027 nonprofit funding calendar:** `nonprofit_leads_irs` → `grants_finder` → `sbir_sttr_topic_radar`. Ask: "List three nonprofits in Vermont, then find open grants related to youth education."
+- **Import and product review:** `hts_tariff_lookup` → `product_recall_monitor` → `pdf_table_extractor` for supporting documents. Tariff results are reference data, not binding customs classifications.
+- **Annual company review:** `sec_financials_excel` → `federal_register_monitor` → `topic_trends_tracker`. Ask: "Get Apple's latest annual financials and list recent federal rules mentioning artificial intelligence."
+- **Year-end bibliography cleanup:** `wayback_snapshot_finder` → `reference_checker` → `citation_formatter`. Check retracted or changed sources before reformatting the bibliography.
 
 ## Pricing
 

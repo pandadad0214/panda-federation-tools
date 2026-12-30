@@ -6,6 +6,12 @@ How to call: prefer a focused domain MCP server (stdio; e.g. `uvx --from panda-f
 
 Cost control (re-checked in the 2026-12-16 audit: small real runs of every tool, no-match runs and capped runs): a run that finds nothing returns 0 rows, says so in `SUMMARY.takeaway`, and charges no per-result event (only Apify's tiny Actor-start event). Invalid input (unknown ticker, NPI specialty, unreadable PDF, missing Manual Remake key) ends in seconds with a clear message and no result charges. A spend cap (`maxTotalChargeUsd` on the API, `run_max_charge_usd` on the MCP tools) stops the run at the last result the cap covers and keeps the rows already returned. Two tools charge on purpose when nothing is "found": Reference Checker charges per reference checked (a not-found reference is the finding), and PDF Table Extractor charges per page processed even if a page has no table (point `pages` at the table pages). Local Business Leads depends on public OpenStreetMap Overpass servers; if they are all busy the run stops with nothing charged, so retry a few minutes later.
 
+## Planning workflows for the start of 2027
+
+- New-year funding calendar: https://apify.com/pandadad0214/grants-finder, https://apify.com/pandadad0214/nonprofit-leads-irs, https://apify.com/pandadad0214/sbir-sttr-topic-radar. Hosted MCP bundle: https://mcp.apify.com?tools=pandadad0214/grants-finder,pandadad0214/nonprofit-leads-irs,pandadad0214/sbir-sttr-topic-radar
+- Import and product safety review: https://apify.com/pandadad0214/hts-tariff-lookup, https://apify.com/pandadad0214/product-recall-monitor, https://apify.com/pandadad0214/pdf-table-extractor. Hosted MCP bundle: https://mcp.apify.com?tools=pandadad0214/hts-tariff-lookup,pandadad0214/product-recall-monitor,pandadad0214/pdf-table-extractor
+- Company annual review: https://apify.com/pandadad0214/sec-financials-excel, https://apify.com/pandadad0214/federal-register-monitor, https://apify.com/pandadad0214/topic-trends-tracker. Hosted MCP bundle: https://mcp.apify.com?tools=pandadad0214/sec-financials-excel,pandadad0214/federal-register-monitor,pandadad0214/topic-trends-tracker
+
 ## Fake Citation Checker (Reference Checker)
 
 URL: https://apify.com/pandadad0214/reference-checker
