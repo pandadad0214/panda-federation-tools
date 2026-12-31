@@ -38,6 +38,7 @@ jobs:
           python -m json.tool server.json > /dev/null
           python -m json.tool glama.json > /dev/null
           python -m json.tool mcp.json > /dev/null
+          python -m json.tool lhm.plugin.json > /dev/null
           python -m json.tool .cursor-plugin/plugin.json > /dev/null
 
   test:

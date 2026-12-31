@@ -133,6 +133,11 @@ uvx panda-federation-tools
 
 Lists all 48 tools. Kept for older configs. Prefer a focused domain server above.
 
+### LobeHub desktop
+In LobeHub desktop, add a local STDIO MCP server under **Settings → Connectors** with command `uvx`, argument `panda-federation-tools` and environment variable `APIFY_TOKEN` set to your own token. This combined server exposes all 48 tools. For a focused server, use the arguments `--from`, `panda-federation-tools` and the domain script name, for example `panda-research-tools`. Local STDIO servers require the desktop app.
+
+The [`lhm.plugin.json`](lhm.plugin.json) manifest declares these installation options and the tools of the released combined server for the [LobeHub listing](https://lobehub.com/mcp/pandadad0214-panda-federation-tools).
+
 ### Other ways to install
 - **Pinned to a git tag:** `uvx --from git+https://github.com/pandadad0214/panda-federation-tools@v1.9.6 panda-research-tools`
 - **From the Release download:** `uvx --from https://github.com/pandadad0214/panda-federation-tools/releases/download/v1.9.6/panda_federation_tools-1.9.6-py3-none-any.whl panda-research-tools`

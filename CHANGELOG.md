@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- LobeHub owner manifest (`lhm.plugin.json`) with installation options and all 48 tools, plus LobeHub desktop setup instructions.
 - Generate catalog listings, the public MCP catalog, site cards and visibility status from one catalog file, with drift checks and weekly reports.
 - MCP Registry publishing now waits for PyPI and retries when the registry has not yet seen a new version.
 
