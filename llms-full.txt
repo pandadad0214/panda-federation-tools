@@ -34,7 +34,7 @@ Output per item: `summary`, `status`, one field per style (`apa`, `mla`, ...), `
 SUMMARY: `total`, `formatted`, `ok`, `check`, `unresolved`, `duplicates`, `files`, `takeaway`, `nextStep`. Key-value records: `BIBLIOGRAPHY_<STYLE>`, `BIBLIOGRAPHY_BIBTEX`, `BIBLIOGRAPHY_RIS`.
 Price: $0.003 per formatted citation.
 
-## Google Scholar Scraper Alternative: Papers, Authors & Experts (Literature Search)
+## Google Scholar Scraper & API Alternative: Papers & Experts (Literature Search)
 
 URL: https://apify.com/pandadad0214/literature-search
 MCP tool (this repo): `literature_search`
@@ -77,7 +77,7 @@ Output: JSON with `results`, a one-line `takeaway`, status OK/CHECK/FIX where it
 Try without an MCP client: a normal run with `{"tool": "check_references", "references": ["..."]}` (or `format_citations`, `search_literature`, `pubmed_evidence_table` with `query`) calls one tool once and saves the result in `OUTPUT` and the dataset. Free local stdio edition: `uvx panda-research-tools` (PyPI `panda-research-tools`).
 Price: $0.01 per reference tool call, $0.02 per search tool call; failed or empty calls are free.
 
-## PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV
+## PDF to Excel in Bulk: Tables, Markdown, Text & RAG Chunks
 
 URL: https://apify.com/pandadad0214/pdf-table-extractor
 MCP tool (this repo): `pdf_table_extractor`

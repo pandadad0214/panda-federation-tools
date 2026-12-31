@@ -29,7 +29,7 @@ No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify
 
 ## Literature search
 
-- [Google Scholar Scraper Alternative: Papers, Authors & Experts (Literature Search)](https://apify.com/pandadad0214/literature-search) [MCP tool `literature_search`]: Use when you need real scholarly papers on a topic, ranked, with citation counts, free PDF links, retraction flags and BibTeX, or (mode=experts) the ranked academic experts on that topic.
+- [Google Scholar Scraper & API Alternative: Papers & Experts (Literature Search)](https://apify.com/pandadad0214/literature-search) [MCP tool `literature_search`]: Use when you need real scholarly papers on a topic, ranked, with citation counts, free PDF links, retraction flags and BibTeX, or (mode=experts) the ranked academic experts on that topic.
 - [PubMed Evidence Table for Systematic Reviews & Medical Writers](https://apify.com/pandadad0214/pubmed-evidence-table) [MCP tool `pubmed_evidence_table`]: Use when you need PubMed studies in a screening-ready evidence table with study design, sample size, retraction status and PRISMA counts.
 
 ## Funding
@@ -42,7 +42,7 @@ No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify
 
 ## Documents and public data
 
-- [PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV](https://apify.com/pandadad0214/pdf-table-extractor) [MCP tool `pdf_table_extractor`]: Convert PDFs into LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and clean Excel/CSV tables (bank statements & 10-Ks); URLs, uploads, base64, OCR, free 0-charge demo.
+- [PDF to Excel in Bulk: Tables, Markdown, Text & RAG Chunks](https://apify.com/pandadad0214/pdf-table-extractor) [MCP tool `pdf_table_extractor`]: Convert PDFs into LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and clean Excel/CSV tables (bank statements & 10-Ks); URLs, uploads, base64, OCR, free 0-charge demo.
 - [NPI Registry Scraper: NPPES Healthcare Providers by Specialty](https://apify.com/pandadad0214/npi-provider-lists) [MCP tool `npi_provider_lists`]: Use when you need de-duplicated lists of US healthcare providers from the official NPI Registry by specialty, state, city, ZIP, name or a batch of NPI numbers.
 - [USAspending Scraper (Federal Contract Finder)](https://apify.com/pandadad0214/federal-contract-finder) [MCP tool `federal_contract_finder`]: Use when you need US federal contract awards, the incumbents in a market, or contracts ending soon (recompete leads) by NAICS, PSC, agency, state or set-aside.
 

@@ -547,7 +547,7 @@
         "order": 2,
         "summary": "Real papers from 250M+ OpenAlex works, with citations, free PDFs and BibTeX; `mode: experts` ranks the experts on the topic",
         "price": "$0.003 / paper; $0.0025 / expert (experts mode, from Dec 6, 2026)",
-        "llmsLabel": "Google Scholar Scraper Alternative: Papers, Authors & Experts (Literature Search)",
+        "llmsLabel": "Google Scholar Scraper & API Alternative: Papers & Experts (Literature Search)",
         "llmsSuffix": "",
         "llmsDescription": "Use when you need real scholarly papers on a topic, ranked, with citation counts, free PDF links, retraction flags and BibTeX, or (mode=experts) the ranked academic experts on that topic."
       },
@@ -1249,7 +1249,7 @@
         "order": 5,
         "summary": "PDF → LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and Excel/CSV tables; bank-statement & financial-report presets; OCR & base64",
         "price": "$0.001 / page; $0.003 / table; $0.02 / OCR page",
-        "llmsLabel": "PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV",
+        "llmsLabel": "PDF to Excel in Bulk: Tables, Markdown, Text & RAG Chunks",
         "llmsSuffix": "",
         "llmsDescription": "Convert PDFs into LLM-ready Markdown (inline GFM tables), page-cited RAG chunks, PDF metadata, and clean Excel/CSV tables (bank statements & 10-Ks); URLs, uploads, base64, OCR, free 0-charge demo."
       },
