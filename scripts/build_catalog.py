@@ -45,8 +45,7 @@ def get(url: str) -> dict:
     req = urllib.request.Request(  # noqa: S310 (https only, checked above)
         url, headers=headers
     )
-    with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (https only, checked above)
-        return json.load(r)["data"]
+    return catalog_sync.fetch_apify_json(req)
 
 
 def text(s: str | None) -> str:

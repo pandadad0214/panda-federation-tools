@@ -17,14 +17,22 @@ import ast
 import copy
 import difflib
 import html
+import http.client
 import json
+import math
+import random
 import re
+import ssl
 import subprocess
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -651,16 +659,113 @@ def write_all(data: Json, root: Path = ROOT) -> list[str]:
     return changed
 
 
+HTTP_ATTEMPTS = 4
+RETRYABLE_HTTP = frozenset({408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524})
+MAX_RETRY_WAIT = 60.0
+_cooldown_lock = threading.Lock()
+_cooldown_until: dict[tuple[str, bool], float] = {}
+
+
+def _retry_after(value: str | None) -> float | None:
+    """Parse seconds or an HTTP date; ignore missing or invalid values."""
+    if not value:
+        return None
+    try:
+        seconds = float(value.strip())
+    except ValueError:
+        try:
+            date = parsedate_to_datetime(value.strip())
+        except (TypeError, ValueError, IndexError, OverflowError):
+            return None
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=UTC)
+        seconds = (date - datetime.now(UTC)).total_seconds()
+    if math.isnan(seconds) or seconds < 0:
+        return None
+    return min(seconds, MAX_RETRY_WAIT)
+
+
+def _rate_limit_wait(headers: Any) -> float | None:
+    if not headers:
+        return None
+    retry_after = _retry_after(headers.get("Retry-After"))
+    if retry_after is not None:
+        return retry_after
+    if str(headers.get("X-RateLimit-Remaining", "")).strip() == "0":
+        return _retry_after(headers.get("X-RateLimit-Reset"))
+    return None
+
+
+def _set_cooldown(key: tuple[str, bool], seconds: float) -> None:
+    with _cooldown_lock:
+        _cooldown_until[key] = max(_cooldown_until.get(key, 0.0), time.monotonic() + seconds)
+
+
+def _wait_for_cooldown(key: tuple[str, bool]) -> None:
+    while True:
+        with _cooldown_lock:
+            remaining = _cooldown_until.get(key, 0.0) - time.monotonic()
+        if remaining <= 0:
+            return
+        time.sleep(min(remaining, MAX_RETRY_WAIT))
+
+
+def fetch_apify_json(req: urllib.request.Request) -> Any:
+    """Read an idempotent Apify GET, retrying only transient failures a bounded number of times."""
+    key = (urllib.parse.urlsplit(req.full_url).netloc, req.has_header("Authorization"))
+    for attempt in range(1, HTTP_ATTEMPTS + 1):
+        _wait_for_cooldown(key)
+        server_wait: float | None = None
+        error: Exception
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:  # noqa: S310 - fixed HTTPS API
+                data = json.load(response)["data"]
+                headers = getattr(response, "headers", None)
+                if headers and str(headers.get("X-RateLimit-Remaining", "")).strip() == "0":
+                    reset = _retry_after(headers.get("X-RateLimit-Reset"))
+                    if reset:
+                        _set_cooldown(key, reset)
+                return data
+        except urllib.error.HTTPError as e:
+            try:
+                headers = e.headers
+                server_wait = _rate_limit_wait(headers)
+            finally:
+                e.close()
+            if e.code not in RETRYABLE_HTTP:
+                raise
+            if e.code == 429 or (server_wait is not None):
+                shared = server_wait if server_wait is not None else float(2 ** (attempt - 1))
+                _set_cooldown(key, shared)
+            error = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+            reason = e.reason if isinstance(e, urllib.error.URLError) else e
+            if isinstance(reason, ssl.SSLCertVerificationError):
+                raise
+            error = e
+
+        if attempt == HTTP_ATTEMPTS:
+            print(f"Apify request failed after {attempt} attempts: {req.full_url}: {error}", file=sys.stderr)
+            raise error
+        # HTTP 404 and other permanent errors are raised above; only transient errors reach this point.
+        delay = float(2 ** (attempt - 1)) + random.SystemRandom().uniform(0, 0.5)
+        if server_wait is not None:
+            delay = max(delay, server_wait)
+        delay = min(delay, MAX_RETRY_WAIT)
+        print(
+            f"Apify request failed: {req.full_url}: {error}; "
+            f"retrying in {delay:.1f}s (attempt {attempt + 1}/{HTTP_ATTEMPTS})",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def anonymous_get(url: str) -> Any:
     if not url.startswith(API):
         raise CatalogError(f"unexpected URL: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": "panda-federation-tools-catalog"})  # noqa: S310
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:  # noqa: S310 - fixed HTTPS API
-            return json.load(response)["data"]
-    except urllib.error.HTTPError as e:
-        e.close()
-        raise
+    return fetch_apify_json(req)
 
 
 def live_public(slug: str) -> bool:
@@ -1031,7 +1136,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             print("catalog surfaces are in sync")
         return 0
-    except (CatalogError, OSError, ValueError, KeyError, urllib.error.URLError) as e:
+    except (CatalogError, OSError, ValueError, KeyError, urllib.error.URLError, http.client.HTTPException) as e:
         print(f"catalog error: {e}", file=sys.stderr)
         return 1
 

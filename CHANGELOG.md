@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Catalog sync and catalog builds retry transient Apify errors (such as HTTP 502), rate limits and network failures with bounded backoff, and still fail if Apify remains unavailable.
+
 ### Added
 - LobeHub owner manifest (`lhm.plugin.json`) with installation options and all 48 tools, plus LobeHub desktop setup instructions.
 - Generate catalog listings, the public MCP catalog, site cards and visibility status from one catalog file, with drift checks and weekly reports.
