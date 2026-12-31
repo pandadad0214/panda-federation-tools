@@ -268,7 +268,7 @@
       "actor": "pandadad0214/literature-search",
       "title": "Google Scholar Scraper & API Alternative: Papers & Experts",
       "description": "Search 250M+ scholarly works (OpenAlex) by topic query or seed DOIs and return ranked papers with DOI, citation count, free PDF link, retraction flag and a ready citation. Unlike pubmed_evidence_table (PubMed biomedical records with study design and PRISMA counts), this covers every discipline and supports citation-network expansion. Use when you need real papers on a topic, a reading list, or papers citing/cited by known DOIs. Do not use for systematic biomedical screening (use pubmed_evidence_table) Set mode=experts to rank academic experts/KOLs for the query instead of papers (the same engine as researcher_expert_finder, merged in 2026-11-21). Parameters: seedDois with no query walks the citation network per seedMode (citing = forward, references = backward); with a query it searches inside that network. searchIn=fullText broadens recall but lowers precision. retractedPapers=flag returns and bills retracted papers marked FIX; exclude drops them unbilled. sortBy changes dataset order only; readingListSize does not affect cost. Returns per item: summary, status, title, authors, year, venue, doi, citations, readingRank, readingScore, isOpenAccess, pdfUrl, retracted, citation, bibtex, ris, abstract.",
-      "storeDescription": "Google Scholar scraper and API alternative: find real scholarly papers on any topic across 250M+ OpenAlex works, or switch to experts mode for the researchers and KOLs behind it. Ranked papers with DOI, citations, free PDF, retraction flag and BibTeX, or ranked experts with ORCID and h-index.",
+      "storeDescription": "Find real scholarly papers across 250M+ OpenAlex works, switch to experts mode for researchers/KOLs, or use PubMed evidence-table mode for systematic reviews with study-design tags, PRISMA counts, Excel evidence tables and Rayyan/RIS/BibTeX exports.",
       "url": "https://apify.com/pandadad0214/literature-search",
       "pricing": [
         {
@@ -289,10 +289,11 @@
             "type": "string",
             "enum": [
               "papers",
-              "experts"
+              "experts",
+              "pubmed"
             ],
             "default": "papers",
-            "description": "What to find. Papers (default): ranked scholarly papers with citations, free PDFs, retraction flags and BibTeX. Experts: the researchers and key opinion leaders who publish most on your query (Google Scholar author search alternative; merged in from Researcher & Expert Finder), with ORCID, institution, h-index and their papers. Experts mode uses the query, year and \"Experts mode\" fields below. Choices: papers = Papers (literature search); experts = Experts and KOLs (researcher search)."
+            "description": "What to find. Papers (default): ranked scholarly papers with citations, free PDFs, retraction flags and BibTeX. Experts: the researchers and key opinion leaders who publish most on your query (Google Scholar author search alternative; merged in from Researcher & Expert Finder), with ORCID, institution, h-index and their papers. Experts mode uses the query, year and \"Experts mode\" fields below. PubMed evidence table: search PubMed via NCBI E-utilities, tag NLM study designs, extract sample sizes and population tags, screen retractions, and export Excel evidence table, PRISMA counts, and Rayyan/RIS files (merged in from PubMed Evidence Table). Choices: papers = Papers (literature search); experts = Experts and KOLs (researcher search); pubmed = PubMed evidence table (systematic reviews & medical writing)."
           },
           "query": {
             "type": "string",
@@ -538,6 +539,86 @@
             "type": "boolean",
             "default": true,
             "description": "Add ORCID details (experts mode). Experts mode only. For experts with an ORCID iD, add current employment and role, keywords, websites and a short biography from the public ORCID record. Default: on."
+          },
+          "queries": {
+            "type": "array",
+            "default": [
+              "semaglutide[tiab] AND obesity[tiab]",
+              "semaglutide[tiab] AND (weight loss[tiab] OR body weight[mh])"
+            ],
+            "description": "PubMed search strings. One or more PubMed queries, written exactly as you would in PubMed (field tags like [tiab], [mh], [pt] and AND / OR / NOT work). Records found by more than one query are counted once and reported as duplicates.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "semaglutide[tiab] AND obesity[tiab]",
+                "semaglutide[tiab] AND (weight loss[tiab] OR body weight[mh])"
+              ]
+            ]
+          },
+          "dateFrom": {
+            "type": "string",
+            "description": "Published from. Optional. 2020, 2020-06 or 2020-06-30 (publication date).",
+            "examples": [
+              "2020"
+            ]
+          },
+          "dateTo": {
+            "type": "string",
+            "description": "Published to. Optional. 2025, 2025-12 or 2025-12-31.",
+            "examples": [
+              "2025-12-31"
+            ]
+          },
+          "studyDesigns": {
+            "type": "array",
+            "description": "Study designs. Keep only these designs (PubMed publication types / MeSH). Leave empty for all.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "rct",
+                "clinical-trial",
+                "meta-analysis",
+                "systematic-review",
+                "observational",
+                "case-report",
+                "guideline",
+                "review"
+              ]
+            }
+          },
+          "excludeAnimalOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Exclude animal-only studies. Removes records indexed with Animals but not Humans. Records not yet indexed are kept. Default: off."
+          },
+          "languages": {
+            "type": "array",
+            "description": "Languages. Optional, e.g. english, spanish. Leave empty for all.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "english"
+              ]
+            ]
+          },
+          "hasAbstract": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only records with an abstract. Removes records without an abstract (often letters, editorials and older records). Default: off."
+          },
+          "freeFullTextOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Free full text only. Keep only records PubMed links to a free full text. Default: off."
+          },
+          "excludePreprints": {
+            "type": "boolean",
+            "default": false,
+            "description": "Exclude preprints. Removes records with the Preprint publication type. Default: off."
           }
         },
         "required": [],
@@ -559,7 +640,7 @@
       "actor": "pandadad0214/pubmed-evidence-table",
       "title": "PubMed Evidence Table for Systematic Reviews & Medical Writers",
       "description": "Run one or more PubMed queries and return a screening-ready evidence table: one row per article with PMID, journal, study design, sample size, retraction status and citation, plus PRISMA-style counts for the whole search. Unlike literature_search (all disciplines, OpenAlex ranking, citation-network walks), this uses native PubMed syntax and MeSH and is built for systematic-review screening. Use when the question is biomedical/clinical and you need reproducible PubMed queries or design filters (RCT, meta-analysis, cohort). Do not use for non-biomedical topics (use literature_search), for trial registrations (use clinical_trial_leads) or to verify a reference list (use reference_checker). Parameters: queries accept PubMed field tags ([tiab], [mh], [pt]) and Boolean operators; several queries are de-duplicated into one table. Filters (studyDesigns, excludeAnimalOnly, hasAbstract, freeFullTextOnly, excludePreprints) run before billing, and PRISMA counts still report what they removed. retractedArticles=flag bills retracted rows marked FIX; exclude drops them unbilled. sampleSize is parsed from the abstract and comes with sampleSizeConfidence; treat low confidence as unverified. Returns per item: summary, status, pmid, title, year, journal, studyDesign, sampleSize, sampleSizeConfidence, retractionStatus, retracted, citation. Excel, PRISMA and RIS/Rayyan import files stay in the run's Apify key-value store.",
-      "storeDescription": "Turn PubMed searches into a screening-ready Excel evidence table for systematic reviews and medical writing: one row per study with design, sample size, population and retraction status, plus PRISMA counts and Rayyan, Covidence and EndNote import files.",
+      "storeDescription": "Dedicated PubMed preset of Panda Federation Literature Search (apify.com/pandadad0214/literature-search): run PubMed searches and get study-design tags, sample sizes, retraction checks, PRISMA counts, Excel evidence tables and Rayyan/RIS exports.",
       "url": "https://apify.com/pandadad0214/pubmed-evidence-table",
       "pricing": [
         {
@@ -724,9 +805,9 @@
     {
       "name": "grants_finder",
       "actor": "pandadad0214/grants-finder",
-      "title": "Federal Grant Finder for Grant Writers & Nonprofits: Grants.gov",
+      "title": "Federal Funding Engine: Grants, SAM.gov Bids & SBIR",
       "description": "Search US federal funding in one call: open and forecasted Grants.gov opportunities plus already-funded NIH RePORTER and NSF awards, one row per grant with agency, dates, amount (USD), eligibility and link. Unlike sbir_sttr_topic_radar (SBIR/STTR solicitation topics with deadlines and DoD Q&A) and federal_contract_finder (procurement contracts on USAspending), this covers assistance grants and research awards. Use when you need grants to apply for or want to see who was funded for a topic. Do not use for contracts (use federal_contract_finder) or small-business R&D topics (use sbir_sttr_topic_radar). Parameters: sources picks the mix; grants_gov is apply-able funding, nih/nsf are past awards. maxResultsPerSource applies to each source, so worst-case billed rows = maxResultsPerSource x number of sources; run_max_items does not set it, so keep it small first and rely on run_max_charge_usd. minAmount drops rows whose source publishes no amount. applicantTypes (nonprofit, small-business, for-profit, higher-education, local-government, state-government, tribal, individual, other) filters Grants.gov by eligibility for grant writers and nonprofits. includeGrantsGovDetails adds award ceiling and eligibility but slows the run; turn it off for quick scans. Returns per item: agentSummary, source, recordType, status, title, agency, number, openDate, closeDate, amount, eligibility, summary, url.",
-      "storeDescription": "Find open federal grants a nonprofit, small business, school or city can apply for, plus who NIH and NSF already fund, in one run. For grant writers and nonprofits: one row per grant with deadline, award ceiling, eligibility. Free browser try-it: https://pandafederation.com/tools/us-federal-grants/",
+      "storeDescription": "One federal funding engine across Grants.gov, NIH RePORTER, NSF, USAspending contract awards/recompetes, SAM.gov open bids (no API key, with only-new alerts) and SBIR/STTR open topics. Excel and CSV exports.",
       "url": "https://apify.com/pandadad0214/grants-finder",
       "pricing": [
         {
@@ -753,13 +834,16 @@
               "nih",
               "nsf"
             ],
-            "description": "Sources. Grants.gov = open and upcoming funding opportunities you can apply to. NIH RePORTER and NSF = awards already made (who got funded, how much, by which program).",
+            "description": "Sources. Which federal funding sources to search in one run: Grants.gov, NIH RePORTER, NSF Award Search, USAspending federal contracts, SAM.gov open contract bids (no API key), and SBIR/STTR open topics.",
             "items": {
               "type": "string",
               "enum": [
                 "grants_gov",
                 "nih",
-                "nsf"
+                "nsf",
+                "usaspending",
+                "sam_gov",
+                "sbir_sttr"
               ]
             }
           },
@@ -900,6 +984,30 @@
             "type": "boolean",
             "default": true,
             "description": "Grants.gov details (amount, eligibility, summary). Fetch each opportunity's detail page for award ceiling, eligibility and summary. Turn off for a faster title-and-deadline list. Default: on."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new items (dedupe across scheduled runs). When enabled, saves seen opportunity/notice IDs under stateKey and returns only new funding items since the last run."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "federal-funding-default",
+            "description": "Alert state key. Key used to store seen IDs for onlyNew scheduled alerts."
+          },
+          "samDaysBack": {
+            "type": "integer",
+            "default": 14,
+            "minimum": 1,
+            "maximum": 365,
+            "description": "SAM.gov days back. How many recent days of SAM.gov postings to scan when sam_gov is selected (default 14)."
+          },
+          "naicsCodes": {
+            "type": "array",
+            "description": "NAICS codes (SAM.gov / USAspending). Optional 2-6 digit NAICS prefixes for SAM.gov and USAspending searches, e.g. 541512.",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -1275,7 +1383,7 @@
         "properties": {
           "specialties": {
             "type": "array",
-            "description": "Specialty / taxonomy (e.g. Family Medicine, dentist). Plain names work: dentist, orthodontist, family doctor, pediatrician, cardiologist, dermatologist, psychiatrist, chiropractor, physical therapist, nurse practitioner, psychologist, mental health counselor, social worker, pharmacy, home health, hospice, nursing home, urgent care, hospital, FQHC and more (full list in the README). Any NPPES taxonomy description also works, e.g. \"Family Medicine\" or \"Nurse Practitioner, Pediatrics\".",
+            "description": "Specialties. Plain names work: dentist, orthodontist, family doctor, pediatrician, cardiologist, dermatologist, psychiatrist, chiropractor, physical therapist, nurse practitioner, psychologist, mental health counselor, social worker, pharmacy, home health, hospice, nursing home, urgent care, hospital, FQHC and more (full list in the README). Any NPPES taxonomy description also works, e.g. \"Family Medicine\" or \"Nurse Practitioner, Pediatrics\".",
             "items": {
               "type": "string"
             },
@@ -1288,7 +1396,7 @@
           },
           "states": {
             "type": "array",
-            "description": "State. 2-letter codes (VT, TX) or full names (Vermont, Texas). Big states are split automatically by ZIP code, so you are not stuck at the registry's 1,200-result ceiling. If you also list cities without a state, these states are used for them.",
+            "description": "States. 2-letter codes, e.g. VT, TX. Big states are split automatically by ZIP code, so you are not stuck at the registry's 1,200-result ceiling. If you also list cities without a state, these states are used for them.",
             "items": {
               "type": "string"
             },
@@ -1300,7 +1408,7 @@
           },
           "cities": {
             "type": "array",
-            "description": "City, ST. Optional. Write \"Austin, TX\" (or \"Austin, Texas\"). Saint/St, Fort/Ft and Mount/Mt spellings are searched together. When cities are given, the list is limited to those cities (states only fill in a missing state).",
+            "description": "Cities. Optional. Write \"Austin, TX\". Saint/St, Fort/Ft and Mount/Mt spellings are searched together. When cities are given, the list is limited to those cities (states only fill in a missing state).",
             "items": {
               "type": "string"
             },
@@ -1312,7 +1420,7 @@
           },
           "zipCodes": {
             "type": "array",
-            "description": "ZIP / postal code. Optional. 5-digit ZIPs (05401) or prefixes of 2-4 digits (941 = San Francisco area, 05 = Vermont/New Hampshire). Added to the territory on top of states or cities.",
+            "description": "ZIP codes. Optional. 5-digit ZIPs (05401) or prefixes of 2-4 digits (941 = San Francisco area, 05 = Vermont/New Hampshire). Added to the territory on top of states or cities.",
             "items": {
               "type": "string"
             },
@@ -1328,11 +1436,10 @@
             "enum": [
               "all",
               "individual",
-              "organization",
-              "both"
+              "organization"
             ],
             "default": "all",
-            "description": "Provider type. Individuals (NPI-1: doctors, nurses, therapists) or organizations (NPI-2: practices, clinics, pharmacies, agencies). Choices: all = Both (individuals and organizations); individual = Individuals only (NPI-1); organization = Organizations only (NPI-2); both = Both (same as the first option; accepted for compatibility with other NPI tools)."
+            "description": "Provider type. Individuals (NPI-1: doctors, nurses, therapists) or organizations (NPI-2: practices, clinics, pharmacies, agencies). Choices: all = Both; individual = Individuals only; organization = Organizations only."
           },
           "lastName": {
             "type": "string",
@@ -1353,19 +1460,6 @@
             "description": "Organization name. Optional, organizations only, e.g. \"Kaiser*\" or \"Walgreen*\".",
             "examples": [
               "Kaiser*"
-            ]
-          },
-          "npiNumbers": {
-            "type": "array",
-            "description": "NPI numbers (batch lookup). Optional. Look up these exact providers by their 10-digit NPI number instead of searching (up to 50,000). Specialty and territory filters are ignored for a lookup. Other tools' names also work in the API: npiNumber, npi.",
-            "items": {
-              "type": "string"
-            },
-            "examples": [
-              [
-                "1003000126",
-                "1679576722"
-              ]
             ]
           },
           "primarySpecialtyOnly": {
@@ -1408,7 +1502,7 @@
       "actor": "pandadad0214/federal-contract-finder",
       "title": "USAspending Scraper: Federal Contract Awards & Recompete Finder",
       "description": "Find US federal prime contract awards on USAspending.gov by keyword, NAICS, PSC, agency, place of performance, set-aside or recipient, or switch to recompete mode to list contracts whose period of performance ends soon. Unlike grants_finder (assistance grants and research awards) and sbir_sttr_topic_radar (open SBIR/STTR topics), this returns procurement contracts with incumbent, UEI and end date. Use when you need incumbents, competitor contract history, market sizing by NAICS/agency, or recompete pipeline leads. Do not use for grants (use grants_finder) or for open solicitations you can bid on today (USAspending holds awards, not SAM.gov notices). Parameters: mode=awards honors sortBy and dateFrom/dateTo (activity window, default last 24 months); mode=recompete ignores sortBy, sorts by soonest end date and uses recompeteMonths as the window. NAICS prefixes cover all child codes. recipientNames accepts company names or UEIs for competitor lookups. Keywords under 3 characters are rejected. Returns per item: agentSummary, awardId, recipientName, recipientUei, amount, awardingAgency, awardingSubAgency, naicsCode, pscCode, description, startDate, endDate, monthsLeft, status, performanceState, url.",
-      "storeDescription": "Find US federal contract awards and contracts ending soon (recompete leads) from USAspending.gov. Search by keyword, NAICS, PSC, agency, state or set-aside; one row per contract with incumbent, UEI, amount, end date and link, plus top competitors.",
+      "storeDescription": "Dedicated USAspending preset of Panda Federation Federal Funding Engine (apify.com/pandadad0214/grants-finder): search federal contract awards and upcoming recompetes by NAICS, PSC, set-aside and agency.",
       "url": "https://apify.com/pandadad0214/federal-contract-finder",
       "pricing": [
         {
@@ -2020,7 +2114,7 @@
       "actor": "pandadad0214/company-website-enricher",
       "title": "Website Contact Extractor & Tech Stack Enricher: Emails & Tech",
       "description": "Use when you need verified public emails (including Cloudflare-protected and obfuscated addresses), E.164 phones, WhatsApp/Telegram/booking links, contact forms, 11 social profiles, 155+ technologies, mail provider, DNS-verified SaaS, and RDAP domain age for any list of company domains or pasted CSV text. Accepts domains, URLs, emails, or domainsText; filter by onlyWithEmail, onlyWithPhone, or onlyWithTech.",
-      "storeDescription": "Use this to extract verified public emails (including Cloudflare-protected & obfuscated addresses), phones, WhatsApp/booking links, contact forms, 11 socials, and 155+ technologies + DNS SaaS tools from any list of company domains in one flat per-domain run. Excel and CSV.",
+      "storeDescription": "Dedicated Website Enricher preset of Company Team & Decision-Maker Finder + Website Enricher (apify.com/pandadad0214/company-team-finder): extract emails, phones, socials, 155+ technologies, mail provider and domain age.",
       "url": "https://apify.com/pandadad0214/company-website-enricher",
       "pricing": [
         {
@@ -2195,7 +2289,7 @@
       "actor": "pandadad0214/company-team-finder",
       "title": "Company Team & Decision-Maker Finder + Website Enricher",
       "description": "Find the named people at a company from its own public website (team, leadership, about and staff pages): name, title, seniority, department, decision-maker flag, published email, LinkedIn link and the company's email pattern. Unlike company_website_enricher (one firmographic row per company) and researcher_expert_finder (academics ranked by publications), this returns one row per person; it never scrapes LinkedIn. Use when you need decision makers or staff contacts at known companies. Do not use for academic experts (use researcher_expert_finder), for company-level contacts or tech stack (use company_website_enricher), or when the site has no team page. Parameters: billing is per person, not per company, so maxPeoplePerCompany (most senior first) and decisionMakersOnly are the main cost levers; run_max_items sets maxCompanies only. Pasting the exact team page URL is faster and more reliable than a bare domain. maxPagesPerCompany trades coverage for speed. emailGuess is inferred (pattern from published emails, else unverified first.last) and comes with emailConfidence; verify before sending. Companies with no readable team page are free. Returns per item: agentSummary, company, domain, name, firstName, lastName, title, seniority, department, isDecisionMaker, email, emailGuess, emailConfidence, linkedinUrl, profileUrl, sourceUrl, foundVia.",
-      "storeDescription": "Find team members & decision-makers (names, titles, seniority, emails, LinkedIn, email pattern) plus full website enrichment (tech stack, public emails, phones, socials, DNS SaaS & domain age). Excel & CSV.",
+      "storeDescription": "Find decision-makers, job titles, published emails and LinkedIn links from company team pages, or switch to Website Enricher mode for contact emails, phones, socials, 155+ technologies, mail provider and domain age. Excel and CSV exports.",
       "url": "https://apify.com/pandadad0214/company-team-finder",
       "pricing": [
         {
@@ -2207,6 +2301,15 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "team",
+              "enrich"
+            ],
+            "default": "team",
+            "description": "Mode. Team Finder (default): extract decision-makers, job titles, published emails and LinkedIn links from company team/leadership pages. Website Enricher (merged in from Company Website Enricher): extract contact emails, phones, social links, 155+ technologies, mail provider and domain age. Choices: team = Team & decision-makers (names, titles, emails, LinkedIn); enrich = Website enricher (contacts, phones, socials, tech stack & DNS)."
+          },
           "companies": {
             "type": "array",
             "description": "Company websites. One per line: a domain (acme.com), a website URL, or a work email (the domain is used). Paste the exact team page URL when you know it. Leave empty for a 2-company demo.",
@@ -2281,6 +2384,64 @@
             "minimum": 1,
             "maximum": 5000,
             "description": "Maximum companies. You pay per person found; companies with nobody found are free."
+          },
+          "domains": {
+            "type": "array",
+            "description": "Company domains, website URLs or emails. One per line: example.com, https://www.example.com/page or name@example.com all work (duplicates dropped, private/local addresses blocked). Leave both fields empty for a 3-domain demo.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "apify.com",
+                "basecamp.com",
+                "allbirds.com"
+              ]
+            ]
+          },
+          "domainsText": {
+            "type": "string",
+            "description": "Or paste domains / URLs / CSV text. Optional. Paste a newline-, comma-, semicolon- or tab-separated list of domains, URLs or emails (e.g., straight from a spreadsheet). Combined with the list above and deduplicated.",
+            "examples": [
+              "apify.com, basecamp.com\nallbirds.com"
+            ]
+          },
+          "onlyWithTech": {
+            "type": "array",
+            "description": "Only return sites using any of these technologies. Optional. Keep only domains where at least one of these shows up in the 155+ tech stack, email tools or DNS-verified services, e.g. Shopify, HubSpot, Klaviyo, WordPress, Stripe, Next.js. Filtered-out domains cost nothing.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "Shopify",
+                "Klaviyo"
+              ]
+            ]
+          },
+          "onlyWithEmail": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return domains with a public email. Domains without a public email on their website are not returned and not charged."
+          },
+          "onlyWithPhone": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return domains with a phone number. Domains without a phone number on their website are not returned and not charged."
+          },
+          "extraPages": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Extra pages per site. Besides the home page, read up to this many contact / about / team / imprint pages to find emails, phones, WhatsApp, booking links and contact forms. Included in the flat per-domain price (0 to 4; default 2)."
+          },
+          "maxDomains": {
+            "type": "integer",
+            "default": 1000,
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Maximum domains. You pay per domain returned, so this also caps the cost. 1 to 10,000; default 1,000."
           }
         },
         "required": [],
@@ -2643,7 +2804,7 @@
       "actor": "pandadad0214/sbir-sttr-topic-radar",
       "title": "SBIR/STTR Topic Radar: Open Topics, Deadlines & DoD Q&A",
       "description": "Find SBIR and STTR solicitation topics across agencies (DoD branches, NIH, NASA, NSF, DOE, USDA, DHS and more) by keyword, with full topic text, close dates, days left, topic numbers, official links, and DoD Q&A status and technical points of contact. Unlike grants_finder (general Grants.gov opportunities and past NIH/NSF awards) and federal_contract_finder (awarded contracts), this lists small-business R&D topics you can propose to. Use when a small business or research partner needs open SBIR/STTR topics, deadlines or a TPOC to contact. Do not use for general grants (use grants_finder) or for past contract winners (use federal_contract_finder). Parameters: empty keywords lists every topic matching the other filters, which can be large, so keep maxResults low. status=closed returns past topics to show what an agency keeps funding. includeDetails and includeDodQa each fetch extra pages per topic: richer rows, slower runs, same price; turn them off for a fast scan. Searches with no results are free. Returns per item: agentSummary, topicId, topicNumber, title, agency, branch, program, phase, status, openDate, closeDate, daysLeft, description, technicalPointOfContact, dodQaStatus, dodPublishedQuestions, officialSolicitationUrl, url.",
-      "storeDescription": "Find open SBIR and STTR topics from every agency (DoD branches, NIH, NASA, NSF, DOE, USDA, DHS...) by keyword. Full topic text, close dates, days left, topic numbers, official links, DoD Q&A status and technical contacts; Excel and CSV.",
+      "storeDescription": "Dedicated SBIR/STTR preset of Panda Federation Federal Funding Engine (apify.com/pandadad0214/grants-finder): live open SBIR/STTR topics, close dates and DoD DSIP Q&A.",
       "url": "https://apify.com/pandadad0214/sbir-sttr-topic-radar",
       "pricing": [
         {
@@ -3600,7 +3761,7 @@
       "actor": "pandadad0214/florida-new-business-leads",
       "title": "Florida & Multi-State New Business Leads (FL, TX, NY, CO)",
       "description": "List newly filed Florida LLCs, corporations and nonprofits from the official Sunbiz (Division of Corporations) daily data files, with principal and mailing address, officers/managers, registered agent, FEI/EIN when filed and an industry guess from the name. Unlike texas_new_business_leads (Texas Comptroller franchise taxpayers) and local_business_leads (established shops on OpenStreetMap), this is brand-new Florida formations. Use when you sell to new business owners (bookkeeping, insurance, banking, web design, signage) or monitor new competitors in a Florida city or ZIP. Do not use for other states, for historical entity search or for annual-report status checks. Parameters: daysBack (work days only; max 62 days per run) or dateFrom/dateTo; cities and zipPrefixes match principal or mailing address; industries and nameKeywords match words in the name, excludeKeywords removes holding companies; newFormationsOnly (default true) skips reinstatements and old foreign entities; personAgentOnly keeps filings without an agent company (often owner-filed); maxResults caps billed businesses. Runs with no matches are free. Returns per item: agentSummary, documentNumber, name, filingType, filingTypeLabel, status, formedDate, filedOn, principalAddress, principalCity, principalZip, mailingAddress, mailingCity, mailingState, mailingZip, feiNumber, registeredAgent, registeredAgentType, officers, officerNames, industryGuess, sunbizUrl; plus BUSINESSES_XLSX (with Officers sheet)/CSV.",
-      "storeDescription": "Get new LLCs, corporations & nonprofits from official public state filings: Florida Sunbiz daily (default), Texas Comptroller, New York DOS, and Colorado SOS. Filter by state, city, ZIP, industry, officers & only-new digest mode. Excel & CSV.",
+      "storeDescription": "Daily newly formed LLCs, corporations and business filings from official state records: Florida Sunbiz, Texas Comptroller, New York DOS, and Colorado SOS in one multi-state Actor. Filter by state, date, city, ZIP and keywords. Excel & CSV.",
       "url": "https://apify.com/pandadad0214/florida-new-business-leads",
       "pricing": [
         {
@@ -3612,6 +3773,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "states": {
+            "type": "array",
+            "default": [
+              "FL"
+            ],
+            "description": "States. Which US states to pull official new-business filings from. Defaults to FL (Florida Sunbiz). Select TX (Texas Comptroller), NY (New York DOS), CO (Colorado SOS), or multiple states in one run.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FL",
+                "TX",
+                "NY",
+                "CO"
+              ]
+            }
+          },
           "daysBack": {
             "type": "integer",
             "default": 7,
@@ -3881,7 +4058,7 @@
       "actor": "pandadad0214/wayback-snapshot-finder",
       "title": "Wayback Machine Snapshot Finder: Archive Dates & URLs",
       "description": "Find Internet Archive Wayback Machine snapshots for pages or whole domains through the official CDX API: capture timestamps, direct archive URLs, HTTP status, MIME type, content digest, and first/last-seen dates. Unlike website_change_monitor (diffs the live page on a schedule) and reference_checker (verifies scholarly citations), this looks up historical archived copies. Use when you need to cite or recover a dead link, prove what a page said on a date, date when a site or page first appeared, or list a domain's archived URLs. Do not use to fetch or diff live pages (use website_change_monitor) or to download full archived page content. Parameters: urls with matchType exact|domain|prefix, or domains (always domain match); from/to bound the date range (YYYY or YYYYMMDD); closestTo sorts by nearness to one date; collapseDigest (default true) keeps one row per unique content; filterStatus=200 drops redirects and errors; maxResultsPerUrl applies before maxResults, which caps billed snapshots (hard max 5000); includeFirstLast adds extra CDX probes and can add latency. Empty or failed lookups are free; the Archive's CDX API can be slow, so allow up to a minute or more. Returns per item: agentSummary, url, timestamp, timestampReadable, originalUrl, archiveUrl, statusCode, mimeType, digest, length, isFirst, isLast, firstSeen, lastSeen; plus SNAPSHOTS_XLSX/CSV.",
-      "storeDescription": "Find Internet Archive Wayback Machine snapshots for pages or whole domains via the official CDX API. Capture dates, archive URLs, status, MIME type and first and last seen, for dead links, dated evidence and site history. Excel and CSV.",
+      "storeDescription": "Dedicated Wayback preset of Backlink Verifier, Broken Link Checker & Redirect Map Validator (apify.com/pandadad0214/broken-link-checker): find Internet Archive snapshots, timestamps, archive URLs and first/last seen via the public CDX API.",
       "url": "https://apify.com/pandadad0214/wayback-snapshot-finder",
       "pricing": [
         {
@@ -3995,7 +4172,7 @@
       "actor": "pandadad0214/texas-new-business-leads",
       "title": "Texas New Business Leads: New Franchise Taxpayers",
       "description": "List new Texas businesses from the Texas Comptroller's active franchise taxpayer open data, matched on Secretary of State charter date or franchise-tax responsibility date, with address, county, organization type, SOS file number and status. Unlike florida_new_business_leads (Sunbiz filings with officers) and local_business_leads (OpenStreetMap shops), this is new Texas LLCs and corporations from state tax data; officers are not included. Use when you sell to newly formed Texas companies or watch new entrants in a Texas city, ZIP or county. Do not use for other states, for officer/owner names or for sole proprietors that do not owe franchise tax. Parameters: daysBack or charterFrom/charterTo (future effective dates are kept, so a recent window can include dates ahead of today); cities, zipPrefixes and countyCodes (Comptroller numbers, e.g. 101 Harris, 227 Travis) narrow the area; orgTypes (e.g. CL LLC, CT corporation) and nameContains filter the entity; activeOnly (default true) keeps right-to-transact active rows; requireSosNumber drops rows with no SOS file number; maxResults caps billed businesses (hard max 5000). Runs with no matches are free. Returns per item: agentSummary, taxpayerNumber, name, address, city, state, zip, countyCode, orgTypeCode, orgType, sosFileNumber, charterDate, responsibilityDate, sosStatus, rightToTransact, naics, sourceUrl, taxpayerUrl; plus TXBIZ_XLSX/CSV.",
-      "storeDescription": "Get new Texas LLCs and corporations from official Comptroller franchise taxpayer open data: name, address, county, org type, SOS file number, charter date, status. Filter by city, ZIP, county, name. Excel and CSV.",
+      "storeDescription": "Dedicated Texas (TX) preset of Panda Federation Multi-State New Business Leads (apify.com/pandadad0214/florida-new-business-leads): daily newly formed Texas LLCs and corporations from official state filings.",
       "url": "https://apify.com/pandadad0214/texas-new-business-leads",
       "pricing": [
         {
@@ -4262,7 +4439,7 @@
       "actor": "pandadad0214/new-york-new-business-leads",
       "title": "New York New Business Leads: New DOS Filings",
       "description": "List newly filed New York LLCs, corporations and other entities from the official NY Department of State Active Corporations open data (data.ny.gov), with DOS ID, entity type, filing date, county, jurisdiction, process name and address, and CEO and registered agent when filed. Unlike florida_new_business_leads (Sunbiz filings with officers) and texas_new_business_leads (Comptroller franchise taxpayers), this is New York DOS filings. Use when banks, payroll, insurance, accounting, agencies or suppliers want new New York owners in their first weeks. Do not use for other states, for emails or phones (the source has none) or for sole proprietors. Parameters: daysBack (default 7) or filedFrom/filedTo set the window; counties, cities, zipPrefixes, entityTypes (e.g. DOMESTIC LIMITED LIABILITY COMPANY) and nameContains narrow rows; requireCeo and requireProcessAddress drop incomplete rows (CEO is often empty on new LLCs, so the process address is the reliable contact); maxResults caps billed businesses. Runs with no matches are free. Returns per item: agentSummary, dosId, name, entityType, filingDate, county, jurisdiction, processName, processAddress, processCity, processState, processZip, ceoName and CEO address fields, sourceUrl; plus NYBIZ_XLSX/CSV.",
-      "storeDescription": "Get new New York LLCs, corporations and other DOS entities from the official data.ny.gov Active Corporations dataset. Name, entity type, filing date, county, process address, CEO and registered agent when filed; filter by county, city, ZIP, type, name.",
+      "storeDescription": "Dedicated New York (NY) preset of Panda Federation Multi-State New Business Leads (apify.com/pandadad0214/florida-new-business-leads): daily newly formed New York LLCs and corporations from official state filings.",
       "url": "https://apify.com/pandadad0214/new-york-new-business-leads",
       "pricing": [
         {
@@ -4452,7 +4629,7 @@
       "actor": "pandadad0214/broken-link-checker",
       "title": "Backlink Verifier, Broken Link Checker & Redirect Map Validator",
       "description": "Three modes. Backlink mode (backlinks with backlinkTarget, backlinkPairs, backlinkCsv or backlinkCsvBase64; takes priority): open each public source page and check that it still links to the target domain or page. Returns verdict (verified, issues, missing, unlinked mention, wrong target, source gone, not checked), linkedUrl, anchorText, linkType (followed, nofollow, sponsored, ugc), destinationStatus, lost and problems. Does not discover unknown backlinks or run JavaScript. URL list / redirect map mode (urls, redirectMap or sitemapUrl): follow each URL hop by hop and return final status, every redirect hop, and a verdict; with 'old-url expected-url' rows (or redirectMap [{from,to}]) each old URL is judged correct, works with issues or broken with reasons such as wrong destination, no redirect, redirect chain, temporary 302, redirect to homepage, loop, soft 404, noindex or canonical elsewhere. Crawl mode (startUrls): crawl start pages and check every unique http(s) link for status, final URL and broken/redirected flags. Unlike ai_search_seo_audit (page SEO/GEO scoring) and website_change_monitor (content diffs), this verifies links and redirects. Use when SEO, dev or agency teams need to verify a site migration redirect map, bulk-check URL status, check a sitemap or find 404s. Do not use to search the web or to check private or internal addresses (blocked and never billed). Parameters: backlinks, backlinkTarget, backlinkPairs ([{source,target,anchor}]), backlinkCsv, backlinkCsvBase64, backlinkMatch (auto/domain/exact), requireFollowed (default true), checkBacklinkDestinations (default true), backlinkDemo (free bundled demo), urls (one URL or 'old new' pair per line; paths need baseUrl), redirectMap, sitemapUrl, baseUrl, checkIndexability (default true), ignoreQueryInMatch, stateKey (monitor name; rows show changed/unchanged) and onlyChanged (bill only changed rows); crawl: startUrls, maxPages, checkExternal; maxLinks caps URLs and billing (URL mode up to 10,000); timeoutSecs. Billed per URL that returns an HTTP status; timeouts, DNS/TLS failures and unchanged rows with onlyChanged are free. Returns per item: agentSummary, verdict, problems, originalUrl, expectedUrl, finalUrl, statusCode, hops, chain, indexable, changed (URL mode) or originalUrl, finalUrl, statusCode, broken, redirected, sourcePage (crawl mode); SUMMARY takeaway + needsFixing; LINKS_XLSX (Results + Needs fixing sheets)/CSV. Backlink pages that cannot be checked are not billed as links.",
-      "storeDescription": "Use this to verify that backlinks still point to your site, check a site migration redirect map, or find broken links on a website, with a clear verdict for every URL.",
+      "storeDescription": "Verify backlinks, check broken links, validate migration redirect maps, or pull Internet Archive Wayback Machine archived copies for dead URLs, with a clear verdict for every URL.",
       "url": "https://apify.com/pandadad0214/broken-link-checker",
       "pricing": [
         {
@@ -4632,6 +4809,43 @@
             "minimum": 3,
             "maximum": 60,
             "description": "Per-request timeout (seconds). How long to wait for each request. Timed-out URLs are recorded but not charged."
+          },
+          "waybackUrls": {
+            "type": "array",
+            "description": "Wayback URLs. URLs to look up in the Internet Archive Wayback Machine CDX API (returns timestamps, archive URLs, status codes, first/last seen).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "waybackDomains": {
+            "type": "array",
+            "description": "Wayback domains. Whole domains to query in the Internet Archive Wayback Machine (domain match).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "waybackMatchType": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "prefix",
+              "host",
+              "domain"
+            ],
+            "default": "exact",
+            "description": "Wayback match type. How Wayback URLs are matched in the CDX index."
+          },
+          "waybackFrom": {
+            "type": "string",
+            "description": "Wayback from date. Optional earliest capture date (YYYY, YYYY-MM, or YYYY-MM-DD)."
+          },
+          "waybackTo": {
+            "type": "string",
+            "description": "Wayback to date. Optional latest capture date (YYYY, YYYY-MM, or YYYY-MM-DD)."
+          },
+          "waybackClosestTo": {
+            "type": "string",
+            "description": "Wayback closest to date. Optional target date (YYYY-MM-DD) to rank snapshots nearest that date."
           }
         },
         "required": [],
@@ -4653,7 +4867,7 @@
       "actor": "pandadad0214/colorado-new-business-leads",
       "title": "Colorado New Business Leads: New SOS Filings Daily",
       "description": "List newly formed Colorado LLCs, corporations and nonprofits from the official Colorado Secretary of State 'Business Entities in Colorado' open data (data.colorado.gov, updated daily), with formation date, entity type, status, principal and mailing address, registered agent and a self-agent flag (the agent is a person at the business address, usually the owner). Unlike florida_new_business_leads (Sunbiz with officers), texas_new_business_leads (Comptroller franchise taxpayers) and new_york_new_business_leads (NY DOS), this is Colorado formations. Use when banks, insurance, payroll, accountants, web agencies or suppliers want new Colorado owners in their first weeks. Do not use for other states, for emails or phones (the source has none) or for historical entity search. Parameters: daysBack (default 7) or formedFrom/formedTo set the window; cities and zipPrefixes match the principal address; entityTypes and nameContains (comma-separated words) narrow rows; onlySelfAgent keeps likely owner-filed rows; excludeAgentServices drops commercial registered-agent companies and virtual offices; onlyColoradoAddress drops out-of-state foreign entities; onlyGoodStanding (default true); maxResults caps billed businesses (hard max 10000). Runs with no matches are free. Returns per item: agentSummary, entityId, name, entityType, formationDate, status, jurisdiction, principal and mailing address fields, agentName, agentType, agent address fields, selfAgent, principalIsAgentAddress, sosUrl, sourceUrl; plus COBIZ_XLSX (with Self-agent owners sheet)/CSV.",
-      "storeDescription": "Get new Colorado LLCs, corporations and nonprofits from official Secretary of State open data. Name, type, formation date, address, registered agent and a likely-owner flag; filter by city, ZIP, type and name. Excel and CSV.",
+      "storeDescription": "Dedicated Colorado (CO) preset of Panda Federation Multi-State New Business Leads (apify.com/pandadad0214/florida-new-business-leads): daily newly formed Colorado LLCs and corporations from official state filings.",
       "url": "https://apify.com/pandadad0214/colorado-new-business-leads",
       "pricing": [
         {
@@ -5090,7 +5304,7 @@
       "actor": "pandadad0214/sam-gov-opportunities",
       "title": "SAM.gov Contract Opportunities: Open Federal Bids, No API Key",
       "description": "List current US federal contract opportunities from the official SAM.gov public Contract Opportunities data extract (GSA, refreshed daily, no SAM.gov API key): solicitations, combined synopsis/solicitations, presolicitations, sources sought, special notices and award notices, with title, solicitation number, notice type, posted date, response deadline and days left, department/sub-tier/office, NAICS and PSC codes, set-aside, place of performance, contracting officer name, email and phone, and awardee and amount for award notices. Unlike federal_contract_finder (past USAspending awards, incumbents and recompete dates) and grants_finder (assistance grants), this is open SAM.gov notices you can respond to now. Use when small businesses, GovCon BD teams, proposal writers or subcontractors need new bids by NAICS, PSC, set-aside, agency, state or keyword, or award notices to find primes for teaming. Do not use to download attachments or submit bids (open samUrl on SAM.gov), or for state/local or EU tenders (use eu_ted_tenders). Parameters: daysBack (default 7) or postedFrom/postedTo set the posted window (the file is newest first, so short windows are fast); keywords and excludeKeywords match title and description; naicsCodes and pscCodes are prefix matches (e.g. 5415, D3); setAsides takes SAM codes (SBA, 8A, HZC, SDVOSBC, WOSB, EDWOSB, NONE...); noticeTypes, agencies (department/sub-tier/office contains) and states (place of performance or office state) narrow rows; openOnly (default true) drops passed deadlines but keeps notices with no deadline; minDaysToDeadline keeps biddable notices only; requireContactEmail; descriptionChars (default 600); maxResults caps billed notices. Runs with no matches are free. Returns per item: agentSummary, noticeId, title, solicitationNumber, noticeType, postedDate, responseDeadline, daysToDeadline, department, subTier, office, naicsCode, pscCode, setAsideCode, setAside, popCity, popState, awardDate, awardAmount, awardee, contactName, contactEmail, contactPhone, samUrl, description; plus SAM_XLSX (with By deadline and Award notices sheets)/CSV.",
-      "storeDescription": "Find open federal contract opportunities from the official SAM.gov public data extract, no API key: solicitations, sources sought, award notices. Filter by NAICS, PSC, set-aside, agency, state, deadline. Contacts, Excel.",
+      "storeDescription": "Dedicated SAM.gov preset of Panda Federation Federal Funding Engine (apify.com/pandadad0214/grants-finder): open federal contract bids from SAM.gov with no API key, plus only-new bid alerts across scheduled runs.",
       "url": "https://apify.com/pandadad0214/sam-gov-opportunities",
       "pricing": [
         {
@@ -5244,6 +5458,16 @@
             "minimum": 1,
             "maximum": 10000,
             "description": "Maximum results. You pay per notice returned, so this also caps the cost. Default 500; hard max 10000."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new bids (dedupe across runs). When enabled, saves seen noticeIds in a persistent Apify Key-Value Store under stateKey and returns only bids not seen in earlier runs."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "sam-gov-default",
+            "description": "Alert state key. Name of the saved alert state for onlyNew mode (use a different key per saved search/schedule)."
           }
         },
         "required": [],
@@ -5555,7 +5779,7 @@
             "default": {
               "useApifyProxy": false
             },
-            "description": "Proxy. Optional. Leave off for normal use. If Google News starts rate-limiting large runs, turn on Apify Proxy."
+            "description": "Proxy. Optional. Leave off for normal use. If Google News starts rate-limiting large runs, turn on Apify Proxy or add your own proxies under Custom proxies (proxyUrls in JSON input). Applies to Google News requests; publisher pages and webhooks use direct connections."
           }
         },
         "required": [],
