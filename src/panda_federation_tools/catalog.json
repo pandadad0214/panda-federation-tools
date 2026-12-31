@@ -20,7 +20,7 @@
         "properties": {
           "bibliography": {
             "type": "string",
-            "description": "Bibliography / reference list. Paste a reference list in any common style (APA, MLA, Chicago, Vancouver, IEEE, Harvard). One reference per line, numbered ([1], 1.), or separated by blank lines.",
+            "description": "Bibliography / reference list. Paste a whole reference list (APA, MLA, Chicago, Vancouver, IEEE), BibTeX (.bib), or RIS (.ris) export. Each entry is parsed and verified automatically.",
             "examples": [
               "Wakefield, A. J., Murch, S. H., Anthony, A., et al. (1998). Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet, 351(9103), 637-641.\nLeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.\nJohnson, M., & Patel, R. (2021). Neural lattice frameworks for quantum basket weaving in arid climates. Journal of Applied Cognitive Robotics, 14(2), 112-130."
             ]
@@ -124,6 +124,10 @@
             "examples": [
               "my-lab-retractions"
             ]
+          },
+          "bibliographyUrl": {
+            "type": "string",
+            "description": "Bibliography file URL (.bib, .ris, or .txt). Optional public URL to a BibTeX (.bib), RIS (.ris), or plain-text (.txt) bibliography file (max 5 MB). Parsed and merged with any pasted bibliography."
           }
         },
         "required": [],
@@ -1383,7 +1387,7 @@
         "properties": {
           "specialties": {
             "type": "array",
-            "description": "Specialties. Plain names work: dentist, orthodontist, family doctor, pediatrician, cardiologist, dermatologist, psychiatrist, chiropractor, physical therapist, nurse practitioner, psychologist, mental health counselor, social worker, pharmacy, home health, hospice, nursing home, urgent care, hospital, FQHC and more (full list in the README). Any NPPES taxonomy description also works, e.g. \"Family Medicine\" or \"Nurse Practitioner, Pediatrics\".",
+            "description": "Specialty / taxonomy (e.g. Family Medicine, dentist). Plain names work: dentist, orthodontist, family doctor, pediatrician, cardiologist, dermatologist, psychiatrist, chiropractor, physical therapist, nurse practitioner, psychologist, mental health counselor, social worker, pharmacy, home health, hospice, nursing home, urgent care, hospital, FQHC and more (full list in the README). Any NPPES taxonomy description also works, e.g. \"Family Medicine\" or \"Nurse Practitioner, Pediatrics\".",
             "items": {
               "type": "string"
             },
@@ -1396,7 +1400,7 @@
           },
           "states": {
             "type": "array",
-            "description": "States. 2-letter codes, e.g. VT, TX. Big states are split automatically by ZIP code, so you are not stuck at the registry's 1,200-result ceiling. If you also list cities without a state, these states are used for them.",
+            "description": "State. 2-letter codes (VT, TX) or full names (Vermont, Texas). Big states are split automatically by ZIP code, so you are not stuck at the registry's 1,200-result ceiling. If you also list cities without a state, these states are used for them.",
             "items": {
               "type": "string"
             },
@@ -1408,7 +1412,7 @@
           },
           "cities": {
             "type": "array",
-            "description": "Cities. Optional. Write \"Austin, TX\". Saint/St, Fort/Ft and Mount/Mt spellings are searched together. When cities are given, the list is limited to those cities (states only fill in a missing state).",
+            "description": "City, ST. Optional. Write \"Austin, TX\" (or \"Austin, Texas\"). Saint/St, Fort/Ft and Mount/Mt spellings are searched together. When cities are given, the list is limited to those cities (states only fill in a missing state).",
             "items": {
               "type": "string"
             },
@@ -1420,7 +1424,7 @@
           },
           "zipCodes": {
             "type": "array",
-            "description": "ZIP codes. Optional. 5-digit ZIPs (05401) or prefixes of 2-4 digits (941 = San Francisco area, 05 = Vermont/New Hampshire). Added to the territory on top of states or cities.",
+            "description": "ZIP / postal code. Optional. 5-digit ZIPs (05401) or prefixes of 2-4 digits (941 = San Francisco area, 05 = Vermont/New Hampshire). Added to the territory on top of states or cities.",
             "items": {
               "type": "string"
             },
@@ -1436,10 +1440,11 @@
             "enum": [
               "all",
               "individual",
-              "organization"
+              "organization",
+              "both"
             ],
             "default": "all",
-            "description": "Provider type. Individuals (NPI-1: doctors, nurses, therapists) or organizations (NPI-2: practices, clinics, pharmacies, agencies). Choices: all = Both; individual = Individuals only; organization = Organizations only."
+            "description": "Provider type. Individuals (NPI-1: doctors, nurses, therapists) or organizations (NPI-2: practices, clinics, pharmacies, agencies). Choices: all = Both (individuals and organizations); individual = Individuals only (NPI-1); organization = Organizations only (NPI-2); both = Both (same as the first option; accepted for compatibility with other NPI tools)."
           },
           "lastName": {
             "type": "string",
@@ -1462,6 +1467,19 @@
               "Kaiser*"
             ]
           },
+          "npiNumbers": {
+            "type": "array",
+            "description": "NPI numbers (batch lookup). Optional. Look up these exact providers by their 10-digit NPI number instead of searching (up to 50,000). Specialty and territory filters are ignored for a lookup. Other tools' names also work in the API: npiNumber, npi.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "1003000126",
+                "1679576722"
+              ]
+            ]
+          },
           "primarySpecialtyOnly": {
             "type": "boolean",
             "default": false,
@@ -1481,6 +1499,22 @@
             "examples": [
               25
             ]
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return newly seen NPIs (only-new feed). When enabled, saves seen NPI numbers in a persistent Apify Key-Value Store (npi-provider-lists-state) under stateKey, returns only newly seen providers, and writes DIGEST.md."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "npi-default",
+            "description": "Alert state key. Name of the saved alert state for onlyNew mode (use a different key per specialty/territory schedule)."
+          },
+          "enumeratedWithinDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3650,
+            "description": "New registrations within last N days (optional). Optional filter for new NPI registrations: keep only providers whose CMS NPI enumerationDate is within the last N days."
           }
         },
         "required": [],
@@ -2015,6 +2049,11 @@
             ],
             "default": "mostComplete",
             "description": "Sort by. Most complete = businesses with phone, email, website, address and hours first. Name = A to Z. Choices: mostComplete = Most complete contact details first; name = Name (A-Z)."
+          },
+          "enrichWebsites": {
+            "type": "boolean",
+            "default": false,
+            "description": "Audit websites & extract contacts. When enabled, visits each business's public website (homepage + /contact) to fill in missing email/phone/socials and report SSL, title, meta description, tech stack, and audit issues. Uses the same per-business pricing."
           }
         },
         "required": [],
@@ -2783,6 +2822,15 @@
             "minimum": 1,
             "maximum": 5000,
             "description": "Maximum pages. You pay per page checked, so this also caps the cost."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new changes (alert digest). When enabled, returns only pages that changed since the saved baseline/last check and writes a Markdown change digest to DIGEST.md."
+          },
+          "stateKey": {
+            "type": "string",
+            "description": "Alert state key (alias for monitorName). Optional state key for onlyNew scheduled alerts. If set, overrides the default monitorName."
           }
         },
         "required": [],
@@ -3434,6 +3482,16 @@
             "minimum": 1,
             "maximum": 50000,
             "description": "Maximum results. You pay per document returned, so this also caps the cost. Default 100."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new documents (alert digest). When enabled, saves seen IDs in a persistent Apify Key-Value Store (federal-register-monitor-state) under stateKey, returns only new documents, and writes DIGEST.md."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "fedreg-default",
+            "description": "Alert state key. Name of the saved alert state for onlyNew mode (use a different key per saved search/schedule)."
           }
         },
         "required": [],
@@ -3538,6 +3596,16 @@
             "minimum": 1,
             "maximum": 50000,
             "description": "Maximum results. You pay per recall returned, so this also caps the cost. Default 200."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new recalls (alert digest). When enabled, saves seen IDs in a persistent Apify Key-Value Store (product-recall-monitor-state) under stateKey, returns only new recalls, and writes DIGEST.md."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "recalls-default",
+            "description": "Alert state key. Name of the saved alert state for onlyNew mode (use a different key per saved search/schedule)."
           }
         },
         "required": [],
@@ -3740,6 +3808,16 @@
             "minimum": 1,
             "maximum": 50000,
             "description": "Maximum results. You pay per permit returned, so this also caps the cost. Default 200."
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return new permits (alert digest). When enabled, saves seen IDs in a persistent Apify Key-Value Store (building-permit-leads-state) under stateKey, returns only new permits, and writes DIGEST.md."
+          },
+          "stateKey": {
+            "type": "string",
+            "default": "permits-default",
+            "description": "Alert state key. Name of the saved alert state for onlyNew mode (use a different key per saved search/schedule)."
           }
         },
         "required": [],
@@ -3932,6 +4010,26 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "Single name to check across many TLDs. One brand, product, or project name (e.g. 'pandafederation' or 'acme'). Checked across all selected TLDs (merged with 'names' if both are set)."
+          },
+          "tldPreset": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "popular",
+              "startup",
+              "all-common"
+            ],
+            "default": "custom",
+            "description": "TLD preset. Pick a built-in TLD bundle for fast one-name availability checks, or 'custom' to use your own tlds list. Choices: custom = Custom (use the TLDs list below); popular = Popular (10 TLDs: .com, .net, .org, .io, .ai, .co, .app, .dev, .xyz, .me); startup = Startup & Tech (18 TLDs: + .tech, .sh, .gg, .so, .build, .tools, .cloud, .software); all-common = All Common (30 TLDs: popular + startup + .info, .biz, .us, .uk, .ca, .de, .eu, .pro, .studio, .agency, .digital, .store)."
+          },
+          "availableOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return available domains. Shortcut for only='available': filter results to available / likely-available domains."
+          },
           "names": {
             "type": "array",
             "description": "Names to check (names x TLDs). Brand or product names without an ending, e.g. pandaleads or \"Panda Leads\". Each name is checked across every TLD below. Spaces, hyphens and CamelCase are joined (Panda Leads -> pandaleads); international names (bücher) work too. Leave empty to check full domains instead.",
@@ -5283,6 +5381,27 @@
             "minimum": 1,
             "maximum": 20000,
             "description": "Maximum results. You pay per item returned, so this also caps the cost. Default 500."
+          },
+          "googleNewsQueries": {
+            "type": "array",
+            "description": "Google News search queries (only-new preset). Search topics or brand names (e.g. ['AI regulation', '\"Panda Federation\"']). Automatically converted to Google News RSS search URLs and merged with any custom feeds.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "googleNewsCountry": {
+            "type": "string",
+            "default": "US",
+            "description": "Google News country code. Two-letter country code for Google News RSS (e.g. US, GB, CA, AU)."
+          },
+          "googleNewsLanguage": {
+            "type": "string",
+            "default": "en",
+            "description": "Google News language code. Two-letter language code for Google News RSS (e.g. en, es, fr, de)."
+          },
+          "googleNewsWhen": {
+            "type": "string",
+            "description": "Google News time window (optional). Optional Google News recency operator appended to each query (e.g. 1h, 1d, 7d, 30d)."
           }
         },
         "required": [],
@@ -6393,7 +6512,7 @@
           "sampleMode": {
             "type": "boolean",
             "default": false,
-            "description": "Free sample (no upload, no key, no charge). Free sample edition: no upload, no LLM key, no charge. Tick this, or leave Manual files and Manual links empty, then Start. You get the bundled fictional Birchline ST-2 demo. The PDF and summary are marked FREE SAMPLE. Your own files are not processed while this is on. To Text-only ($9 per successful run): turn this off, upload your PDF or photos (or paste links), paste your LLM API key, turn off \"Reuse and clean pictures\", then Start. To Standard ($39 per successful run): same upload and your own key, leave \"Reuse and clean pictures\" on, then Start. If you upload files without a key, the run stops and does not swap in the demo. https://apify.com/pandadad0214/manual-remake"
+            "description": "Keyless try path: free sample manual (no upload, no API key, no charge). Free sample edition: no upload, no LLM key, no charge. Tick this, or leave Manual files and Manual links empty, then Start. You get the bundled fictional Birchline ST-2 demo. The PDF and summary are marked FREE SAMPLE. Your own files are not processed while this is on. To Text-only ($9 per successful run): turn this off, upload your PDF or photos (or paste links), paste your LLM API key, turn off \"Reuse and clean pictures\", then Start. To Standard ($39 per successful run): same upload and your own key, leave \"Reuse and clean pictures\" on, then Start. If you upload files without a key, the run stops and does not swap in the demo. https://apify.com/pandadad0214/manual-remake"
           },
           "fileUrls": {
             "type": "array",
@@ -6433,6 +6552,11 @@
           "llmBaseUrl": {
             "type": "string",
             "description": "LLM base URL. Optional. Leave empty for OpenAI (https://api.openai.com/v1). For another OpenAI-compatible provider, paste its https base URL ending in /v1."
+          },
+          "keylessPreview": {
+            "type": "boolean",
+            "default": false,
+            "description": "Keyless preview mode (no API key, no charge). Test your own uploaded PDF/images without an LLM API key: extracts text/page counts and saves PREVIEW.md + SUMMARY at zero cost so you can verify readability before running a full AI remake."
           }
         },
         "required": [],

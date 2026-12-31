@@ -660,7 +660,7 @@
           },
           "countries": {
             "type": "array",
-            "description": "Countries (experts mode). Experts mode only. Optional 2-letter ISO country codes (US, GB, DE, IN, AU\u2026). Keeps experts whose current institution is in one of these countries, and counts only papers with an author in them.",
+            "description": "Countries (experts mode). Experts mode only. Optional 2-letter ISO country codes (US, GB, DE, IN, AU…). Keeps experts whose current institution is in one of these countries, and counts only papers with an author in them.",
             "items": {
               "type": "string"
             },
@@ -673,7 +673,7 @@
           },
           "institution": {
             "type": "string",
-            "description": "Institution (experts mode). Experts mode only. Optional. University, hospital, lab or company name (e.g. Stanford University), a ROR ID or an OpenAlex institution ID (I\u2026). Sub-units count too: a university includes its schools and hospitals. The matched institution is shown in the search log.",
+            "description": "Institution (experts mode). Experts mode only. Optional. University, hospital, lab or company name (e.g. Stanford University), a ROR ID or an OpenAlex institution ID (I…). Sub-units count too: a university includes its schools and hospitals. The matched institution is shown in the search log.",
             "examples": [
               "Stanford University"
             ]
@@ -981,7 +981,7 @@
           },
           "agencies": {
             "type": "array",
-            "description": "Agencies. Optional. Grants.gov agency codes or names (HHS-NIH11, NSF, DOE, USDA, ED, Geological Survey; a code prefix like HHS matches all HHS sub-agencies). NIH institutes (NCI, NIAID, NIMH\u2026 or NIH for all). NSF directorates (CSE, BIO, GEO, MPS, SBE, EDU, ENG, TIP, or NSF for all). A source is skipped when none of its agencies are listed.",
+            "description": "Agencies. Optional. Grants.gov agency codes or names (HHS-NIH11, NSF, DOE, USDA, ED, Geological Survey; a code prefix like HHS matches all HHS sub-agencies). NIH institutes (NCI, NIAID, NIMH… or NIH for all). NSF directorates (CSE, BIO, GEO, MPS, SBE, EDU, ENG, TIP, or NSF for all). A source is skipped when none of its agencies are listed.",
             "items": {
               "type": "string"
             },
@@ -1143,7 +1143,7 @@
           },
           "countries": {
             "type": "array",
-            "description": "Countries. Optional 2-letter ISO country codes (US, GB, DE, IN, AU\u2026). Keeps experts whose current institution is in one of these countries, and counts only papers with an author in them.",
+            "description": "Countries. Optional 2-letter ISO country codes (US, GB, DE, IN, AU…). Keeps experts whose current institution is in one of these countries, and counts only papers with an author in them.",
             "items": {
               "type": "string"
             },
@@ -1156,7 +1156,7 @@
           },
           "institution": {
             "type": "string",
-            "description": "Institution. Optional. University, hospital, lab or company name (e.g. Stanford University), a ROR ID or an OpenAlex institution ID (I\u2026). Sub-units count too: a university includes its schools and hospitals. The matched institution is shown in the search log.",
+            "description": "Institution. Optional. University, hospital, lab or company name (e.g. Stanford University), a ROR ID or an OpenAlex institution ID (I…). Sub-units count too: a university includes its schools and hospitals. The matched institution is shown in the search log.",
             "examples": [
               "Stanford University"
             ]
@@ -1357,7 +1357,7 @@
               "none"
             ],
             "default": "auto",
-            "description": "Header row. Auto finds header rows above the first data row (multi-line headers are joined). First row = always use row 1. None = generic Column 1, Column 2\u2026 names. Choices: auto = Auto-detect; firstRow = Always the first row; none = No header."
+            "description": "Header row. Auto finds header rows above the first data row (multi-line headers are joined). First row = always use row 1. None = generic Column 1, Column 2… names. Choices: auto = Auto-detect; firstRow = Always the first row; none = No header."
           },
           "mergeWrappedRows": {
             "type": "boolean",
@@ -1803,7 +1803,7 @@
           },
           "dkimSelectors": {
             "type": "array",
-            "description": "Extra DKIM selectors. Optional. About 40 common selectors (google, selector1, selector2, k1, s1, s2, default\u2026) are always tried. Add your own if you sign with a custom one, e.g. 20230601 or mailo.",
+            "description": "Extra DKIM selectors. Optional. About 40 common selectors (google, selector1, selector2, k1, s1, s2, default…) are always tried. Add your own if you sign with a custom one, e.g. 20230601 or mailo.",
             "items": {
               "type": "string"
             },
@@ -2034,7 +2034,7 @@
         "properties": {
           "categories": {
             "type": "array",
-            "description": "Business categories. Plain words, one per line: dentist, plumber, restaurant, coffee shop, lawyer, hair salon, gym, real estate, car repair\u2026 (about 150 built in). Other words are matched against OpenStreetMap tags and names. Power users can enter a tag like shop=florist or craft=hvac.",
+            "description": "Business categories. Plain words, one per line: dentist, plumber, restaurant, coffee shop, lawyer, hair salon, gym, real estate, car repair… (about 150 built in). Other words are matched against OpenStreetMap tags and names. Power users can enter a tag like shop=florist or craft=hvac.",
             "items": {
               "type": "string"
             },
@@ -2314,7 +2314,7 @@
         "properties": {
           "topics": {
             "type": "array",
-            "description": "Topics. One per line: a topic, brand, product, person, place or a Wikipedia link (https://en.wikipedia.org/wiki/ChatGPT). Each is matched to its Wikipedia article (redirects followed, e.g. Ozempic \u2192 Semaglutide). For ambiguous words like Mercury, paste the exact article link. Leave empty for a 3-topic demo.",
+            "description": "Topics. One per line: a topic, brand, product, person, place or a Wikipedia link (https://en.wikipedia.org/wiki/ChatGPT). Each is matched to its Wikipedia article (redirects followed, e.g. Ozempic → Semaglutide). For ambiguous words like Mercury, paste the exact article link. Leave empty for a 3-topic demo.",
             "items": {
               "type": "string"
             },
@@ -2336,7 +2336,7 @@
           "language": {
             "type": "string",
             "default": "en",
-            "description": "Wikipedia language. Language code of the Wikipedia edition to measure: en, de, fr, es, ja, pt, it, nl, pl\u2026 Default en. A full Wikipedia link overrides this per topic."
+            "description": "Wikipedia language. Language code of the Wikipedia edition to measure: en, de, fr, es, ja, pt, it, nl, pl… Default en. A full Wikipedia link overrides this per topic."
           },
           "device": {
             "type": "string",
@@ -2533,7 +2533,7 @@
           },
           "states": {
             "type": "array",
-            "description": "States / provinces. 2-letter codes of the physical address (TX, CA, FL, ON\u2026). Empty = all states.",
+            "description": "States / provinces. 2-letter codes of the physical address (TX, CA, FL, ON…). Empty = all states.",
             "items": {
               "type": "string"
             },
@@ -4023,7 +4023,7 @@
         "properties": {
           "names": {
             "type": "array",
-            "description": "Names to check (names x TLDs). Brand or product names without an ending, e.g. pandaleads or \"Panda Leads\". Each name is checked across every TLD below. Spaces, hyphens and CamelCase are joined (Panda Leads -> pandaleads); international names (b\u00fccher) work too. Leave empty to check full domains instead.",
+            "description": "Names to check (names x TLDs). Brand or product names without an ending, e.g. pandaleads or \"Panda Leads\". Each name is checked across every TLD below. Spaces, hyphens and CamelCase are joined (Panda Leads -> pandaleads); international names (bücher) work too. Leave empty to check full domains instead.",
             "items": {
               "type": "string"
             },
@@ -4598,7 +4598,7 @@
           },
           "entityTypes": {
             "type": "array",
-            "description": "Entity types. Empty = all types. The open dataset includes domestic and foreign LLCs, corporations, nonprofits, professional entities and partnerships \u2014 not only corporations.",
+            "description": "Entity types. Empty = all types. The open dataset includes domestic and foreign LLCs, corporations, nonprofits, professional entities and partnerships — not only corporations.",
             "items": {
               "type": "string",
               "enum": [
@@ -5023,7 +5023,7 @@
     {
       "name": "france_company_leads",
       "title": "SIRENE / Pappers Alternative: French Company Search & Leads",
-      "description": "Search French companies in the official government company directory (recherche-entreprises.api.gouv.fr: INSEE SIRENE + INPI RNE, Licence Ouverte) and get SIREN, head-office SIRET, intra-EU VAT number, NAF activity code and label, legal form, headcount band, SME/mid-size/large category, creation date, head-office and matching local site address, published revenue and net income, directors and official labels (RGE, Bio, Qualiopi and others). Unlike eu_ted_tenders (EU procurement notices) and local_business_leads (OpenStreetMap shops), this is the French company register. Use when sales, agencies, recruiters or market researchers need French B2B lists by activity, area, size or revenue, or the president or g\u00e9rant of a company. Do not use for other countries, for emails or phones (not in the source) or for sole traders unless includeSoleTraders is set. Parameters: query (free text: name, brand or director); nafCodes (e.g. 62.01Z software, 43.22B plumbing), sectors, departments (e.g. 69, 75, 2A), postalCodes and regions narrow the area and activity; headcountBands, companyCategories (PME, ETI, GE) and legalForms set size and form; revenueMin/revenueMax and netIncomeMin use published accounts; labels keeps certified firms; createdAfter/createdBefore filter by creation date; requireDirector and requireFinancials drop incomplete rows; onlyActive (default true); maxResults caps billed companies. Companies that opted out of prospecting are always excluded and never billed; runs with no matches are free. Returns per item: agentSummary, siren, siretHq, name, tradeNames, vatNumber, nafCode, nafLabel, legalForm, headcountBand, companyCategory, createdOn, hqAddress, hqPostalCode, hqCity, hqDepartment, revenueEur, netIncomeEur, financialYear, directors, topDirectorName, topDirectorRole, labels, annuaireUrl; plus FRBIZ_XLSX (with Directors sheet)/CSV.\n\nBehavior: read-only; runs the Apify Actor pandadad0214/france-company-leads (https://apify.com/pandadad0214/france-company-leads) on your own Apify account. Price: $0.002 per company returned. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned and fills maxResults when you leave it unset, so it also limits what is billed; setting maxResults higher can bill more than is returned. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
+      "description": "Search French companies in the official government company directory (recherche-entreprises.api.gouv.fr: INSEE SIRENE + INPI RNE, Licence Ouverte) and get SIREN, head-office SIRET, intra-EU VAT number, NAF activity code and label, legal form, headcount band, SME/mid-size/large category, creation date, head-office and matching local site address, published revenue and net income, directors and official labels (RGE, Bio, Qualiopi and others). Unlike eu_ted_tenders (EU procurement notices) and local_business_leads (OpenStreetMap shops), this is the French company register. Use when sales, agencies, recruiters or market researchers need French B2B lists by activity, area, size or revenue, or the president or gérant of a company. Do not use for other countries, for emails or phones (not in the source) or for sole traders unless includeSoleTraders is set. Parameters: query (free text: name, brand or director); nafCodes (e.g. 62.01Z software, 43.22B plumbing), sectors, departments (e.g. 69, 75, 2A), postalCodes and regions narrow the area and activity; headcountBands, companyCategories (PME, ETI, GE) and legalForms set size and form; revenueMin/revenueMax and netIncomeMin use published accounts; labels keeps certified firms; createdAfter/createdBefore filter by creation date; requireDirector and requireFinancials drop incomplete rows; onlyActive (default true); maxResults caps billed companies. Companies that opted out of prospecting are always excluded and never billed; runs with no matches are free. Returns per item: agentSummary, siren, siretHq, name, tradeNames, vatNumber, nafCode, nafLabel, legalForm, headcountBand, companyCategory, createdOn, hqAddress, hqPostalCode, hqCity, hqDepartment, revenueEur, netIncomeEur, financialYear, directors, topDirectorName, topDirectorRole, labels, annuaireUrl; plus FRBIZ_XLSX (with Directors sheet)/CSV.\n\nBehavior: read-only; runs the Apify Actor pandadad0214/france-company-leads (https://apify.com/pandadad0214/france-company-leads) on your own Apify account. Price: $0.002 per company returned. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned and fills maxResults when you leave it unset, so it also limits what is billed; setting maxResults higher can bill more than is returned. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5075,7 +5075,7 @@
           },
           "departments": {
             "type": "array",
-            "description": "Departments. Department codes, e.g. 75 (Paris), 69 (Rh\u00f4ne/Lyon), 13 (Bouches-du-Rh\u00f4ne/Marseille), 33 (Gironde/Bordeaux), 2A. Matches any establishment in the department.",
+            "description": "Departments. Department codes, e.g. 75 (Paris), 69 (Rhône/Lyon), 13 (Bouches-du-Rhône/Marseille), 33 (Gironde/Bordeaux), 2A. Matches any establishment in the department.",
             "items": {
               "type": "string"
             },
@@ -5094,7 +5094,7 @@
           },
           "regions": {
             "type": "array",
-            "description": "Regions. INSEE region codes, e.g. 11 (Ile-de-France), 84 (Auvergne-Rh\u00f4ne-Alpes), 93 (Provence-Alpes-C\u00f4te d'Azur), 75 (Nouvelle-Aquitaine).",
+            "description": "Regions. INSEE region codes, e.g. 11 (Ile-de-France), 84 (Auvergne-Rhône-Alpes), 93 (Provence-Alpes-Côte d'Azur), 75 (Nouvelle-Aquitaine).",
             "items": {
               "type": "string"
             }
@@ -5189,7 +5189,7 @@
           "requireDirector": {
             "type": "boolean",
             "default": false,
-            "description": "Only with a named director. Keep companies that list at least one director (g\u00e9rant, pr\u00e9sident...)."
+            "description": "Only with a named director. Keep companies that list at least one director (gérant, président...)."
           },
           "requireFinancials": {
             "type": "boolean",
@@ -5558,7 +5558,7 @@
             "default": 72,
             "minimum": 1,
             "maximum": 720,
-            "description": "Look back (hours). How far back to search. With only-new on, a daily schedule can keep 48\u201372 hours: mentions already returned are skipped and not charged. Maximum 720 (30 days)."
+            "description": "Look back (hours). How far back to search. With only-new on, a daily schedule can keep 48–72 hours: mentions already returned are skipped and not charged. Maximum 720 (30 days)."
           },
           "onlyNew": {
             "type": "boolean",
@@ -5598,7 +5598,7 @@
           "skipHiringThreads": {
             "type": "boolean",
             "default": true,
-            "description": "Skip monthly hiring threads. Default on. Skips comments in the monthly 'Ask HN: Who is hiring?', 'Who wants to be hired?' and 'Freelancer? Seeking freelancer?' threads, where tech names appear in hundreds of job posts and r\u00e9sum\u00e9s. Turn off to use them as hiring leads."
+            "description": "Skip monthly hiring threads. Default on. Skips comments in the monthly 'Ask HN: Who is hiring?', 'Who wants to be hired?' and 'Freelancer? Seeking freelancer?' threads, where tech names appear in hundreds of job posts and résumés. Turn off to use them as hiring leads."
           },
           "excludeKeywords": {
             "type": "array",
@@ -5690,7 +5690,7 @@
             "default": 48,
             "minimum": 1,
             "maximum": 720,
-            "description": "Look back (hours). How far back to search. With only-new on, an hourly or daily schedule can keep 24\u201348 hours: articles already returned are skipped and not charged. Maximum 720 (30 days)."
+            "description": "Look back (hours). How far back to search. With only-new on, an hourly or daily schedule can keep 24–48 hours: articles already returned are skipped and not charged. Maximum 720 (30 days)."
           },
           "onlyNew": {
             "type": "boolean",
@@ -5846,7 +5846,7 @@
     },
     {
       "name": "international_public_tenders",
-      "title": "International Public Tenders \u2014 UK, Australia & Canada (OCDS)",
+      "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
       "description": "Fetch, filter and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys into unified OCDS records (no API keys). Use when you need non-US, non-EU government procurement bids or awards across the UK, Australia or Canada. Do not use for US federal bids (use sam_gov_opportunities) or EU TED notices (use eu_ted_tenders). Parameters: pick sources (default all four), optional keywords, daysBack (default 7, max 365), minValue, status (all/open/awarded) and maxItemsPerSource (default 50). Returns per item: agentSummary, source, ocid, title, status, buyerName, valueAmount, valueCurrency, publishedDate, deadlineDate, tenderUrl.\n\nBehavior: read-only; runs the Apify Actor pandadad0214/international-public-tenders (https://apify.com/pandadad0214/international-public-tenders) on your own Apify account. Price: $0.001 per normalized tender returned. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned but does not limit what the Actor bills; use the tool's own limits and run_max_charge_usd. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
       "inputSchema": {
         "type": "object",
@@ -5944,7 +5944,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "International Public Tenders \u2014 UK, Australia & Canada (OCDS)",
+        "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -6051,7 +6051,7 @@
     },
     {
       "name": "dataset_merge_dedupe",
-      "title": "Dataset Merge, Dedupe & Clean \u2014 Apify, JSON, JSONL & CSV",
+      "title": "Dataset Merge, Dedupe & Clean — Apify, JSON, JSONL & CSV",
       "description": "Merge multiple Apify Datasets, public JSON/JSONL/CSV URLs or inline JSON arrays into one clean deduplicated dataset. Normalizes emails, URLs, domains and phones before comparing keys, with keepFirst, keepLast or mergeNonEmpty conflict resolution. Use when combining overlapping lead lists or scraped datasets into one clean table. Do not use for tracking only-new rows across scheduled runs (use only_new_digest_alerts). Parameters: provide datasetIds, dataUrls and/or inlineItems, optional dedupeFields (empty = full-record hash), normalize flags, conflictStrategy, renameFields, keepFields/dropFields and maxOutputRows. Returns cleaned unique rows with optional _source tags.\n\nBehavior: read-only; runs the Apify Actor pandadad0214/dataset-merge-dedupe (https://apify.com/pandadad0214/dataset-merge-dedupe) on your own Apify account. Price: $0.0001 per clean unique row returned. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned and fills maxOutputRows when you leave it unset, so it also limits what is billed; setting maxOutputRows higher can bill more than is returned. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
       "inputSchema": {
         "type": "object",
@@ -6188,7 +6188,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Dataset Merge, Dedupe & Clean \u2014 Apify, JSON, JSONL & CSV",
+        "title": "Dataset Merge, Dedupe & Clean — Apify, JSON, JSONL & CSV",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -6197,7 +6197,7 @@
     },
     {
       "name": "only_new_digest_alerts",
-      "title": "Only-New Digest & Webhook Alerts \u2014 Delta Tracker for Datasets",
+      "title": "Only-New Digest & Webhook Alerts — Delta Tracker for Datasets",
       "description": "Track seen items across scheduled runs in a persistent Apify Key-Value Store, emit only genuinely new rows to the dataset, write a Markdown digest (DIGEST.md) and optionally post to Slack, Discord or a JSON webhook. Use when turning any recurring dataset or feed into a delta alert pipeline without duplicate noise. Do not use for one-off merging/deduplication of static files (use dataset_merge_dedupe). Parameters: provide datasetIds, dataUrls and/or inlineItems, stateStoreName and stateKey (reuse the same pair across runs), optional idFields, digestTitle, summaryFields, webhookUrl, dryRun (test without saving state) and resetState. Returns only newly seen items.\n\nBehavior: writes persistent seen-item state in your Apify Key-Value Store, writes DIGEST.md, and may post to a Slack, Discord, or JSON webhook; runs the Apify Actor pandadad0214/only-new-digest-alerts (https://apify.com/pandadad0214/only-new-digest-alerts) on your own Apify account. Price: $0.0002 per new item emitted. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned but does not limit what the Actor bills; use the tool's own limits and run_max_charge_usd. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
       "inputSchema": {
         "type": "object",
@@ -6313,7 +6313,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Only-New Digest & Webhook Alerts \u2014 Delta Tracker for Datasets",
+        "title": "Only-New Digest & Webhook Alerts — Delta Tracker for Datasets",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -6322,7 +6322,7 @@
     },
     {
       "name": "bulk_file_image_downloader",
-      "title": "Bulk File & Image Downloader \u2014 Dataset, Dedupe & KV Store",
+      "title": "Bulk File & Image Downloader — Dataset, Dedupe & KV Store",
       "description": "Download files and images in bulk from direct HTTP(S) URLs or any Apify Dataset, filter by MIME prefix and max size, deduplicate binary content by SHA-256 hash, sniff image dimensions and save unique files to the Apify Key-Value Store with direct public URLs. Use when archiving PDFs, documents or product images from scraped URLs into a clean manifest. Do not use to scrape web pages or extract PDF tables (use pdf_table_extractor). Parameters: pass urls and/or datasetId with urlFields, optional allowedMimePrefixes, maxFileSizeMb (default 25), maxFiles (default 500), concurrency (1-20), dedupeByHash and saveToKeyValueStore. Returns per item: sourceUrl, status, mimeType, sizeBytes, sha256, width, height, kvStoreKey, publicUrl.\n\nBehavior: saves downloaded files to your Apify Key-Value Store when saveToKeyValueStore is enabled; runs the Apify Actor pandadad0214/bulk-file-image-downloader (https://apify.com/pandadad0214/bulk-file-image-downloader) on your own Apify account. Price: $0.0005 per unique file downloaded. Runs that find nothing are not charged per result, and spending is capped per call by run_max_charge_usd (default $0.50). run_max_items (default 50) limits items returned and fills maxFiles when you leave it unset, so it also limits what is billed; setting maxFiles higher can bill more than is returned. Most calls finish in 5-15 s for a few inputs; large inputs or crawls can take minutes, so raise run_timeout_secs (max 300) or shrink the input after a timeout error. Returns JSON {actor, count, items}; long text output is trimmed to whole items, with all items in structuredContent.",
       "inputSchema": {
         "type": "object",
@@ -6385,7 +6385,7 @@
             "default": 5,
             "minimum": 1,
             "maximum": 20,
-            "description": "Parallel downloads. Number of concurrent download workers (1\u201320)."
+            "description": "Parallel downloads. Number of concurrent download workers (1–20)."
           },
           "dedupeByHash": {
             "type": "boolean",
@@ -6432,7 +6432,7 @@
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Bulk File & Image Downloader \u2014 Dataset, Dedupe & KV Store",
+        "title": "Bulk File & Image Downloader — Dataset, Dedupe & KV Store",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
