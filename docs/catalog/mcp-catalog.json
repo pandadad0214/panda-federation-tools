@@ -247,7 +247,7 @@
     },
     {
       "name": "literature_search",
-      "title": "Google Scholar Scraper Alternative: Papers, Authors & Experts",
+      "title": "Google Scholar Scraper & API Alternative: Papers & Experts",
       "description": "Search 250M+ scholarly works (OpenAlex) by topic query or seed DOIs and return ranked papers with DOI, citation count, free PDF link, retraction flag and a ready citation. Unlike pubmed_evidence_table (PubMed biomedical records with study design and PRISMA counts), this covers every discipline and supports citation-network expansion. Use when you need real papers on a topic, a reading list, or papers citing/cited by known DOIs. Do not use for systematic biomedical screening (use pubmed_evidence_table) Set mode=experts to rank academic experts/KOLs for the query instead of papers (the same engine as researcher_expert_finder, merged in 2026-11-21). Parameters: seedDois with no query walks the citation network per seedMode (citing = forward, references = backward); with a query it searches inside that network. searchIn=fullText broadens recall but lowers precision. retractedPapers=flag returns and bills retracted papers marked FIX; exclude drops them unbilled. sortBy changes dataset order only; readingListSize does not affect cost. Returns per item: summary, status, title, authors, year, venue, doi, citations, readingRank, readingScore, isOpenAccess, pdfUrl, retracted, citation, bibtex, ris, abstract.",
       "inputSchema": {
         "type": "object",
@@ -1022,7 +1022,7 @@
     },
     {
       "name": "pdf_table_extractor",
-      "title": "PDF to Markdown, Text & Tables: RAG Chunks, Excel & CSV",
+      "title": "PDF to Excel in Bulk: Tables, Markdown, Text & RAG Chunks",
       "description": "Extract every table from PDF files (by URL or from an Apify key-value store) into structured rows, Excel and CSV, with optional OCR for scanned pages. Unlike sec_financials_excel (standardized XBRL financials straight from SEC filings), this reads whatever tables a PDF contains. Use when the data you need is locked in PDF tables: reports, statements, government releases. Do not use for SEC-listed company financials (use sec_financials_excel, which is exact) or to find papers (use literature_search). Parameters: billing is per page analysed plus per table extracted, so pages and maxPagesPerPdf are the real cost levers; run_max_items does not cap pages. ocrScannedPages=false skips and lists scanned pages; turning it on adds the per-OCR-page price up to maxOcrPagesPerPdf, and is much slower. detection=auto tries ruled-grid then whitespace detection; force lattice or stream only if auto merges or splits columns. preset=bank-statement combines every transaction into one Transactions sheet/CSV; preset=financial-report skips narrative text blocks. Bad links (login wall, 404, web page, non-PDF, password) fail with a plain reason and are not charged; files over 150 MB fail and are not charged. Returns per item (one per table): summary, pages, header, row and column counts and cell data; Excel/CSV files stay in the run's Apify key-value store.",
       "inputSchema": {
         "type": "object",
@@ -1525,7 +1525,7 @@
     },
     {
       "name": "email_domain_security_checker",
-      "title": "SPF, DKIM & DMARC Checker: Bulk Email Domain Security Audit",
+      "title": "Bulk Email Deliverability Checker: SPF, DKIM, DMARC & DNS",
       "description": "Audit email authentication for a list of domains: SPF, DKIM (about 40 common selectors), DMARC, MX provider, MTA-STS, TLS-RPT and BIMI, graded A-F with spoofing risk and plain-English fixes. Unlike company_website_enricher (firmographics, tech stack, contacts), this only grades mail security posture from public DNS. Use when you need deliverability or spoofing checks, a security prospect list, or a vendor review. Do not use for website SEO or AI-readiness (use ai_search_seo_audit) or for page-level prompt injection (use hidden_ai_instructions_scanner). Parameters: domains accept bare domains, emails or URLs and are normalized and de-duplicated. DKIM is only confirmed when a selector matches; add dkimSelectors you know are in use, otherwise a missing DKIM may be a false negative. Nonexistent or unresolvable domains are returned with a status and not charged. Returns per item: agentSummary, domain, grade, score (0-100), spoofable, mailProvider, spfRecord, spfAll, spfLookups, dmarcRecord, dmarcPolicy, dmarcReporting, dkimSelectorsFound, mtaSts, tlsRpt, bimi, mxHosts, fixes (prioritized), status.",
       "inputSchema": {
         "type": "object",
@@ -1580,7 +1580,7 @@
     },
     {
       "name": "ai_search_seo_audit",
-      "title": "AI Search & SEO Audit: GEO, AI Crawlers, llms.txt & Schema",
+      "title": "SEO Audit Tool: AI Search, GEO, AI Crawlers, llms.txt & Schema",
       "description": "Audit web pages for classic SEO and for AI-search readiness (ChatGPT, Perplexity, Claude, Google AI Overviews): titles, meta, schema/FAQ markup, author/date signals, blocked AI crawlers, llms.txt and ranked fixes, with an SEO score and an AI-readiness score per page. Unlike website_change_monitor (diffs pages over time) and hidden_ai_instructions_scanner (finds concealed prompt-injection text), this grades how discoverable and citable a page is. Use when you need an on-page SEO/GEO audit or an llms.txt draft. Do not use for change tracking (use website_change_monitor) or security scanning (use hidden_ai_instructions_scanner or email_domain_security_checker). Parameters: crawlInternalLinks multiplies pages: each URL can add up to that many same-site pages, and every page is billed, so maxPages/run_max_items is the real cost cap. generateLlmsTxt drafts one llms.txt per site lacking it at no extra charge. Pages that block our crawler are returned unbilled. Returns per item: agentSummary, url, seoScore, aiReadinessScore, title, metaDescription, h1, wordCount, schemaTypes, faqSchema, aiSearchBotsBlocked, aiTrainingBotsBlocked, llmsTxt, sitemapFound, canonical, noindex, crawlerBlocked, fixes.",
       "inputSchema": {
         "type": "object",
@@ -1822,7 +1822,7 @@
     },
     {
       "name": "company_hiring_signals",
-      "title": "Company Hiring Signals: Job Openings & Hiring Intent by Company",
+      "title": "Careers Page & ATS Job Scraper: Company Hiring Signals",
       "description": "Measure hiring intent per company from its public job board (Greenhouse, Lever, Ashby and more): open jobs, new jobs in 7/30 days, teams hiring, leadership openings, a 0-100 hiring score and hot/warm/cold signal. Unlike company_website_enricher (tech stack and contacts) and company_team_finder (current staff), this reads open roles as a buying or growth signal. Use when you need sales triggers, recruiting leads or competitor hiring watch for a known list of companies. Do not use to discover companies from scratch (start from local_business_leads, federal_contract_finder or your own list) or for individual job search. Parameters: companies accept domains, names or direct job-board links; links are exact, names can match the wrong board. checkWebsite=true reads the careers page to find the exact board (more accurate, slower). minOpenJobs filters below-threshold companies out unbilled. titleKeywords only count matches; they do not filter. Companies with no public board are returned free with status. Returns per item: agentSummary, company, domain, signal, hiringScore, openJobs, newJobs7d, newJobs30d, leadershipJobs, leadershipTitles, topFunctions, functionCounts, remoteShare, topLocations, keywordHits, newestJobs, lastPostedAt, ats, boardUrl, matchedBy, status.",
       "inputSchema": {
         "type": "object",
@@ -1972,7 +1972,7 @@
     },
     {
       "name": "topic_trends_tracker",
-      "title": "Topic Trends Tracker: Google Trends Alternative, Real Numbers",
+      "title": "Google Trends Alternative: Compare & Export Topic Trends",
       "description": "Compare public interest in topics, brands, products or people over time using real Wikipedia pageview counts: daily and monthly views, 30-day and year-over-year change, peaks, spike days, a trend label and a 0-100 interest index. Unlike Google Trends (relative 0-100 only) this reports absolute views; unlike podcast_leads_finder or company_hiring_signals it measures attention, not contacts. Use when you need to size or compare interest, spot spikes, or validate a topic. Do not use for search-keyword volume or social mentions (Wikipedia attention is a proxy), or for topics without a Wikipedia article (returned free as notFound). Parameters: each topic resolves to one article in the chosen language edition; pass a Wikipedia URL to pin an ambiguous name. months sets the window (data from July 2015); year-over-year is always computed. includeDailySeries adds a dailyViews array per row and makes output much larger; leave off unless charting. Returns per item: agentSummary, topic, article, url, interestIndex, trend (surging/rising/flat/falling), totalViews, avgDailyViews, last30dViews, change30dPct, yoyChangePct, peakDate, peakViews, spikes, monthlyViews, optional dailyViews.",
       "inputSchema": {
         "type": "object",
@@ -2146,7 +2146,7 @@
     },
     {
       "name": "trucking_company_leads",
-      "title": "Trucking Company Leads: New FMCSA Carriers, Email & Phone",
+      "title": "FMCSA Trucking Leads Scraper: New Carriers, Email & Phone",
       "description": "Pull US and Canadian motor carrier, broker and freight-forwarder records from official FMCSA data, with phone, email, officers, fleet size, drivers, cargo, operating authority and safety rating. It runs in three modes: new USDOT registrations, filtered search of the registry, or lookup by USDOT number. Unlike local_business_leads (any category from OpenStreetMap) or npi_provider_lists (healthcare registry), this is the authoritative FMCSA registry for transportation companies. Use when you need new-entrant carrier leads (insurance, factoring, ELD, dispatch, fuel cards), carriers by lane/state/fleet/cargo, or to enrich known DOT numbers. Do not use for shipment tracking, load boards or rates. Parameters: mode=new uses daysBack and sorts newest first; mode=search ignores daysBack and uses the filters plus activeOnly; mode=lookup uses only dotNumbers. powerUnits/drivers bounds, carrierClass=forHire and requireEmail/requirePhone are the strongest narrowers and filter before billing. Phone and email are what carriers file with FMCSA and may be personal or stale. Runs that match nothing are free. Returns per item: agentSummary, dotNumber, mcNumber, legalName, dbaName, status, addedDate, daysSinceAdded, officers, phone, cellPhone, email, street, city, state, zip, powerUnits, drivers, fleetBand, cargo, hazmat, operation, carrierClasses, entityTypes, safetyRating, lastFilingDate, saferUrl.",
       "inputSchema": {
         "type": "object",
@@ -2556,7 +2556,7 @@
     },
     {
       "name": "sec_financials_excel",
-      "title": "SEC Financials to Excel: EDGAR XBRL Comps & Model Data",
+      "title": "SEC EDGAR Financials to Excel: XBRL Comps & Model Data",
       "description": "Return standardized annual financials for US-listed companies from SEC EDGAR XBRL 10-K data: income statement, balance sheet and cash-flow lines plus EBITDA, free cash flow, net debt, margins and growth, one row per company-year, each number tagged to its source filing. Unlike pdf_table_extractor (any PDF table, best-effort), this reads structured filings and is exact; unlike federal_contract_finder it covers public-company fundamentals, not government spend. Use when you need comps, model inputs or multi-year history for tickers or CIKs. Do not use for private companies, foreign filers without 10-Ks, quarterly data or share prices (not included). Parameters: contactEmail is required by SEC's fair-access rule and is sent only to SEC. Billing is per company-year, so worst case = companies x years; run_max_items does not set years, so cap cost with years and run_max_charge_usd. Unknown tickers are returned free with a status. Returns per item: agentSummary, company, ticker, cik, fiscalYear, periodEnd, form, filed, revenue, grossProfit, operatingIncome, netIncome, epsDiluted, operatingCashFlow, capex, freeCashFlow, ebitda, cash, totalDebt, netDebt, stockholdersEquity, margins, revenueGrowth, epsGrowth, sourceTags. The comps workbook stays in the run's Apify key-value store.",
       "inputSchema": {
         "type": "object",
@@ -2610,7 +2610,7 @@
     },
     {
       "name": "hidden_ai_instructions_scanner",
-      "title": "Hidden AI Instructions Scanner: Prompt Injection Detector",
+      "title": "Hidden AI Instructions Scanner: Prompt Injection Check",
       "description": "Scan web pages for text hidden from people but read by AI agents (display:none, off-screen, tiny or same-color text, HTML comments, alt/meta/data attributes, zero-width and Unicode tag characters) and classify it as policy notice, manipulation or harmful prompt injection, with location and excerpt. Unlike ai_search_seo_audit (visible SEO and AI-readiness) and website_change_monitor (diffs over time), this is a security check on content an agent is about to read. Use when an agent or workflow will ingest a page and you need to know whether it carries hidden instructions, or when auditing your own site. Do not use for SEO grading (use ai_search_seo_audit) or for email security (use email_domain_security_checker). Parameters: renderJs=true runs a real browser to catch script-injected text (much slower, plus settleSecs per page); off is a fast HTTP read. agentUaDiff adds three fetches per page (GPTBot, ClaudeBot, ChatGPT-User) to detect cloaking. crawlDepth follows same-site links but maxPages always caps the run. Findings are leads for review, not proof of intent. Returns per item: page summaries (type page-summary, url, verdict, findings, categories, topSeverity, techniques, agentSummary) and findings (technique, location, excerpt, category, severity).",
       "inputSchema": {
         "type": "object",
@@ -2689,7 +2689,7 @@
     },
     {
       "name": "clinical_trial_leads",
-      "title": "Clinical Trial Leads: Sponsors, Sites & Contacts",
+      "title": "ClinicalTrials.gov Scraper: Trial Sponsors, Sites & Contacts",
       "description": "Find clinical trials on the official ClinicalTrials.gov API by condition, intervention, sponsor, phase, status and site location, with sponsor class, enrollment, dates, central contacts, principal investigators and every study site with its contacts. Unlike pubmed_evidence_table (published articles) and npi_provider_lists (all registered providers), this returns registered studies and the people and sites running them. Use when you need recruiting trials near a location, sponsor or site pipelines, or investigator and site-contact leads for CROs, suppliers or patient referral. Do not use for published results (use pubmed_evidence_table) or for funding (use grants_finder). Parameters: statuses default to recruiting and not-yet-recruiting; add COMPLETED etc. for history. countries/states/city keep trials with at least one matching site and report matchingSiteCount. updatedWithinDays suits weekly schedules. requireContact filters out uncontactable trials before billing. Searches with no results are free. Returns per item: agentSummary, nctId, title, status, phase, conditions, interventions, leadSponsor, sponsorClass, collaborators, enrollment, startDate, primaryCompletionDate, centralContactName, centralContactPhone, centralContactEmail, principalInvestigators, sites, matchingSiteCount, url.",
       "inputSchema": {
         "type": "object",
@@ -2838,7 +2838,7 @@
     },
     {
       "name": "nonprofit_leads_irs",
-      "title": "Nonprofit Leads: IRS Charities & Foundations by State",
+      "title": "IRS Nonprofit Leads: 990 Links, Charities & Foundations",
       "description": "Build nonprofit and foundation lead lists from the official IRS Exempt Organizations Business Master File, filtered by state, city, ZIP, NTEE cause, 501(c) type, public charity vs private foundation, revenue, assets and ruling year. Unlike local_business_leads (OpenStreetMap shops) and npi_provider_lists (healthcare NPI), this is the IRS EO BMF for tax-exempt orgs. Use when you need charity or foundation prospect lists for fundraising, sponsorship, grants outreach or nonprofit CRM enrichment. Do not use for for-profit businesses (use local_business_leads or company_website_enricher) or for Form 990 full-text analysis. Parameters: states is the usual starting filter; orgType any|publicCharity|privateFoundation; only501c3 defaults true; minAssets/minRevenue and sortBy=assets|revenue|newest|name rank large prospects first; maxResults caps billed rows. In-care-of and address are what the org filed with the IRS and may be a PO box or attorney. Runs that match nothing are free. Returns per item: agentSummary, ein, name, inCareOf, street, city, state, zip, nteeCode, cause, subsection, orgType, privateFoundation, rulingYear, revenue, income, assets, sizeBand, deductible, propublicaUrl, irsUrl; plus NONPROFITS_XLSX/CSV.",
       "inputSchema": {
         "type": "object",
@@ -3161,7 +3161,7 @@
     },
     {
       "name": "vin_decoder_recalls",
-      "title": "VIN Decoder + Recalls: Bulk NHTSA Specs & Safety Recalls",
+      "title": "Bulk VIN Decoder API: NHTSA Specs & Safety Recalls",
       "description": "Bulk-decode vehicle identification numbers with the official NHTSA vPIC API and attach NHTSA recall campaigns and complaint counts for each model year in the same run (year, make, model, trim, body, engine, fuel, drivetrain, plant, safety features). Unlike product_recall_monitor (FDA/CPSC product recalls) and company_website_enricher (firmographics), this is VIN-level vehicle data. Use when dealers, fleets, insurers, marketplaces or repair shops need specs plus open safety recalls for many VINs. Do not use for consumer product or drug recalls (use product_recall_monitor) or for title/lien history. Parameters: vins (list; duplicates removed; up to 10,000); includeRecalls and includeComplaints default true; includeInvalid keeps undecodable VINs as free skipped rows; maxResults caps billed decodes. Undecodable VINs are skipped for free. Returns per item: agentSummary, vin, valid, modelYear, make, model, trim, bodyClass, vehicleType, driveType, engine, fuel, manufacturer, plant, safetyFeatures, recallCount, parkItRecall, recalls, complaintCount, nhtsaRecallUrl; plus VINS_XLSX (Vehicles + Recalls sheets)/CSV.",
       "inputSchema": {
         "type": "object",
@@ -3823,7 +3823,7 @@
     },
     {
       "name": "h1b_lca_sponsor_leads",
-      "title": "H-1B LCA Visa Sponsor Leads: DOL Employers, Jobs & Wages",
+      "title": "H-1B Visa Sponsor Companies: DOL LCA Employers, Jobs & Wages",
       "description": "Find employers sponsoring H-1B, H-1B1 and E-3 workers from the US Department of Labor OFLC LCA disclosure data (FY2026 Q3 default), with job title, SOC code, worksite, wage range and unit, case status, dates and worker count, plus a free employer roll-up sheet. Unlike npi_provider_lists (healthcare providers) and federal_contract_finder (federal awards), this is labor-condition-application filings. Use when recruiters, immigration attorneys, payroll/benefits/relocation sellers or wage analysts need sponsor lists by employer, state, city, title or SOC. Do not use for approved-visa outcomes, individual workers or non-LCA visas (PERM, O-1). Parameters: employers, states, cities, titleContains, socContains narrow rows; visaClass defaults H-1B (All widens it); caseStatuses, minWage with wageUnit, receivedFrom/To or daysBack filter further; fiscalYearQuarter or dataUrl pick another disclosure file; demoMode (or empty input) returns a tiny embedded sample without the ~250 MB DOL download; maxResults caps billed cases (hard max 5000). Tight filters finish faster. Runs with no matches are free. Returns per item: agentSummary, caseNumber, status, receivedDate, visaClass, employerName, employerCity, employerState, jobTitle, socCode, socTitle, worksiteCity, worksiteState plus wage, date and worker-count fields; plus LCA_CASES_XLSX (Cases + Employers sheets)/CSV.",
       "inputSchema": {
         "type": "object",
@@ -4068,7 +4068,7 @@
     },
     {
       "name": "eu_ted_tenders",
-      "title": "EU TED Tenders: Public Procurement Notices",
+      "title": "TED Tenders Scraper: EU Notices by CPV, Country & Date",
       "description": "Search official EU TED (Tenders Electronic Daily) public procurement notices through the TED Search API v3, with English title, publication date, buyer country, NUTS, notice and contract type, procedure, estimated or award value when published, tender deadline, CPV codes and TED HTML/PDF links. Unlike federal_contract_finder (US federal awards) and grants_finder (US assistance grants), this covers European public tenders. Use when BD or capture teams, EU suppliers or researchers need tenders by keyword, CPV code or buyer country. Do not use to submit bids, for US opportunities or for national portals outside TED. Parameters: daysBack (default 7) or publishedFrom/To set the window; keywords and cpvCodes (e.g. 72000000 IT services) match the notice; countries takes ISO-3 buyer codes such as DEU or FRA; maxResults caps billed notices. Value is often missing because many notices omit it. Empty input runs a small IT-services demo. Runs with no matches are free. Returns per item: agentSummary, noticeId, title, publicationDate, countries, nuts, noticeType, contractType, procedure, estimatedValue, deadline, CPV codes, noticeUrl, pdfUrl, htmlUrl; plus TED_XLSX/CSV.",
       "inputSchema": {
         "type": "object",
@@ -4442,7 +4442,7 @@
     },
     {
       "name": "france_company_leads",
-      "title": "France Company Leads: SIREN, Directors, Revenue",
+      "title": "SIRENE / Pappers Alternative: French Company Search & Leads",
       "description": "Search French companies in the official government company directory (recherche-entreprises.api.gouv.fr: INSEE SIRENE + INPI RNE, Licence Ouverte) and get SIREN, head-office SIRET, intra-EU VAT number, NAF activity code and label, legal form, headcount band, SME/mid-size/large category, creation date, head-office and matching local site address, published revenue and net income, directors and official labels (RGE, Bio, Qualiopi and others). Unlike eu_ted_tenders (EU procurement notices) and local_business_leads (OpenStreetMap shops), this is the French company register. Use when sales, agencies, recruiters or market researchers need French B2B lists by activity, area, size or revenue, or the president or gérant of a company. Do not use for other countries, for emails or phones (not in the source) or for sole traders unless includeSoleTraders is set. Parameters: query (free text: name, brand or director); nafCodes (e.g. 62.01Z software, 43.22B plumbing), sectors, departments (e.g. 69, 75, 2A), postalCodes and regions narrow the area and activity; headcountBands, companyCategories (PME, ETI, GE) and legalForms set size and form; revenueMin/revenueMax and netIncomeMin use published accounts; labels keeps certified firms; createdAfter/createdBefore filter by creation date; requireDirector and requireFinancials drop incomplete rows; onlyActive (default true); maxResults caps billed companies. Companies that opted out of prospecting are always excluded and never billed; runs with no matches are free. Returns per item: agentSummary, siren, siretHq, name, tradeNames, vatNumber, nafCode, nafLabel, legalForm, headcountBand, companyCategory, createdOn, hqAddress, hqPostalCode, hqCity, hqDepartment, revenueEur, netIncomeEur, financialYear, directors, topDirectorName, topDirectorRole, labels, annuaireUrl; plus FRBIZ_XLSX (with Directors sheet)/CSV.",
       "inputSchema": {
         "type": "object",
