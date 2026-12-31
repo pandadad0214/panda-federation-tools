@@ -4450,9 +4450,9 @@
     {
       "name": "broken_link_checker",
       "actor": "pandadad0214/broken-link-checker",
-      "title": "Broken Link Checker & Redirect Map Validator: Bulk URL Status",
-      "description": "Two modes. URL list / redirect map mode (urls, redirectMap or sitemapUrl): follow each URL hop by hop and return final status, every redirect hop, and a verdict; with 'old-url expected-url' rows (or redirectMap [{from,to}]) each old URL is judged correct, works with issues or broken with reasons such as wrong destination, no redirect, redirect chain, temporary 302, redirect to homepage, loop, soft 404, noindex or canonical elsewhere. Crawl mode (startUrls): crawl start pages and check every unique http(s) link for status, final URL and broken/redirected flags. Unlike ai_search_seo_audit (page SEO/GEO scoring) and website_change_monitor (content diffs), this verifies links and redirects. Use when SEO, dev or agency teams need to verify a site migration redirect map, bulk-check URL status, check a sitemap or find 404s. Do not use to search the web or to check private or internal addresses (blocked and never billed). Parameters: urls (one URL or 'old new' pair per line; paths need baseUrl), redirectMap, sitemapUrl, baseUrl, checkIndexability (default true), ignoreQueryInMatch, stateKey (monitor name; rows show changed/unchanged) and onlyChanged (bill only changed rows); crawl: startUrls, maxPages, checkExternal; maxLinks caps URLs and billing (URL mode up to 10,000); timeoutSecs. Billed per URL that returns an HTTP status; timeouts, DNS/TLS failures and unchanged rows with onlyChanged are free. Returns per item: agentSummary, verdict, problems, originalUrl, expectedUrl, finalUrl, statusCode, hops, chain, indexable, changed (URL mode) or originalUrl, finalUrl, statusCode, broken, redirected, sourcePage (crawl mode); SUMMARY takeaway + needsFixing; LINKS_XLSX (Results + Needs fixing sheets)/CSV.",
-      "storeDescription": "Use this to check a site migration redirect map or any URL list in bulk: every redirect hop, final status and a verdict per old URL (correct, works with issues, broken) with the reason. Sitemap check, only-changed monitoring, and crawl mode for broken links.",
+      "title": "Backlink Verifier, Broken Link Checker & Redirect Map Validator",
+      "description": "Three modes. Backlink mode (backlinks with backlinkTarget, backlinkPairs, backlinkCsv or backlinkCsvBase64; takes priority): open each public source page and check that it still links to the target domain or page. Returns verdict (verified, issues, missing, unlinked mention, wrong target, source gone, not checked), linkedUrl, anchorText, linkType (followed, nofollow, sponsored, ugc), destinationStatus, lost and problems. Does not discover unknown backlinks or run JavaScript. URL list / redirect map mode (urls, redirectMap or sitemapUrl): follow each URL hop by hop and return final status, every redirect hop, and a verdict; with 'old-url expected-url' rows (or redirectMap [{from,to}]) each old URL is judged correct, works with issues or broken with reasons such as wrong destination, no redirect, redirect chain, temporary 302, redirect to homepage, loop, soft 404, noindex or canonical elsewhere. Crawl mode (startUrls): crawl start pages and check every unique http(s) link for status, final URL and broken/redirected flags. Unlike ai_search_seo_audit (page SEO/GEO scoring) and website_change_monitor (content diffs), this verifies links and redirects. Use when SEO, dev or agency teams need to verify a site migration redirect map, bulk-check URL status, check a sitemap or find 404s. Do not use to search the web or to check private or internal addresses (blocked and never billed). Parameters: backlinks, backlinkTarget, backlinkPairs ([{source,target,anchor}]), backlinkCsv, backlinkCsvBase64, backlinkMatch (auto/domain/exact), requireFollowed (default true), checkBacklinkDestinations (default true), backlinkDemo (free bundled demo), urls (one URL or 'old new' pair per line; paths need baseUrl), redirectMap, sitemapUrl, baseUrl, checkIndexability (default true), ignoreQueryInMatch, stateKey (monitor name; rows show changed/unchanged) and onlyChanged (bill only changed rows); crawl: startUrls, maxPages, checkExternal; maxLinks caps URLs and billing (URL mode up to 10,000); timeoutSecs. Billed per URL that returns an HTTP status; timeouts, DNS/TLS failures and unchanged rows with onlyChanged are free. Returns per item: agentSummary, verdict, problems, originalUrl, expectedUrl, finalUrl, statusCode, hops, chain, indexable, changed (URL mode) or originalUrl, finalUrl, statusCode, broken, redirected, sourcePage (crawl mode); SUMMARY takeaway + needsFixing; LINKS_XLSX (Results + Needs fixing sheets)/CSV. Backlink pages that cannot be checked are not billed as links.",
+      "storeDescription": "Use this to verify that backlinks still point to your site, check a site migration redirect map, or find broken links on a website, with a clear verdict for every URL.",
       "url": "https://apify.com/pandadad0214/broken-link-checker",
       "pricing": [
         {
@@ -4516,7 +4516,7 @@
           },
           "stateKey": {
             "type": "string",
-            "description": "Monitor name (remember results between runs). Optional. Any short name. Results are remembered under it, so each row shows changed / unchanged / new and the previous status. Use it with a schedule to watch redirects or key pages after launch.",
+            "description": "Monitor name (remember results between runs). Optional. Any short name. Results are remembered under it, so each row shows changed / unchanged / new and the previous status. Use it with a schedule to watch redirects or key pages after launch. In backlink mode, the same name is stored separately from URL and redirect checks.",
             "examples": [
               "client-a-migration"
             ]
@@ -4526,9 +4526,78 @@
             "default": false,
             "description": "Only return URLs that changed since the last run. Needs a monitor name. Unchanged URLs are not returned and not charged; the first run returns everything."
           },
+          "backlinks": {
+            "type": "array",
+            "description": "Backlink source pages. Verify known backlinks. Enter one source page per line and set Backlink target below, or enter 'source-page -> your-target' on each line. This mode takes priority over all other modes. Leave empty to use the other modes.",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "https://www.python.org/ -> pypi.org",
+                "https://apify.com/ -> https://crawlee.dev/"
+              ]
+            ]
+          },
+          "backlinkTarget": {
+            "type": "string",
+            "description": "Backlink target (your domain or page). The domain (example.com) or specific page (https://example.com/guide) that the source pages should link to. A domain includes its subdomains. Rows with their own target override this value.",
+            "examples": [
+              "https://crawlee.dev/"
+            ]
+          },
+          "backlinkPairs": {
+            "type": "array",
+            "description": "Backlinks as JSON (API / agents). Array of objects: [{\"source\":\"https://publisher.com/post\",\"target\":\"https://example.com/guide\",\"anchor\":\"optional expected anchor\"}].",
+            "examples": [
+              [
+                {
+                  "source": "https://apify.com/",
+                  "target": "https://crawlee.dev/",
+                  "anchor": "Crawlee"
+                }
+              ]
+            ]
+          },
+          "backlinkCsv": {
+            "type": "string",
+            "description": "Backlink CSV. Optional CSV with columns source,target,anchor. You can paste an export from a spreadsheet; common headers such as Referring page and Target URL are recognized.",
+            "examples": [
+              "source,target,anchor\nhttps://apify.com/,https://crawlee.dev/,Crawlee"
+            ]
+          },
+          "backlinkCsvBase64": {
+            "type": "string",
+            "description": "Backlink CSV file as base64 (API). Optional for API callers: a base64-encoded UTF-8 CSV file up to 5 MB, with source, target and optional anchor columns."
+          },
+          "backlinkMatch": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "domain",
+              "exact"
+            ],
+            "default": "auto",
+            "description": "Backlink matching. Automatic treats a domain or homepage as the whole site and a deeper URL as one specific page. Choices: auto = Automatic: domain matches the whole site, a page URL matches that page; domain = Domain: any page on the target site; exact = Exact: only the specified page."
+          },
+          "requireFollowed": {
+            "type": "boolean",
+            "default": true,
+            "description": "Flag nofollow, sponsored and UGC backlinks. When on, these links get the verdict 'issues'. Turn off if such links are acceptable to you; the link type is still reported."
+          },
+          "checkBacklinkDestinations": {
+            "type": "boolean",
+            "default": true,
+            "description": "Check backlink destinations. Also check that the linked destination loads and does not redirect somewhere else. Included at no extra charge."
+          },
+          "backlinkDemo": {
+            "type": "boolean",
+            "default": false,
+            "description": "Free backlink demo. Runs three bundled sample pages and charges no link-checked events. Ignored if you supply your own backlinks."
+          },
           "startUrls": {
             "type": "array",
-            "description": "Start URLs. Crawl mode: pages to start from. The Actor fetches each page, extracts http(s) links and checks them. Ignored when the URL list, redirect map or sitemap above is filled. Leave everything empty for a short demo on example.com.",
+            "description": "Start URLs. Crawl mode: pages to start from. The Actor fetches each page, extracts http(s) links and checks them. Ignored when the URL list, redirect map or sitemap above is filled. Leave everything empty for a short demo on example.com. Ignored in backlink mode.",
             "items": {
               "type": "string"
             },
@@ -4570,11 +4639,11 @@
       },
       "listing": {
         "order": 43,
-        "summary": "Verify a migration redirect map (verdict per old URL), bulk URL status and redirect chains, sitemap check, or crawl a site for 404s",
+        "summary": "Verify backlinks and lost links, a migration redirect map (verdict per old URL), bulk URL status and redirect chains, sitemap check, or crawl a site for 404s",
         "price": "$0.001 / URL",
-        "llmsLabel": "Broken Link Checker & Redirect Map Validator",
+        "llmsLabel": "Backlink Verifier, Broken Link Checker & Redirect Map Validator",
         "llmsSuffix": "",
-        "llmsDescription": "Use when you need to verify a site migration redirect map (old URL -> expected URL, verdict per row: correct / works with issues / broken, with reasons), bulk-check URL status and redirect chains, check every URL in a sitemap, or crawl a site for 404s. Optional monitor name returns only changed URLs."
+        "llmsDescription": "Use when you need to verify that known pages still link to your site (anchor text, followed or nofollow, destination health, lost links), verify a site migration redirect map (old URL -> expected URL, verdict per row: correct / works with issues / broken, with reasons), bulk-check URL status and redirect chains, check every URL in a sitemap, or crawl a site for 404s. Optional monitor name returns only changed URLs."
       },
       "domain": "web-security",
       "visibility": "public"
