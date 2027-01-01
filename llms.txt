@@ -2,6 +2,8 @@
 
 > Give Claude, Cursor or any MCP client 48 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers (research / public-funding / leads / web-security); load only the one the task needs. Official or open free sources only (Crossref, OpenAlex, PubMed, Unpaywall, Grants.gov, NIH, NSF, USAspending, FMCSA, public ATS job boards, Wikipedia pageviews, public DNS, Apple Podcasts, OpenStreetMap). Pay per result; JSON with `summary` or `agentSummary` and OK / CHECK / FIX where it applies.
 
+Blank input on a pay-per-event Actor runs a free demo of up to 5 rows (fewer where one sample is the natural unit), marked `demo: true`, with no per-result charge; the small Apify Actor-start fee can still apply. The Hidden AI Instructions Scanner is free.
+
 Recommended MCP entry points (stdio, Python; needs `APIFY_TOKEN`):
 - `uvx --from panda-federation-tools panda-research-tools` (10 tools: citations, literature, PubMed, experts, PDF tables, Wayback snapshots, topic trends, bulk file downloads (private Apify Actor), manual remakes)
 - `uvx --from panda-federation-tools panda-public-funding-tools` (12: grants, contracts, SAM.gov bids, SBIR/STTR, SEC, clinical trials, Federal Register, recalls, VIN, EU tenders, HTS tariffs, international tenders (private Apify Actor))

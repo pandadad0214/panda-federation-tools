@@ -6,6 +6,8 @@
 
 Give Claude, Cursor or any MCP client 48 public-data tools for research, US federal funding, B2B leads and web security, split into four focused servers. Each tool runs an Apify Actor on your own Apify account over official open data, priced per result (most $0.001–$0.004), and the free plan's $5 monthly credit covers trying them.
 
+> **Free demo:** Blank input on a pay-per-event Actor runs a free demo of up to 5 rows (fewer where one sample is the natural unit), marked `demo: true`, with no per-result charge; the small Apify Actor-start fee can still apply. The Hidden AI Instructions Scanner is free.
+
 > **What it is not:** not a hosted SaaS or LLM wrapper — this is a free, MIT-licensed local Python MCP server (`uvx panda-federation-tools`). **Pricing:** free to install; each Apify Actor run bills per event to your own Apify account ([live list rates](https://pandafederation.com/pricing.html)). **Product page:** [pandafederation.com/mcp.html](https://pandafederation.com/mcp.html).
 
 [![PyPI](https://img.shields.io/pypi/v/panda-federation-tools)](https://pypi.org/project/panda-federation-tools/)
