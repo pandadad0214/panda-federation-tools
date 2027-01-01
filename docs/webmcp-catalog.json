@@ -401,7 +401,7 @@
         },
         {
           "name": "google_news_monitor",
-          "title": "Google News Monitor",
+          "title": "Google News Scraper & Keyword Alerts",
           "description": "Return only the new Google News articles about a brand, competitor or topic, with syndicated copies folded and real publisher URLs.",
           "apify": "https://apify.com/pandadad0214/google-news-monitor",
           "url": "https://apify.com/pandadad0214/google-news-monitor"

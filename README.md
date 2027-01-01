@@ -228,7 +228,7 @@ The [`lhm.plugin.json`](lhm.plugin.json) manifest declares these installation op
 | `broken_link_checker` | [broken-link-checker](https://apify.com/pandadad0214/broken-link-checker) | Verify backlinks and lost links, a migration redirect map (verdict per old URL), bulk URL status and redirect chains, sitemap check, or crawl a site for 404s | $0.001 / URL |
 | `rss_feed_monitor` | [rss-feed-monitor](https://apify.com/pandadad0214/rss-feed-monitor) | Only-new items from RSS, Atom and JSON feeds (or websites), keyword and age filters | $0.0005 / item |
 | `hacker_news_mention_monitor` | [hacker-news-mention-monitor](https://apify.com/pandadad0214/hacker-news-mention-monitor) | Only-new, verified Hacker News stories and comments that mention your brand, competitors or domain, with front-page flag and webhook digest | $0.0015 / mention |
-| `google_news_monitor` | [google-news-monitor](https://apify.com/pandadad0214/google-news-monitor) | Only-new Google News articles about your brand, competitors or topics: syndicated copies folded, real publisher URLs, mention checked in headline or article, webhook digest | $0.002 / article |
+| `google_news_monitor` | [google-news-monitor](https://apify.com/pandadad0214/google-news-monitor) | Scrape recent Google News articles by keyword, or get only-new alerts about your brand, competitors or topics: syndicated copies folded, real publisher URLs, mention checked in headline or article, webhook digest | $0.002 / article |
 | `only_new_digest_alerts` | [only-new-digest-alerts](https://apify.com/pandadad0214/only-new-digest-alerts) | Delta tracker for scheduled datasets: emit only new rows, generate DIGEST.md and alert Slack/Discord/JSON webhooks | $0.0002 / item |
 
 <!-- catalog:readme:end -->
