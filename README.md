@@ -118,6 +118,16 @@ Set `APIFY_TOKEN` when Cursor prompts (Plugins → Configure). Prefer one focuse
 
 ### Claude Desktop / Claude Code / VS Code
 
+**Claude Desktop setup (local server):** Claude Desktop starts local servers from its config file, so **Add custom connector** is not used here (that option is only for remote servers with an `https://` URL, such as the free [remote MCP server](https://mcp.pandafederation.com/mcp)).
+
+1. Install [uv](https://docs.astral.sh/uv/) so the `uvx` command is available.
+2. Open Claude Desktop's settings: on macOS click the **Claude** menu, then **Settings...**; on Windows open **Settings**. Choose **Developer**, then **Edit Config**. This opens `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows: `%APPDATA%\Claude\`).
+3. Add the `panda-research-tools` entry from the JSON below inside `mcpServers`. If the file already lists other servers, add a comma between entries and keep the existing ones.
+4. Save the file, then fully quit Claude Desktop (macOS: Cmd+Q) and open it again.
+5. In a chat, click **+**, hover over **Connectors**, and choose **Manage connectors** to confirm `panda-research-tools` is listed.
+
+If Claude Desktop cannot find `uvx`, use its full path as the `command` (run `which uvx` on macOS or Linux, or `where uvx` on Windows).
+
 Same pattern: command `uvx`, args `["--from", "panda-federation-tools", "panda-research-tools"]` (or another domain script), env `APIFY_TOKEN`. Claude Desktop `.mcpb` from the [latest Release](https://github.com/pandadad0214/panda-federation-tools/releases/latest) still installs the umbrella (all tools); prefer a domain script in JSON configs.
 
 ### Claude Code
