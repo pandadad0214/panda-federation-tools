@@ -21,8 +21,12 @@ No-install job bundles (Apify's hosted MCP server loads only these Actors; Apify
 - New-year funding calendar: https://mcp.apify.com?tools=pandadad0214/grants-finder,pandadad0214/nonprofit-leads-irs,pandadad0214/sbir-sttr-topic-radar
 - Import and product safety review: https://mcp.apify.com?tools=pandadad0214/hts-tariff-lookup,pandadad0214/product-recall-monitor,pandadad0214/pdf-table-extractor
 - Company annual review: https://mcp.apify.com?tools=pandadad0214/sec-financials-excel,pandadad0214/federal-register-monitor,pandadad0214/topic-trends-tracker
+- Vendor and supplier check: https://mcp.apify.com?tools=pandadad0214/sec-financials-excel,pandadad0214/product-recall-monitor,pandadad0214/federal-register-monitor
+- Weekly news and regulatory digest: https://mcp.apify.com?tools=pandadad0214/rss-feed-monitor,pandadad0214/google-news-monitor,pandadad0214/only-new-digest-alerts
+- Website migration recovery: https://mcp.apify.com?tools=pandadad0214/broken-link-checker,pandadad0214/wayback-snapshot-finder,pandadad0214/website-change-monitor
+- Topic interview preparation: https://mcp.apify.com?tools=pandadad0214/pubmed-evidence-table,pandadad0214/researcher-expert-finder,pandadad0214/reference-checker
 - Healthcare research and outreach: https://mcp.apify.com?tools=pandadad0214/npi-provider-lists,pandadad0214/clinical-trial-leads,pandadad0214/pubmed-evidence-table
-- Name and launch a site (domain availability, email DNS security, AI search/SEO audit, broken links): https://mcp.apify.com?tools=pandadad0214/bulk-domain-whois-expiry,pandadad0214/email-domain-security-checker,pandadad0214/ai-search-seo-audit — SEO, GEO/AEO & AI-search readiness audit: live GPTBot/ClaudeBot/PerplexityBot WAF diff, Product/JSON-LD/Microdata schema validation, llms.txt soft-404 & draft
+- Name and launch a site (domain availability, email DNS security, AI search/SEO audit, broken links): https://mcp.apify.com?tools=pandadad0214/bulk-domain-whois-expiry,pandadad0214/email-domain-security-checker,pandadad0214/ai-search-seo-audit,pandadad0214/broken-link-checker
 
 ## Citations and references
 

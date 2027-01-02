@@ -284,6 +284,14 @@ Also on Apify: the hosted [Academic Research MCP Server](https://apify.com/panda
 - **Annual company review:** `sec_financials_excel` → `federal_register_monitor` → `topic_trends_tracker`. Ask: "Get Apple's latest annual financials and list recent federal rules mentioning artificial intelligence."
 - **Year-end bibliography cleanup:** `wayback_snapshot_finder` → `reference_checker` → `citation_formatter`. Check retracted or changed sources before reformatting the bibliography.
 
+### Recurring check workflows
+- **Vendor and supplier check:** Before adding a supplier, review its SEC filings (`sec_financials_excel`) if it is a public company, search for product recalls involving the firm (`product_recall_monitor`), and check recent rules (`federal_register_monitor`). Record each source and date; no returned record does not prove that a supplier is risk-free.
+- **Weekly news and regulatory digest:** Collect regulator and industry updates with `rss_feed_monitor` and `google_news_monitor`, then send the combined rows to `only_new_digest_alerts` to keep a short weekly digest. Keep the same state key between scheduled digest runs.
+- **Website migration recovery:** After moving or redesigning a site, run `broken_link_checker` to find dead links and redirect problems, use `wayback_snapshot_finder` to locate earlier captures of missing pages, and start `website_change_monitor` on the most important new pages.
+- **Topic interview preparation:** Prepare for a research interview by building a small evidence table with `pubmed_evidence_table`, finding researchers who publish on the topic with `researcher_expert_finder`, and checking the cited papers with `reference_checker`.
+
+For a real run, enter specific search terms or filters. Apify pay-per-event Actors treat blank input and, on some Actors, untouched default values as a free demo.
+
 ## Pricing
 
 - You pay Apify per result, at the prices above, from your own Apify account. Apify Bronze, Silver and Gold plans get 10–30% off.
