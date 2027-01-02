@@ -6015,8 +6015,7 @@
         "llmsDescription": "Official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys in unified OCDS records."
       },
       "domain": "public-funding",
-      "visibility": "private",
-      "visibilityLocked": true
+      "visibility": "public"
     },
     {
       "name": "hts_tariff_lookup",

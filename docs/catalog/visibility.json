@@ -2,8 +2,8 @@
   "source": "src/panda_federation_tools/catalog.json",
   "counts": {
     "total": 48,
-    "public": 46,
-    "private": 2
+    "public": 47,
+    "private": 1
   },
   "tools": [
     {
@@ -346,8 +346,9 @@
       "name": "international_public_tenders",
       "slug": "international-public-tenders",
       "domain": "public-funding",
-      "visibility": "private",
-      "public": false
+      "visibility": "public",
+      "public": true,
+      "url": "https://apify.com/pandadad0214/international-public-tenders"
     },
     {
       "name": "hts_tariff_lookup",

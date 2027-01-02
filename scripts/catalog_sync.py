@@ -44,7 +44,7 @@ START = "<!-- catalog:readme:start -->"
 END = "<!-- catalog:readme:end -->"
 PRIVATE_LABEL = "Private — not public on the Apify Store"
 # These Actors remain marked private until an explicit repository change.
-HELD_PRIVATE = frozenset({"international-public-tenders", "bulk-file-image-downloader"})
+HELD_PRIVATE = frozenset({"bulk-file-image-downloader"})
 DOMAINS = {
     "research": ("Research", "panda-research-tools", "research"),
     "public-funding": ("Public funding", "panda-public-funding-tools", "funding"),

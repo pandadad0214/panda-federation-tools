@@ -31,7 +31,7 @@ def load_script(name: str) -> ModuleType:
 
 sync = load_script("catalog_sync")
 build = load_script("build_catalog")
-PRIVATE = ("international-public-tenders", "bulk-file-image-downloader")
+PRIVATE = ("bulk-file-image-downloader",)
 
 
 @pytest.fixture
@@ -205,7 +205,7 @@ def test_live_refresh_only_demotes_and_aborts_on_mass_change() -> None:
     live.update({x["slug"]: True for x in data["additionalPublicActors"]})
     updated, notes = sync.apply_visibility(data, live)
     assert all(tool(updated, slug)["visibility"] == "private" for slug in PRIVATE)
-    assert len(notes) == 2
+    assert len(notes) == 1
 
     live["reference-checker"] = False
     updated, _ = sync.apply_visibility(data, live)

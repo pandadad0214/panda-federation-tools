@@ -522,7 +522,6 @@ Price: $0.001 per snapshot returned.
 
 URL: https://apify.com/pandadad0214/international-public-tenders
 MCP tool (this repo): `international_public_tenders`
-Visibility: Private — not public on the Apify Store.
 Use when: you need official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys normalized into OCDS records without API keys.
 Input: `sources`, `keywords`, `daysBack` (default 7), `minValue`, `status` (all/open/awarded), `maxItemsPerSource` (default 50).
 Minimal input: `{"sources": ["uk_fts"], "daysBack": 7, "maxItemsPerSource": 5}`

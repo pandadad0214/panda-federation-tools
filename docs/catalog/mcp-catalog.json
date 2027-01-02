@@ -5538,6 +5538,99 @@
       ]
     },
     {
+      "name": "international_public_tenders",
+      "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
+      "description": "Fetch, filter and normalize official public government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender and Canada CanadaBuys into unified OCDS records (no API keys). Use when you need non-US, non-EU government procurement bids or awards across the UK, Australia or Canada. Do not use for US federal bids (use sam_gov_opportunities) or EU TED notices (use eu_ted_tenders). Parameters: pick sources (default all four), optional keywords, daysBack (default 7, max 365), minValue, status (all/open/awarded) and maxItemsPerSource (default 50). Returns per item: agentSummary, source, ocid, title, status, buyerName, valueAmount, valueCurrency, publishedDate, deadlineDate, tenderUrl.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "default": [
+              "uk_fts",
+              "uk_contracts_finder",
+              "au_austender",
+              "ca_canadabuys"
+            ],
+            "description": "Procurement sources. Official public procurement portals to query: uk_fts (UK Find a Tender), uk_contracts_finder (UK Contracts Finder), au_austender (Australia AusTender), ca_canadabuys (Canada CanadaBuys).",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "uk_fts",
+                "uk_contracts_finder",
+                "au_austender",
+                "ca_canadabuys"
+              ]
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "default": [],
+            "description": "Keywords. Optional keywords matched case-insensitively across title, description, buyerName, and categories (any keyword match includes the notice).",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              []
+            ]
+          },
+          "daysBack": {
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Days back. Look back N days from today for published/updated notices (default: 7, max: 365).",
+            "examples": [
+              7
+            ]
+          },
+          "minValue": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum value. Optional minimum contract or tender value (in the notice's native currency). Notices without a disclosed value are excluded when set."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "open",
+              "awarded"
+            ],
+            "default": "all",
+            "description": "Status filter. Filter notices by normalized status: 'all', 'open' (active/open tenders), or 'awarded' (contract awards). Choices: all = All notices; open = Open tenders only; awarded = Awarded contracts only.",
+            "examples": [
+              "all"
+            ]
+          },
+          "maxItemsPerSource": {
+            "type": "integer",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Max items per source. Maximum normalized notices to return per source (default: 50, max: 500).",
+            "examples": [
+              50
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "actor": "pandadad0214/international-public-tenders",
+      "url": "https://apify.com/pandadad0214/international-public-tenders",
+      "domain": "public-funding",
+      "visibility": "public",
+      "pricing": [
+        {
+          "event": "tender-returned",
+          "title": "Normalized tender returned",
+          "usd": 0.001
+        }
+      ]
+    },
+    {
       "name": "hts_tariff_lookup",
       "title": "HTS Code & US Tariff Lookup: Duty Rates by Code or Product",
       "description": "Look up official USITC Harmonized Tariff Schedule (HTS) codes and US import duty rates by HTS code, product keywords or a batch list (up to 100 queries per run). Use when you need General, Special (FTA) and Column 2 duty rates, statistical breakouts, units and footnotes for US imports, with Excel/CSV export. Do not use for non-US customs tariffs. Parameters: pass query and/or queries, searchMode (auto/code/keyword), maxResultsPerQuery (default 10), maxResults (default 200), optional includeChapter99 for temporary/Section 301 provisions. Each returned HTS line is billed. Returns per item: agentSummary, htsCode, description, generalRate, specialRate, column2Rate, units, footnotes.",

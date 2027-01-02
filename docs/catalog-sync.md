@@ -18,7 +18,7 @@ descriptions.
 | `PandaFederation/pandafederation.github.io` | The site build reconciles cards on `apify.html`, `inventory.json` and `webmcp-catalog.json`. Existing curated public cards and prices are preserved. |
 
 The local MCP server still bundles the wrappers for two private Actors for compatibility. Their descriptions say
-that the Actors are private. `international-public-tenders` and `bulk-file-image-downloader` are held private by
+that the Actors are private. `bulk-file-image-downloader` is held private by
 `visibilityLocked` and by `HELD_PRIVATE` in `scripts/catalog_sync.py`.
 
 ## Commands

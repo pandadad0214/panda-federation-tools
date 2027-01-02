@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - MCP Registry publishing now waits for PyPI and retries when the registry has not yet seen a new version.
 
 ### Changed
+- Mark `international_public_tenders` public in the catalog after its Apify Store listing became public. `bulk_file_image_downloader` stays private.
 - Mark `international_public_tenders` and `bulk_file_image_downloader` as private (not public on the Apify Store).
 - Release, CI and MCP Registry workflows now enforce lockfile and Ruff checks.
 
